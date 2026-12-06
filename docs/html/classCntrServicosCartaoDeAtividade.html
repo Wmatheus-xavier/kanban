@@ -140,11 +140,32 @@ Membros Públicos</h2></td></tr>
 <tr class="memitem:a9e011e951c7ccf48af24a6670b38b5bb" id="r_a9e011e951c7ccf48af24a6670b38b5bb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosCartaoDeAtividade.html#a9e011e951c7ccf48af24a6670b38b5bb">lerWip</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;quadro, int &amp;wip) override</td></tr>
 <tr class="memdesc:a9e011e951c7ccf48af24a6670b38b5bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Le o WIP (work in progress) atual de um quadro.  <br /></td></tr>
 <tr class="separator:a9e011e951c7ccf48af24a6670b38b5bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadcd6cb6c3c03744a29ceab7911c2ecb" id="r_aadcd6cb6c3c03744a29ceab7911c2ecb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosCartaoDeAtividade.html#aadcd6cb6c3c03744a29ceab7911c2ecb">moverComMotivo</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;cartao, const <a class="el" href="classEstado.html">Estado</a> &amp;destino, const <a class="el" href="classTimestamp.html">Timestamp</a> &amp;momento, string *motivo) override</td></tr>
+<tr class="memdesc:aadcd6cb6c3c03744a29ceab7911c2ecb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move um cartao informando o motivo da falha (ver <a class="el" href="classCntrServicosCartaoDeAtividade.html#acd590ea8be266de2222f6dd880a3ae7d" title="Move um cartao para o proximo estado, gravando o timestamp correto.">mover()</a>)  <br /></td></tr>
+<tr class="separator:aadcd6cb6c3c03744a29ceab7911c2ecb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff9d701bebfb88c616c3f7a2aa853741" id="r_aff9d701bebfb88c616c3f7a2aa853741"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosCartaoDeAtividade.html#aff9d701bebfb88c616c3f7a2aa853741">lerQuadro</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;cartao, <a class="el" href="classIdentificador.html">Identificador</a> *quadro) override</td></tr>
+<tr class="memdesc:aff9d701bebfb88c616c3f7a2aa853741"><td class="mdescLeft">&#160;</td><td class="mdescRight">Le o quadro ao qual o cartao pertence.  <br /></td></tr>
+<tr class="separator:aff9d701bebfb88c616c3f7a2aa853741"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fea32989ea0c2c0063203f51f2edc50" id="r_a5fea32989ea0c2c0063203f51f2edc50"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosCartaoDeAtividade.html#a5fea32989ea0c2c0063203f51f2edc50">lerDesenvolvedor</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;cartao, <a class="el" href="classEmail.html">Email</a> *desenvolvedor) override</td></tr>
+<tr class="memdesc:a5fea32989ea0c2c0063203f51f2edc50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Le o desenvolvedor responsavel pelo cartao.  <br /></td></tr>
+<tr class="separator:a5fea32989ea0c2c0063203f51f2edc50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96881e2795801b3b294bd2c51375714b" id="r_a96881e2795801b3b294bd2c51375714b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosCartaoDeAtividade.html#a96881e2795801b3b294bd2c51375714b">listarPorQuadro</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;quadro, list&lt; <a class="el" href="classCartaoDeAtividade.html">CartaoDeAtividade</a> &gt; *lista) override</td></tr>
+<tr class="memdesc:a96881e2795801b3b294bd2c51375714b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista os cartoes de um quadro ordenados por prioridade, entrada e identificador.  <br /></td></tr>
+<tr class="separator:a96881e2795801b3b294bd2c51375714b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfda72d85e1427a2146d5a43ed58a832" id="r_adfda72d85e1427a2146d5a43ed58a832"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosCartaoDeAtividade.html#adfda72d85e1427a2146d5a43ed58a832">listarPorQuadroEEstado</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;quadro, const <a class="el" href="classEstado.html">Estado</a> &amp;estado, list&lt; <a class="el" href="classCartaoDeAtividade.html">CartaoDeAtividade</a> &gt; *lista) override</td></tr>
+<tr class="memdesc:adfda72d85e1427a2146d5a43ed58a832"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista os cartoes de um quadro em um estado, com a mesma ordenacao.  <br /></td></tr>
+<tr class="separator:adfda72d85e1427a2146d5a43ed58a832"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae03e086814b5a2f60c7c1e68d887d98e" id="r_ae03e086814b5a2f60c7c1e68d887d98e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosCartaoDeAtividade.html#ae03e086814b5a2f60c7c1e68d887d98e">listarPorDesenvolvedor</a> (const <a class="el" href="classEmail.html">Email</a> &amp;desenvolvedor, list&lt; <a class="el" href="classCartaoDeAtividade.html">CartaoDeAtividade</a> &gt; *lista) override</td></tr>
+<tr class="memdesc:ae03e086814b5a2f60c7c1e68d887d98e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista os cartoes de um desenvolvedor com a mesma ordenacao.  <br /></td></tr>
+<tr class="separator:ae03e086814b5a2f60c7c1e68d887d98e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee7453391d7a4641f9183667b4452ca6" id="r_aee7453391d7a4641f9183667b4452ca6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosCartaoDeAtividade.html#aee7453391d7a4641f9183667b4452ca6">lerContagem</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;quadro, int &amp;aFazer, int &amp;fazendo, int &amp;feito) override</td></tr>
+<tr class="memdesc:aee7453391d7a4641f9183667b4452ca6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conta os cartoes de um quadro por coluna.  <br /></td></tr>
+<tr class="separator:aee7453391d7a4641f9183667b4452ca6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
 <div class="textblock"><p>Controladora de servico de cartao de atividade. </p>
 <p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html" title="Interface dos servicos de cartao de atividade.">IServicosCartaoDeAtividade</a> com todas as regras de negocio:</p>
-<p>criar: quadro e desenvolvedor devem existir; estado inicial obrigatorio "A FAZER".</p>
+<p>criar: quadro e desenvolvedor devem existir; o desenvolvedor deve ter papel DESENVOLVEDOR; estado inicial obrigatorio "A FAZER"; dados completos. Se entrada estiver vazia, o servico grava o instante atual.</p>
 <p>atualizar: altera apenas nome, descricao, prioridade e tamanho; preserva estado, entrada, inicio, termino e relacoes.</p>
 <p>mover (A FAZER -&gt; FAZENDO):</p><ul>
 <li>Falha se WIP atual do quadro &gt;= limite do quadro.</li>
@@ -292,16 +313,16 @@ Membros Públicos</h2></td></tr>
 <p>Cria um cartao; exige quadro e desenvolvedor existentes e estado A FAZER. </p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
-    <tr><td class="paramname">cartao</td><td>Objeto com estado "A FAZER" e entrada preenchida </td></tr>
+    <tr><td class="paramname">cartao</td><td>Objeto com estado "A FAZER"; entrada/inicio/termino podem ficar vazios (o servico preenche) </td></tr>
     <tr><td class="paramname">quadro</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do quadro (deve existir) </td></tr>
-    <tr><td class="paramname">desenvolvedor</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> do desenvolvedor (deve existir em <a class="el" href="classContainerPessoas.html" title="Repositorio de pessoas em memoria.">ContainerPessoas</a>) </td></tr>
+    <tr><td class="paramname">desenvolvedor</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> do desenvolvedor (deve existir e ter papel DESENVOLVEDOR) </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="retval"><dt>Valores Retornados</dt><dd>
   <table class="retval">
     <tr><td class="paramname">true</td><td>Criado com sucesso </td></tr>
-    <tr><td class="paramname">false</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> duplicado, quadro inexistente, desenvolvedor inexistente ou estado diferente de A FAZER </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> duplicado, dados incompletos, quadro inexistente, desenvolvedor inexistente/sem papel DESENVOLVEDOR ou estado diferente de A FAZER </td></tr>
   </table>
   </dd>
 </dl>
@@ -393,6 +414,128 @@ Membros Públicos</h2></td></tr>
 </dl>
 
 <p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#a04b28c616dc6002f6859289e926ef912">IServicosCartaoDeAtividade</a>.</p>
+
+</div>
+</div>
+<a id="aee7453391d7a4641f9183667b4452ca6" name="aee7453391d7a4641f9183667b4452ca6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee7453391d7a4641f9183667b4452ca6">&#9670;&#160;</a></span>lerContagem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosCartaoDeAtividade::lerContagem </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>quadro</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&#160;</td>
+          <td class="paramname"><em>aFazer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&#160;</td>
+          <td class="paramname"><em>fazendo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&#160;</td>
+          <td class="paramname"><em>feito</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Conta os cartoes de um quadro por coluna. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">quadro</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do quadro </td></tr>
+    <tr><td class="paramname">aFazer</td><td>Saida: cartoes em A FAZER </td></tr>
+    <tr><td class="paramname">fazendo</td><td>Saida: cartoes em FAZENDO </td></tr>
+    <tr><td class="paramname">feito</td><td>Saida: cartoes em FEITO </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Contagem realizada </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classQuadro.html" title="Entidade Quadro.">Quadro</a> nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#a3a7b8caf5cfa2a0bd6a94af9f62dbe8f">IServicosCartaoDeAtividade</a>.</p>
+
+</div>
+</div>
+<a id="a5fea32989ea0c2c0063203f51f2edc50" name="a5fea32989ea0c2c0063203f51f2edc50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fea32989ea0c2c0063203f51f2edc50">&#9670;&#160;</a></span>lerDesenvolvedor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosCartaoDeAtividade::lerDesenvolvedor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>cartao</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classEmail.html">Email</a> *&#160;</td>
+          <td class="paramname"><em>desenvolvedor</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Le o desenvolvedor responsavel pelo cartao. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cartao</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do cartao </td></tr>
+    <tr><td class="paramname">desenvolvedor</td><td>Saida: email do desenvolvedor </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Encontrado </td></tr>
+    <tr><td class="paramname">false</td><td>Cartao nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#a5efae6d34386a7bffd1ebcf5412e797c">IServicosCartaoDeAtividade</a>.</p>
 
 </div>
 </div>
@@ -503,6 +646,60 @@ Membros Públicos</h2></td></tr>
 </dl>
 
 <p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#ac02a7ac9715c8ad2cf5968bd8c54a44c">IServicosCartaoDeAtividade</a>.</p>
+
+</div>
+</div>
+<a id="aff9d701bebfb88c616c3f7a2aa853741" name="aff9d701bebfb88c616c3f7a2aa853741"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff9d701bebfb88c616c3f7a2aa853741">&#9670;&#160;</a></span>lerQuadro()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosCartaoDeAtividade::lerQuadro </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>cartao</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIdentificador.html">Identificador</a> *&#160;</td>
+          <td class="paramname"><em>quadro</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Le o quadro ao qual o cartao pertence. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cartao</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do cartao </td></tr>
+    <tr><td class="paramname">quadro</td><td>Saida: identificador do quadro </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Encontrado </td></tr>
+    <tr><td class="paramname">false</td><td>Cartao nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#a16a19aa8eeff0158ea9fd434d8fbe539">IServicosCartaoDeAtividade</a>.</p>
 
 </div>
 </div>
@@ -714,6 +911,175 @@ Membros Públicos</h2></td></tr>
 
 </div>
 </div>
+<a id="ae03e086814b5a2f60c7c1e68d887d98e" name="ae03e086814b5a2f60c7c1e68d887d98e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae03e086814b5a2f60c7c1e68d887d98e">&#9670;&#160;</a></span>listarPorDesenvolvedor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosCartaoDeAtividade::listarPorDesenvolvedor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classEmail.html">Email</a> &amp;&#160;</td>
+          <td class="paramname"><em>desenvolvedor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">list&lt; <a class="el" href="classCartaoDeAtividade.html">CartaoDeAtividade</a> &gt; *&#160;</td>
+          <td class="paramname"><em>lista</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lista os cartoes de um desenvolvedor com a mesma ordenacao. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">desenvolvedor</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> do desenvolvedor (deve existir) </td></tr>
+    <tr><td class="paramname">lista</td><td>Saida: cartoes (sobrescrita) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Listagem realizada </td></tr>
+    <tr><td class="paramname">false</td><td>Desenvolvedor nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#a816bd33fd5563d621f86a190e4d0d3f4">IServicosCartaoDeAtividade</a>.</p>
+
+</div>
+</div>
+<a id="a96881e2795801b3b294bd2c51375714b" name="a96881e2795801b3b294bd2c51375714b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96881e2795801b3b294bd2c51375714b">&#9670;&#160;</a></span>listarPorQuadro()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosCartaoDeAtividade::listarPorQuadro </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>quadro</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">list&lt; <a class="el" href="classCartaoDeAtividade.html">CartaoDeAtividade</a> &gt; *&#160;</td>
+          <td class="paramname"><em>lista</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lista os cartoes de um quadro ordenados por prioridade, entrada e identificador. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">quadro</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do quadro (deve existir) </td></tr>
+    <tr><td class="paramname">lista</td><td>Saida: cartoes (sobrescrita) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Listagem realizada </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classQuadro.html" title="Entidade Quadro.">Quadro</a> nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#aed18bdc0d3da49b2558fecdd840eadae">IServicosCartaoDeAtividade</a>.</p>
+
+</div>
+</div>
+<a id="adfda72d85e1427a2146d5a43ed58a832" name="adfda72d85e1427a2146d5a43ed58a832"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfda72d85e1427a2146d5a43ed58a832">&#9670;&#160;</a></span>listarPorQuadroEEstado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosCartaoDeAtividade::listarPorQuadroEEstado </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>quadro</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classEstado.html">Estado</a> &amp;&#160;</td>
+          <td class="paramname"><em>estado</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">list&lt; <a class="el" href="classCartaoDeAtividade.html">CartaoDeAtividade</a> &gt; *&#160;</td>
+          <td class="paramname"><em>lista</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lista os cartoes de um quadro em um estado, com a mesma ordenacao. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">quadro</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do quadro (deve existir) </td></tr>
+    <tr><td class="paramname">estado</td><td><a class="el" href="classEstado.html" title="Domínio Estado.">Estado</a> (coluna) filtrado </td></tr>
+    <tr><td class="paramname">lista</td><td>Saida: cartoes (sobrescrita) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Listagem realizada </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classQuadro.html" title="Entidade Quadro.">Quadro</a> nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#a00a83331477c52d3f2872a05932b136f">IServicosCartaoDeAtividade</a>.</p>
+
+</div>
+</div>
 <a id="acd590ea8be266de2222f6dd880a3ae7d" name="acd590ea8be266de2222f6dd880a3ae7d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acd590ea8be266de2222f6dd880a3ae7d">&#9670;&#160;</a></span>mover()</h2>
 
@@ -776,6 +1142,74 @@ Membros Públicos</h2></td></tr>
 </dl>
 
 <p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#af802fb155b7074734a81c1b8e5548f25">IServicosCartaoDeAtividade</a>.</p>
+
+</div>
+</div>
+<a id="aadcd6cb6c3c03744a29ceab7911c2ecb" name="aadcd6cb6c3c03744a29ceab7911c2ecb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadcd6cb6c3c03744a29ceab7911c2ecb">&#9670;&#160;</a></span>moverComMotivo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosCartaoDeAtividade::moverComMotivo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>cartao</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classEstado.html">Estado</a> &amp;&#160;</td>
+          <td class="paramname"><em>destino</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classTimestamp.html">Timestamp</a> &amp;&#160;</td>
+          <td class="paramname"><em>momento</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string *&#160;</td>
+          <td class="paramname"><em>motivo</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move um cartao informando o motivo da falha (ver <a class="el" href="classCntrServicosCartaoDeAtividade.html#acd590ea8be266de2222f6dd880a3ae7d" title="Move um cartao para o proximo estado, gravando o timestamp correto.">mover()</a>) </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cartao</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do cartao </td></tr>
+    <tr><td class="paramname">destino</td><td><a class="el" href="classEstado.html" title="Domínio Estado.">Estado</a> destino </td></tr>
+    <tr><td class="paramname">momento</td><td>Instante da movimentacao </td></tr>
+    <tr><td class="paramname">motivo</td><td>Saida opcional (nullptr aceito): causa da falha em portugues </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Movido </td></tr>
+    <tr><td class="paramname">false</td><td>Falha; *motivo preenchido quando informado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosCartaoDeAtividade.html#a2072951a128e4ad8c959951b54086e07">IServicosCartaoDeAtividade</a>.</p>
 
 </div>
 </div>

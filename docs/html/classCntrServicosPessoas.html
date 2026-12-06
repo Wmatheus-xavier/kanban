@@ -114,8 +114,11 @@ Membros Públicos</h2></td></tr>
 <tr class="memdesc:ab498a86650cd7c5a3652441cd54dbff3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Le os dados de uma pessoa pelo email.  <br /></td></tr>
 <tr class="separator:ab498a86650cd7c5a3652441cd54dbff3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae77d71209f6cc2df8a4ad39510286664" id="r_ae77d71209f6cc2df8a4ad39510286664"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosPessoas.html#ae77d71209f6cc2df8a4ad39510286664">atualizar</a> (const <a class="el" href="classPessoa.html">Pessoa</a> &amp;pessoa) override</td></tr>
-<tr class="memdesc:ae77d71209f6cc2df8a4ad39510286664"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza nome, senha e papel de uma pessoa; email nao e alterado.  <br /></td></tr>
+<tr class="memdesc:ae77d71209f6cc2df8a4ad39510286664"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza nome e senha de uma pessoa; email e papel nao sao alterados.  <br /></td></tr>
 <tr class="separator:ae77d71209f6cc2df8a4ad39510286664"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0106817ce302e47550b08f72ae7d53b3" id="r_a0106817ce302e47550b08f72ae7d53b3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosPessoas.html#a0106817ce302e47550b08f72ae7d53b3">atualizarPapel</a> (const <a class="el" href="classEmail.html">Email</a> &amp;solicitante, const <a class="el" href="classEmail.html">Email</a> &amp;alvo, const <a class="el" href="classPapel.html">Papel</a> &amp;papel) override</td></tr>
+<tr class="memdesc:a0106817ce302e47550b08f72ae7d53b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Troca o papel de uma pessoa (apenas gestor; bloqueado se houver vinculos)  <br /></td></tr>
+<tr class="separator:a0106817ce302e47550b08f72ae7d53b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a80654ba26490047addd0d2047ea6a8b8" id="r_a80654ba26490047addd0d2047ea6a8b8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosPessoas.html#a80654ba26490047addd0d2047ea6a8b8">excluir</a> (const <a class="el" href="classEmail.html">Email</a> &amp;email) override</td></tr>
 <tr class="memdesc:a80654ba26490047addd0d2047ea6a8b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exclui uma pessoa; falha se ela tiver vinculos ativos.  <br /></td></tr>
 <tr class="separator:a80654ba26490047addd0d2047ea6a8b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -126,8 +129,9 @@ Membros Públicos</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
 <div class="textblock"><p>Controladora de servico de pessoas. </p>
 <p>Implementa <a class="el" href="classIServicosPessoas.html" title="Interface dos servicos de pessoa.">IServicosPessoas</a> aplicando as seguintes regras de negocio:</p><ul>
-<li>criar: falha se o email ja estiver cadastrado.</li>
-<li>atualizar: nao altera o email (chave primaria); falha se pessoa nao existe.</li>
+<li>criar: falha se o email ja estiver cadastrado ou se faltar nome/senha/papel.</li>
+<li>atualizar: nao altera email nem papel; falha se pessoa nao existe.</li>
+<li>atualizarPapel: so por solicitante GESTOR e sem vinculos (projetos/cartoes).</li>
 <li>excluir: falha se a pessoa for gestor de ao menos um projeto, ou desenvolvedor de ao menos um cartao de atividade. </li>
 </ul>
 </div><h2 class="groupheader">Construtores e Destrutores</h2>
@@ -200,7 +204,7 @@ Membros Públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Atualiza nome, senha e papel de uma pessoa; email nao e alterado. </p>
+<p>Atualiza nome e senha de uma pessoa; email e papel nao sao alterados. </p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">pessoa</td><td>Objeto com email existente e novos dados </td></tr>
@@ -210,12 +214,73 @@ Membros Públicos</h2></td></tr>
 <dl class="retval"><dt>Valores Retornados</dt><dd>
   <table class="retval">
     <tr><td class="paramname">true</td><td>Atualizado com sucesso </td></tr>
-    <tr><td class="paramname">false</td><td><a class="el" href="classPessoa.html" title="Entidade Pessoa.">Pessoa</a> nao encontrada </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classPessoa.html" title="Entidade Pessoa.">Pessoa</a> nao encontrada, dados incompletos ou papel diferente do cadastrado </td></tr>
   </table>
   </dd>
 </dl>
 
 <p>Implementa <a class="el" href="classIServicosPessoas.html#a1d188a6c64aa8e261f7c618984ed36fb">IServicosPessoas</a>.</p>
+
+</div>
+</div>
+<a id="a0106817ce302e47550b08f72ae7d53b3" name="a0106817ce302e47550b08f72ae7d53b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0106817ce302e47550b08f72ae7d53b3">&#9670;&#160;</a></span>atualizarPapel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosPessoas::atualizarPapel </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classEmail.html">Email</a> &amp;&#160;</td>
+          <td class="paramname"><em>solicitante</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classEmail.html">Email</a> &amp;&#160;</td>
+          <td class="paramname"><em>alvo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classPapel.html">Papel</a> &amp;&#160;</td>
+          <td class="paramname"><em>papel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Troca o papel de uma pessoa (apenas gestor; bloqueado se houver vinculos) </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">solicitante</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> de quem pede (deve ser GESTOR) </td></tr>
+    <tr><td class="paramname">alvo</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> da pessoa alvo </td></tr>
+    <tr><td class="paramname">papel</td><td>Novo papel </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td><a class="el" href="classPapel.html" title="Domínio Papel.">Papel</a> alterado ou ja igual </td></tr>
+    <tr><td class="paramname">false</td><td>Solicitante nao gestor, alvo inexistente ou com vinculos </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosPessoas.html#a2cc4f779941212ca90e30a6df4a7724a">IServicosPessoas</a>.</p>
 
 </div>
 </div>
