@@ -1412,3 +1412,104 @@ ftxui::Element TuiApp::renderModalAtual() {
                 corpo.push_back(text(" -- Somente leitura --") | color(tema.textoSuave));
                 corpo.push_back(renderCampoForm("Estado", text(crtEstado) | color(tema.textoSuave), "", "", tema));
                 corpo.push_back(renderCampoForm("Entrada", text(crtEntrada) | color(tema.textoSuave), "", "", tema));
+                corpo.push_back(renderCampoForm("Inicio", text(crtInicio) | color(tema.textoSuave), "", "", tema));
+                corpo.push_back(renderCampoForm("Termino", text(crtTermino) | color(tema.textoSuave), "", "", tema));
+                corpo.push_back(renderCampoForm("Ciclo / Lead", text(crtCicloLead) | color(tema.textoSuave), "", "", tema));
+            }
+            if (!crtErroGeral.empty()) {
+                corpo.push_back(text(" " + tema.symErro + " " + crtErroGeral) | color(tema.erro));
+            }
+            corpo.push_back(text(""));
+            corpo.push_back(compCartao->ChildAt(6)->Render() | center);
+
+            return bordaModal(vbox(std::move(corpo)) | size(WIDTH, EQUAL, larg), tema) |
+                   color(tema.foco) | bgcolor(tema.fundo);
+        }
+
+        case Modal::METRICAS:
+            return renderModalMetricas();
+        case Modal::AJUDA:
+            return renderModalAjuda();
+        case Modal::TUTORIAL:
+            return renderModalTutorial(tutorial, compTutorial, screen.dimx(), tema);
+        case Modal::TESTE_FUMACA:
+            return renderModalTesteFumaca();
+        case Modal::CONFIRMAR:
+            return bordaModal(vbox({
+                text(" " + confTitulo + " ") | bold | color(tema.aviso) | center,
+                separator(),
+                text(confSubtitulo) | color(tema.texto) | center,
+                text("Esta acao nao pode ser desfeita.") | color(tema.textoSuave) | center,
+                text(""),
+                compConfirmar->Render() | center
+            }) | size(WIDTH, EQUAL, 44), tema) | color(tema.foco) | bgcolor(tema.fundo);
+        case Modal::NENHUM:
+            return ftxui::text("");
+    }
+    return ftxui::text("");
+}
+
+ftxui::Element TuiApp::renderTelaAtual() {
+    using namespace ftxui;
+    atualizarExpiracaoMensagem();
+
+    if (screen.dimx() < 80 || screen.dimy() < 24) {
+        return text("Aumente o terminal (min. 80x24)") | bold | color(tema.aviso) | center;
+    }
+
+    string breadcrumb = "Kanban";
+    string rodape;
+    Element corpo;
+
+    switch (tela) {
+        case Tela::BOAS_VINDAS:
+            corpo = renderBoasVindas();
+            rodape = "Setas escolher . Enter confirmar . d demo . F1 ajuda . Ctrl+Q sair";
+            break;
+        case Tela::PROJETOS:
+            breadcrumb += " " + tema.symSetaDir + " Projetos";
+            corpo = renderProjetos();
+            rodape = ehGestor()
+                ? "Enter abrir . n novo . e editar . x excluir . F3 tutorial . F1 ajuda . Esc sair"
+                : "Enter abrir . F2 usuarios . F1 ajuda . F3 tutorial . Ctrl+L sair da conta";
+            break;
+        case Tela::QUADROS:
+            breadcrumb += " " + tema.symSetaDir + " " + projetoAtualId + " " + projetoAtualNome;
+            corpo = renderQuadros();
+            rodape = ehGestor()
+                ? "Enter abrir quadro . n novo . e editar . x excluir . F2 usuarios . Esc voltar"
+                : "Enter abrir quadro . F2 usuarios . F1 ajuda . Esc voltar";
+            break;
+        case Tela::KANBAN:
+            breadcrumb += " " + tema.symSetaDir + " " + projetoAtualId + " " +
+                          tema.symSetaDir + " " + quadroAtualId + " " + quadroAtualNome;
+            corpo = renderKanban();
+            rodape = ehGestor()
+                ? "Setas nav . m mover . Enter abrir . n novo . e editar . x excluir . i metricas . Esc"
+                : "Setas nav . m mover . Enter abrir . i metricas . F1 ajuda . Esc voltar";
+            break;
+        case Tela::USUARIOS:
+            breadcrumb += " " + tema.symSetaDir + " Usuarios";
+            corpo = renderUsuarios();
+            rodape = "Tab painel . Setas escolher . Ctrl+S salvar perfil . Esc voltar";
+            break;
+    }
+
+    if (modal != Modal::NENHUM) {
+        if (modal == Modal::LOGIN) rodape = "Tab campo . Enter entrar . Esc voltar";
+        else if (modal == Modal::CADASTRO || modal == Modal::FORM_PROJETO ||
+                 modal == Modal::FORM_QUADRO || modal == Modal::FORM_CARTAO) {
+            rodape = "Tab campo . Ctrl+S salvar . Esc cancelar";
+        } else if (modal == Modal::CONFIRMAR) {
+            rodape = "Setas escolher . Enter confirmar . Esc cancelar";
+        } else if (modal == Modal::AJUDA) {
+            rodape = "Tab alternar aba . Enter selecionar . Esc fechar";
+        } else if (modal == Modal::TUTORIAL) {
+            rodape = "Setas escolher . Enter confirmar . Esc pular";
+        } else {
+            rodape = "Esc fechar";
+        }
+    }
+
+    Elements estrutura;
+    estrutura.push_back(renderCabecalho(breadcrumb, logado ? emailLogado.getEmail() : "",
