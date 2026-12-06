@@ -18,6 +18,7 @@ bool ContainerQuadros::incluir(const Quadro& quadro, const Identificador& projet
     if (dados.count(chave)) return false;
     dados[chave]    = quadro;
     projetos[chave] = projeto.getValor();
+    notificar();
     return true;
 }
 
@@ -43,6 +44,7 @@ bool ContainerQuadros::atualizar(const Quadro& quadro) {
     auto it = dados.find(chave);
     if (it == dados.end()) return false;
     it->second = quadro;
+    notificar();
     return true;
 }
 
@@ -52,6 +54,7 @@ bool ContainerQuadros::remover(const Identificador& identificador) {
     if (it == dados.end()) return false;
     dados.erase(it);
     projetos.erase(chave);
+    notificar();
     return true;
 }
 
@@ -72,6 +75,17 @@ bool ContainerQuadros::projetoTemQuadros(const Identificador& projeto) const {
         if (par.second == projeto.getValor()) return true;
     }
     return false;
+}
+
+list<Identificador> ContainerQuadros::listarPorProjeto(const Identificador& projeto) const {
+    list<Identificador> resultado;
+    for (auto& par : projetos) {
+        if (par.second == projeto.getValor()) {
+            auto it = dados.find(par.first);
+            if (it != dados.end()) resultado.push_back(it->second.getIdentificador());
+        }
+    }
+    return resultado;
 }
 
 // ---------------------------------------------------------------------------
