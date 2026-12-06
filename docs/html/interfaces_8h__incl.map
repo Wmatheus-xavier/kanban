@@ -1,16 +1,17 @@
 <map id="interfaces/interfaces.h" name="interfaces/interfaces.h">
-<area shape="rect" id="Node000001" title="Declaracao das interfaces que conectam as camadas de servico e apresentacao." alt="" coords="5,5,173,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="9,79,52,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,33,51,70,47,67,78,29"/>
-<area shape="rect" id="Node000003" href="$dominios_8h.html" title="Declaração das classes de domínio do sistema Kanban." alt="" coords="74,152,225,177"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="95,30,118,103,137,139,132,141,114,105,90,32"/>
-<area shape="rect" id="Node000007" href="$entidades_8h.html" title="Declaração das classes de entidade do sistema Kanban." alt="" coords="127,79,294,104"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="110,28,181,69,178,74,107,33"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="39,225,97,251"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="138,179,93,218,90,214,135,175"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="121,225,177,251"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="152,178,152,212,147,212,147,178"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="202,225,289,251"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="166,175,220,215,217,219,163,180"/>
-<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="203,106,170,143,166,140,199,103"/>
+<area shape="rect" id="Node000001" title="Declaracao das interfaces que conectam as camadas de servico e apresentacao." alt="" coords="27,5,195,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,48,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,33,53,72,49,67,95,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="72,225,131,251"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="113,31,105,211,100,211,108,31"/>
+<area shape="rect" id="Node000004" href="$dominios_8h.html" title="Declaração das classes de domínio do sistema Kanban." alt="" coords="123,152,274,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="120,30,187,139,182,142,116,33"/>
+<area shape="rect" id="Node000007" href="$entidades_8h.html" title="Declaração das classes de entidade do sistema Kanban." alt="" coords="174,79,341,104"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="135,28,222,70,220,75,133,33"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="185,180,130,219,127,215,181,175"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="163,225,219,251"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="200,178,196,212,191,212,195,177"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="243,225,330,251"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="214,175,263,214,260,219,211,179"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="250,106,219,143,215,140,246,103"/>
 </map>
