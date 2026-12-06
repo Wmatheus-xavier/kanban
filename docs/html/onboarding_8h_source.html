@@ -1,0 +1,188 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kanban: Código-Fonte de apresentacao/onboarding.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Kanban
+   </div>
+   <div id="projectbrief">Sistema de apoio a gestao de projetos com o metodo Kanban</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_78015d4a88d21dcbe8c670230b613833.html">apresentacao</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">onboarding.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="onboarding_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef KANBAN_APRESENTACAO_ONBOARDING_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define KANBAN_APRESENTACAO_ONBOARDING_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;ftxui/component/component.hpp&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;ftxui/dom/elements.hpp&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="tema_8h.html">apresentacao/tema.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="interfaces_8h.html">interfaces/interfaces.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">using namespace </span>std;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">   23</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a> {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_enumvalue" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a60ad03d02cc36c7866c9c9b67c4675c4">INATIVO</a>,       </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <a class="code hl_enumvalue" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a84277bf6e76cc7572da8c5262816f70c">CRIAR_PROJETO</a>, </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_enumvalue" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1ac1943016966437369ffaa483c5bc6a16">CRIAR_QUADRO</a>,  </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_enumvalue" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a5807c634a5ec68e044526e9004ac1a1e">CRIAR_CARTAO</a>,  </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_enumvalue" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1af7801e85187b589844a44e31f0e7a7dd">MOVER_CARTAO</a>,  </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_enumvalue" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a9495ba1109816bef65a10944ca5a3740">CONCLUIDO</a>      </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>};</div>
+</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="foldopen" id="foldopen00035" data-start="{" data-end="};">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">   35</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">AbaAjuda</a> {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_enumvalue" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fdeaf2962f9da723d77deb80e3264040f04b">ATALHOS</a>,   </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_enumvalue" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fdea4b24cf6c899071d535bcd04a2fd71df2">GLOSSARIO</a>  </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>};</div>
+</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="};">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structEstadoTutorial.html">   43</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structEstadoTutorial.html">EstadoTutorial</a> {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structEstadoTutorial.html#a43131e6421ae90e17366571100bf54c2">   44</a></span>    <a class="code hl_enumeration" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a> <a class="code hl_variable" href="structEstadoTutorial.html#a43131e6421ae90e17366571100bf54c2">passo</a> = <a class="code hl_enumvalue" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a60ad03d02cc36c7866c9c9b67c4675c4">PassoTutorial::INATIVO</a>; </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structEstadoTutorial.html#a6389b4aeef1f213b2308882f0703b534">   45</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structEstadoTutorial.html#a6389b4aeef1f213b2308882f0703b534">ativo</a> = <span class="keyword">false</span>;                           </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structEstadoTutorial.html#ac8b0928c0b2684c8a47f711d2cc0070f">   46</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structEstadoTutorial.html#ac8b0928c0b2684c8a47f711d2cc0070f">primeiraVezOferecido</a> = <span class="keyword">false</span>;            </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keywordtype">string</span> <a class="code hl_function" href="onboarding_8h.html#abd0e7d50c8a02686b8eb75827b33f869">tituloPassoTutorial</a>(<a class="code hl_enumeration" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a> passo);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keywordtype">string</span> <a class="code hl_function" href="onboarding_8h.html#af354c045334e7a7e78b5f60c6a909606">instrucaoPassoTutorial</a>(<a class="code hl_enumeration" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a> passo, <span class="keywordtype">bool</span> ehGestor);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>ftxui::Element <a class="code hl_function" href="onboarding_8h.html#a6b102520a2b9dbe3e328422c6f852a14">renderBannerTutorial</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structEstadoTutorial.html">EstadoTutorial</a>&amp; estado,</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                                    <span class="keywordtype">bool</span> ehGestor,</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                                    <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; tema);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>ftxui::Element <a class="code hl_function" href="onboarding_8h.html#a66f315344f5c8301279825619c949889">renderModalTutorial</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structEstadoTutorial.html">EstadoTutorial</a>&amp; estado,</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>                                   ftxui::Component botoes,</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                                   <span class="keywordtype">int</span> larguraMax,</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>                                   <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; tema);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>ftxui::Element <a class="code hl_function" href="onboarding_8h.html#ab2450bafc36fbed0c4c927e5f8e44e61">renderModalAjudaContextual</a>(<span class="keywordtype">int</span> telaIdx,</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                                          <span class="keywordtype">bool</span> ehGestor,</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                                          <span class="keywordtype">bool</span> logado,</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>                                          <a class="code hl_enumeration" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">AbaAjuda</a> aba,</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>                                          ftxui::Component btnAtalhos,</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                                          ftxui::Component btnGloss,</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                                          ftxui::Component btnFechar,</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                                          <span class="keywordtype">int</span> larguraMax,</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                                          <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; tema);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="keywordtype">bool</span> <a class="code hl_function" href="onboarding_8h.html#ab7078858ba3a04b1fa6db464b24362a3">carregarProjetoDemo</a>(<a class="code hl_class" href="classIServicosPessoas.html">IServicosPessoas</a>* svcPessoas,</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                         <a class="code hl_class" href="classIServicosProjetos.html">IServicosProjetos</a>* svcProjetos,</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>                         <a class="code hl_class" href="classIServicosQuadros.html">IServicosQuadros</a>* svcQuadros,</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                         <a class="code hl_class" href="classIServicosCartaoDeAtividade.html">IServicosCartaoDeAtividade</a>* svcCartoes,</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>                         <span class="keyword">const</span> <a class="code hl_class" href="classEmail.html">Email</a>* gestorPreferencial,</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                         <span class="keywordtype">string</span>&amp; outMensagem);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="preprocessor">#endif </span><span class="comment">// KANBAN_APRESENTACAO_ONBOARDING_H</span></div>
+<div class="ttc" id="aclassEmail_html"><div class="ttname"><a href="classEmail.html">Email</a></div><div class="ttdoc">Domínio Email.</div><div class="ttdef"><b>Definição</b> dominios.h:219</div></div>
+<div class="ttc" id="aclassIServicosCartaoDeAtividade_html"><div class="ttname"><a href="classIServicosCartaoDeAtividade.html">IServicosCartaoDeAtividade</a></div><div class="ttdoc">Interface dos servicos de cartao de atividade.</div><div class="ttdef"><b>Definição</b> interfaces.h:365</div></div>
+<div class="ttc" id="aclassIServicosPessoas_html"><div class="ttname"><a href="classIServicosPessoas.html">IServicosPessoas</a></div><div class="ttdoc">Interface dos servicos de pessoa.</div><div class="ttdef"><b>Definição</b> interfaces.h:74</div></div>
+<div class="ttc" id="aclassIServicosProjetos_html"><div class="ttname"><a href="classIServicosProjetos.html">IServicosProjetos</a></div><div class="ttdoc">Interface dos servicos de projeto.</div><div class="ttdef"><b>Definição</b> interfaces.h:176</div></div>
+<div class="ttc" id="aclassIServicosQuadros_html"><div class="ttname"><a href="classIServicosQuadros.html">IServicosQuadros</a></div><div class="ttdoc">Interface dos servicos de quadro.</div><div class="ttdef"><b>Definição</b> interfaces.h:266</div></div>
+<div class="ttc" id="ainterfaces_8h_html"><div class="ttname"><a href="interfaces_8h.html">interfaces.h</a></div><div class="ttdoc">Declaracao das interfaces que conectam as camadas de servico e apresentacao.</div></div>
+<div class="ttc" id="aonboarding_8h_html_a3141d62ef49454b21c4f0e7130578fde"><div class="ttname"><a href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">AbaAjuda</a></div><div class="ttdeci">AbaAjuda</div><div class="ttdoc">Abas disponiveis no modal de ajuda.</div><div class="ttdef"><b>Definição</b> onboarding.h:35</div></div>
+<div class="ttc" id="aonboarding_8h_html_a3141d62ef49454b21c4f0e7130578fdea4b24cf6c899071d535bcd04a2fd71df2"><div class="ttname"><a href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fdea4b24cf6c899071d535bcd04a2fd71df2">AbaAjuda::GLOSSARIO</a></div><div class="ttdeci">@ GLOSSARIO</div><div class="ttdoc">Definicoes de termos do Kanban.</div></div>
+<div class="ttc" id="aonboarding_8h_html_a3141d62ef49454b21c4f0e7130578fdeaf2962f9da723d77deb80e3264040f04b"><div class="ttname"><a href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fdeaf2962f9da723d77deb80e3264040f04b">AbaAjuda::ATALHOS</a></div><div class="ttdeci">@ ATALHOS</div><div class="ttdoc">Cola de atalhos contextual e formatos.</div></div>
+<div class="ttc" id="aonboarding_8h_html_a66f315344f5c8301279825619c949889"><div class="ttname"><a href="onboarding_8h.html#a66f315344f5c8301279825619c949889">renderModalTutorial</a></div><div class="ttdeci">ftxui::Element renderModalTutorial(const EstadoTutorial &amp;estado, ftxui::Component botoes, int larguraMax, const Tema &amp;tema)</div><div class="ttdoc">Renderiza o modal de boas-vindas e controle do tutorial.</div><div class="ttdef"><b>Definição</b> onboarding.cpp:65</div></div>
+<div class="ttc" id="aonboarding_8h_html_a6b102520a2b9dbe3e328422c6f852a14"><div class="ttname"><a href="onboarding_8h.html#a6b102520a2b9dbe3e328422c6f852a14">renderBannerTutorial</a></div><div class="ttdeci">ftxui::Element renderBannerTutorial(const EstadoTutorial &amp;estado, bool ehGestor, const Tema &amp;tema)</div><div class="ttdoc">Renderiza o banner compacto do tutorial abaixo do cabecalho.</div><div class="ttdef"><b>Definição</b> onboarding.cpp:47</div></div>
+<div class="ttc" id="aonboarding_8h_html_ab2450bafc36fbed0c4c927e5f8e44e61"><div class="ttname"><a href="onboarding_8h.html#ab2450bafc36fbed0c4c927e5f8e44e61">renderModalAjudaContextual</a></div><div class="ttdeci">ftxui::Element renderModalAjudaContextual(int telaIdx, bool ehGestor, bool logado, AbaAjuda aba, ftxui::Component btnAtalhos, ftxui::Component btnGloss, ftxui::Component btnFechar, int larguraMax, const Tema &amp;tema)</div><div class="ttdoc">Renderiza o modal de ajuda contextual com cola de atalhos e glossario.</div><div class="ttdef"><b>Definição</b> onboarding.cpp:92</div></div>
+<div class="ttc" id="aonboarding_8h_html_ab7078858ba3a04b1fa6db464b24362a3"><div class="ttname"><a href="onboarding_8h.html#ab7078858ba3a04b1fa6db464b24362a3">carregarProjetoDemo</a></div><div class="ttdeci">bool carregarProjetoDemo(IServicosPessoas *svcPessoas, IServicosProjetos *svcProjetos, IServicosQuadros *svcQuadros, IServicosCartaoDeAtividade *svcCartoes, const Email *gestorPreferencial, string &amp;outMensagem)</div><div class="ttdoc">Cria um projeto de exemplo completo (gestor, dev, projeto, quadro e 3 cartoes)</div><div class="ttdef"><b>Definição</b> onboarding.cpp:160</div></div>
+<div class="ttc" id="aonboarding_8h_html_abd0e7d50c8a02686b8eb75827b33f869"><div class="ttname"><a href="onboarding_8h.html#abd0e7d50c8a02686b8eb75827b33f869">tituloPassoTutorial</a></div><div class="ttdeci">string tituloPassoTutorial(PassoTutorial passo)</div><div class="ttdoc">Retorna o titulo curto do passo atual do tutorial.</div><div class="ttdef"><b>Definição</b> onboarding.cpp:15</div></div>
+<div class="ttc" id="aonboarding_8h_html_ae5162ed338947c3bb21b3993e3bfefc1"><div class="ttname"><a href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a></div><div class="ttdeci">PassoTutorial</div><div class="ttdoc">Etapas do tutorial interativo guiado.</div><div class="ttdef"><b>Definição</b> onboarding.h:23</div></div>
+<div class="ttc" id="aonboarding_8h_html_ae5162ed338947c3bb21b3993e3bfefc1a5807c634a5ec68e044526e9004ac1a1e"><div class="ttname"><a href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a5807c634a5ec68e044526e9004ac1a1e">PassoTutorial::CRIAR_CARTAO</a></div><div class="ttdeci">@ CRIAR_CARTAO</div><div class="ttdoc">Passo 3: abrir quadro e criar primeiro cartao.</div></div>
+<div class="ttc" id="aonboarding_8h_html_ae5162ed338947c3bb21b3993e3bfefc1a60ad03d02cc36c7866c9c9b67c4675c4"><div class="ttname"><a href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a60ad03d02cc36c7866c9c9b67c4675c4">PassoTutorial::INATIVO</a></div><div class="ttdeci">@ INATIVO</div><div class="ttdoc">Tutorial desligado.</div></div>
+<div class="ttc" id="aonboarding_8h_html_ae5162ed338947c3bb21b3993e3bfefc1a84277bf6e76cc7572da8c5262816f70c"><div class="ttname"><a href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a84277bf6e76cc7572da8c5262816f70c">PassoTutorial::CRIAR_PROJETO</a></div><div class="ttdeci">@ CRIAR_PROJETO</div><div class="ttdoc">Passo 1: criar primeiro projeto.</div></div>
+<div class="ttc" id="aonboarding_8h_html_ae5162ed338947c3bb21b3993e3bfefc1a9495ba1109816bef65a10944ca5a3740"><div class="ttname"><a href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a9495ba1109816bef65a10944ca5a3740">PassoTutorial::CONCLUIDO</a></div><div class="ttdeci">@ CONCLUIDO</div><div class="ttdoc">Tutorial finalizado.</div></div>
+<div class="ttc" id="aonboarding_8h_html_ae5162ed338947c3bb21b3993e3bfefc1ac1943016966437369ffaa483c5bc6a16"><div class="ttname"><a href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1ac1943016966437369ffaa483c5bc6a16">PassoTutorial::CRIAR_QUADRO</a></div><div class="ttdeci">@ CRIAR_QUADRO</div><div class="ttdoc">Passo 2: abrir projeto e criar primeiro quadro.</div></div>
+<div class="ttc" id="aonboarding_8h_html_ae5162ed338947c3bb21b3993e3bfefc1af7801e85187b589844a44e31f0e7a7dd"><div class="ttname"><a href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1af7801e85187b589844a44e31f0e7a7dd">PassoTutorial::MOVER_CARTAO</a></div><div class="ttdeci">@ MOVER_CARTAO</div><div class="ttdoc">Passo 4: mover cartao para FAZENDO ou FEITO.</div></div>
+<div class="ttc" id="aonboarding_8h_html_af354c045334e7a7e78b5f60c6a909606"><div class="ttname"><a href="onboarding_8h.html#af354c045334e7a7e78b5f60c6a909606">instrucaoPassoTutorial</a></div><div class="ttdeci">string instrucaoPassoTutorial(PassoTutorial passo, bool ehGestor)</div><div class="ttdoc">Retorna a instrucao pratica do passo atual do tutorial.</div><div class="ttdef"><b>Definição</b> onboarding.cpp:27</div></div>
+<div class="ttc" id="astructEstadoTutorial_html"><div class="ttname"><a href="structEstadoTutorial.html">EstadoTutorial</a></div><div class="ttdoc">Estado atual do tutorial interativo na sessao.</div><div class="ttdef"><b>Definição</b> onboarding.h:43</div></div>
+<div class="ttc" id="astructEstadoTutorial_html_a43131e6421ae90e17366571100bf54c2"><div class="ttname"><a href="structEstadoTutorial.html#a43131e6421ae90e17366571100bf54c2">EstadoTutorial::passo</a></div><div class="ttdeci">PassoTutorial passo</div><div class="ttdoc">Passo atual.</div><div class="ttdef"><b>Definição</b> onboarding.h:44</div></div>
+<div class="ttc" id="astructEstadoTutorial_html_a6389b4aeef1f213b2308882f0703b534"><div class="ttname"><a href="structEstadoTutorial.html#a6389b4aeef1f213b2308882f0703b534">EstadoTutorial::ativo</a></div><div class="ttdeci">bool ativo</div><div class="ttdoc">Se o banner guiado esta visivel.</div><div class="ttdef"><b>Definição</b> onboarding.h:45</div></div>
+<div class="ttc" id="astructEstadoTutorial_html_ac8b0928c0b2684c8a47f711d2cc0070f"><div class="ttname"><a href="structEstadoTutorial.html#ac8b0928c0b2684c8a47f711d2cc0070f">EstadoTutorial::primeiraVezOferecido</a></div><div class="ttdeci">bool primeiraVezOferecido</div><div class="ttdoc">Se o convite inicial ja foi exibido.</div><div class="ttdef"><b>Definição</b> onboarding.h:46</div></div>
+<div class="ttc" id="astructTema_html"><div class="ttname"><a href="structTema.html">Tema</a></div><div class="ttdoc">Conjunto de tokens visuais (cores e simbolos) da interface TUI.</div><div class="ttdef"><b>Definição</b> tema.h:22</div></div>
+<div class="ttc" id="atema_8h_html"><div class="ttname"><a href="tema_8h.html">tema.h</a></div><div class="ttdoc">Sistema de design, paleta de cores e simbolos da TUI Kanban.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>
