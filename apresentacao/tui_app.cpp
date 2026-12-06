@@ -907,3 +907,104 @@ void TuiApp::executarConfirmacao() {
     switch (acaoConfirmar) {
         case AcaoConfirmar::SAIR_PROGRAMA:
             screen.Exit();
+            break;
+        case AcaoConfirmar::DESLOGAR:
+            deslogar();
+            definirMensagem(TipoMensagem::SUCESSO, "Sessao encerrada.");
+            break;
+        case AcaoConfirmar::EXCLUIR_PROJETO: {
+            if (selProjeto >= 0 && selProjeto < static_cast<int>(projetos.size())) {
+                if (svcProjetos->excluir(projetos[selProjeto].projeto.getIdentificador())) {
+                    carregarProjetos();
+                    definirMensagem(TipoMensagem::SUCESSO, "Projeto excluido.");
+                } else {
+                    definirMensagem(TipoMensagem::ERRO, "Exclua antes os quadros deste projeto.");
+                }
+            }
+            break;
+        }
+        case AcaoConfirmar::EXCLUIR_QUADRO: {
+            if (selQuadro >= 0 && selQuadro < static_cast<int>(quadros.size())) {
+                if (svcQuadros->excluir(quadros[selQuadro].quadro.getIdentificador())) {
+                    carregarQuadros();
+                    definirMensagem(TipoMensagem::SUCESSO, "Quadro excluido.");
+                } else {
+                    definirMensagem(TipoMensagem::ERRO,
+                                    "Exclua ou conclua antes os cartoes deste quadro.");
+                }
+            }
+            break;
+        }
+        case AcaoConfirmar::EXCLUIR_CARTAO: {
+            if (selCol[colAtiva] >= 0 && selCol[colAtiva] < static_cast<int>(colunas[colAtiva].size())) {
+                if (svcCartoes->excluir(colunas[colAtiva][selCol[colAtiva]].cartao.getIdentificador())) {
+                    carregarKanban();
+                    definirMensagem(TipoMensagem::SUCESSO, "Cartao excluido.");
+                } else {
+                    definirMensagem(TipoMensagem::ERRO,
+                                    "Nao foi possivel excluir o cartao. Atualize o quadro (r) e tente novamente.");
+                }
+            }
+            break;
+        }
+        case AcaoConfirmar::EXCLUIR_CONTA: {
+            if (svcPessoas && svcPessoas->excluir(emailLogado)) {
+                deslogar();
+                definirMensagem(TipoMensagem::SUCESSO, "Conta excluida.");
+            } else {
+                definirMensagem(TipoMensagem::ERRO,
+                                "Nao e possivel excluir: voce ainda e responsavel por projetos ou cartoes.");
+            }
+            break;
+        }
+        case AcaoConfirmar::NENHUMA:
+            break;
+    }
+    acaoConfirmar = AcaoConfirmar::NENHUMA;
+}
+
+void TuiApp::rodarTesteFumaca() {
+    ostringstream buffer;
+    streambuf* antigo = cout.rdbuf(buffer.rdbuf());
+    executarTesteFumaca();
+    cout.rdbuf(antigo);
+    smokeSaida = buffer.str();
+    modal = Modal::TESTE_FUMACA;
+    compBotaoFecharModal->TakeFocus();
+}
+
+void TuiApp::abrirTutorial() {
+    modal = Modal::TUTORIAL;
+    compTutorial->ChildAt(0)->TakeFocus();
+}
+
+void TuiApp::acaoCarregarDemo() {
+    string msg;
+    const Email* gestorPref = (logado && ehGestor()) ? &emailLogado : nullptr;
+    bool ok = carregarProjetoDemo(svcPessoas, svcProjetos, svcQuadros, svcCartoes, gestorPref, msg);
+    modal = Modal::NENHUM;
+    if (ok) {
+        if (!logado) {
+            loginEmail = "gestor@demo.com";
+        } else {
+            carregarProjetos();
+            if (tela == Tela::QUADROS) carregarQuadros();
+            if (tela == Tela::KANBAN) carregarKanban();
+        }
+        tutorial.ativo = false;
+        tutorial.passo = PassoTutorial::INATIVO;
+        definirMensagem(TipoMensagem::SUCESSO, msg);
+    } else {
+        definirMensagem(TipoMensagem::AVISO, msg);
+    }
+}
+
+void TuiApp::avancarTutorialSeNoPasso(PassoTutorial passoEsperado) {
+    if (!tutorial.ativo || tutorial.passo != passoEsperado) return;
+    switch (passoEsperado) {
+        case PassoTutorial::CRIAR_PROJETO:
+            tutorial.passo = PassoTutorial::CRIAR_QUADRO;
+            break;
+        case PassoTutorial::CRIAR_QUADRO:
+            tutorial.passo = PassoTutorial::CRIAR_CARTAO;
+            break;
