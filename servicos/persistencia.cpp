@@ -240,3 +240,63 @@ Persistencia::Resultado Persistencia::carregar() {
     if (!aplicado) {
         return existePrincipal ? Resultado::CORROMPIDO : Resultado::ARQUIVO_NOVO;
     }
+
+    carregando = true;
+    for (const Pessoa& p : dados.pessoas)         cntrPessoas->incluir(p);
+    for (const auto& par : dados.projetos)        cntrProjetos->incluir(par.first, par.second);
+    for (const auto& par : dados.quadros)         cntrQuadros->incluir(par.first, par.second);
+    for (const auto& c : dados.cartoes)           cntrCartoes->incluir(c.cartao, c.quadro, c.dev);
+    carregando = false;
+
+    if (resultado == Resultado::RECUPERADO_BACKUP) salvar();  // restaura o arquivo principal
+    return resultado;
+}
+
+bool Persistencia::salvar() {
+    namespace fs = std::filesystem;
+    erro.clear();
+    const string tmp = caminho + ".tmp";
+    size_t registros = 0;
+
+    {
+        ofstream out(tmp, ios::binary | ios::trunc);
+        if (!out) {
+            erro = "Nao foi possivel criar " + tmp;
+            return false;
+        }
+        error_code ecp;
+        fs::permissions(tmp, fs::perms::owner_read | fs::perms::owner_write,
+                        fs::perm_options::replace, ecp);
+
+        out << CABECALHO << SEP << VERSAO << '\n';
+
+        for (const Email& e : cntrPessoas->listar()) {
+            Pessoa p;
+            p.setEmail(e);
+            if (!cntrPessoas->pesquisar(&p)) continue;
+            out << 'P' << SEP << p.getEmail().getEmail() << SEP << p.getNome().getNome() << SEP
+                << p.getSenha().getSenha() << SEP << p.getPapel().getPapel() << '\n';
+            registros++;
+        }
+        for (const Identificador& id : cntrProjetos->listar()) {
+            Projeto p;
+            p.setIdentificador(id);
+            Email gestor;
+            if (!cntrProjetos->pesquisar(&p) || !cntrProjetos->pesquisarGestor(id, &gestor)) {
+                erro = "Projeto inconsistente: " + id.getValor();
+                out.close();
+                fs::remove(tmp, ecp);
+                return false;
+            }
+            out << 'J' << SEP << p.getIdentificador().getValor() << SEP << p.getNome().getNome()
+                << SEP << p.getDescricao().getValor() << SEP << p.getInicio().getValor() << SEP
+                << p.getTermino().getValor() << SEP << gestor.getEmail() << '\n';
+            registros++;
+        }
+        for (const Identificador& id : cntrQuadros->listar()) {
+            Quadro q;
+            q.setIdentificador(id);
+            Identificador projeto;
+            if (!cntrQuadros->pesquisar(&q) || !cntrQuadros->pesquisarProjeto(id, &projeto)) {
+                erro = "Quadro inconsistente: " + id.getValor();
+                out.close();
