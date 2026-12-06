@@ -1311,3 +1311,104 @@ ftxui::Element TuiApp::renderModalTesteFumaca() {
         separator(),
         vbox(std::move(linhas)) | yframe | size(HEIGHT, LESS_THAN, max(10, screen.dimy() - 8)),
         text(""),
+        compBotaoFecharModal->Render() | center
+    }) | size(WIDTH, EQUAL, min(74, max(50, screen.dimx() - 4))), tema) |
+           color(tema.foco) | bgcolor(tema.fundo);
+}
+
+ftxui::Element TuiApp::renderModalAtual() {
+    using namespace ftxui;
+    int larg = min(60, max(44, (screen.dimx() * 90) / 100));
+
+    switch (modal) {
+        case Modal::LOGIN:
+            return bordaModal(vbox({
+                text(" Entrar ") | bold | color(tema.foco) | center,
+                separator(),
+                renderCampoForm("E-mail", compLogin->ChildAt(0)->Render(), "ex.: ana@unb.br", loginErroEmail, tema),
+                text(""),
+                renderCampoForm("Senha", compLogin->ChildAt(1)->Render(), "5 alfanumericos", loginErroSenha, tema),
+                loginErroGeral.empty() ? text("") : text(" " + tema.symErro + " " + loginErroGeral) | color(tema.erro),
+                text(""),
+                compLogin->ChildAt(2)->Render() | center
+            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+
+        case Modal::CADASTRO:
+            return bordaModal(vbox({
+                text(" Criar conta ") | bold | color(tema.foco) | center,
+                separator(),
+                renderCampoForm("E-mail", compCadastro->ChildAt(0)->Render(), "minusculas, ponto, hifen", cadErroEmail, tema),
+                renderCampoForm("Nome", compCadastro->ChildAt(1)->Render(), "1-15 letras sem acento", cadErroNome, tema),
+                renderCampoForm("Senha", compCadastro->ChildAt(2)->Render(), "5 chars, letra+numero", cadErroSenha, tema),
+                renderCampoForm("Papel", compCadastro->ChildAt(3)->Render(), "", "", tema),
+                cadErroGeral.empty() ? text("") : text(" " + tema.symErro + " " + cadErroGeral) | color(tema.erro),
+                text(""),
+                compCadastro->ChildAt(4)->Render() | center
+            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+
+        case Modal::FORM_PROJETO:
+            return bordaModal(vbox({
+                text(projModoEdicao ? " Editar projeto " : " Novo projeto ") | bold | color(tema.foco) | center,
+                separator(),
+                renderCampoForm("ID",
+                    projModoEdicao ? (text(projId + " (fixo)") | color(tema.textoSuave))
+                                   : compProjeto->ChildAt(0)->Render(),
+                    "3 letras + 3 digitos", projErroId, tema),
+                renderCampoForm("Nome", compProjeto->ChildAt(1)->Render(), "1-15 letras", projErroNome, tema),
+                renderCampoForm("Descricao", compProjeto->ChildAt(2)->Render(), "1-30, Maiuscula...ponto.", projErroDesc, tema),
+                renderCampoForm("Inicio", compProjeto->ChildAt(3)->Render(), "05-MAR-2026-08:00", projErroInicio, tema),
+                renderCampoForm("Termino", compProjeto->ChildAt(4)->Render(), "30-JUN-2026-18:00", projErroTermino, tema),
+                projErroGeral.empty() ? text("") : text(" " + tema.symErro + " " + projErroGeral) | color(tema.erro),
+                text(""),
+                compProjeto->ChildAt(5)->Render() | center
+            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+
+        case Modal::FORM_QUADRO:
+            return bordaModal(vbox({
+                text(qdrModoEdicao ? " Editar quadro " : " Novo quadro ") | bold | color(tema.foco) | center,
+                separator(),
+                renderCampoForm("ID",
+                    qdrModoEdicao ? (text(qdrId + " (fixo)") | color(tema.textoSuave))
+                                  : compQuadro->ChildAt(0)->Render(),
+                    "3 letras + 3 digitos", qdrErroId, tema),
+                renderCampoForm("Nome", compQuadro->ChildAt(1)->Render(), "1-15 letras", qdrErroNome, tema),
+                renderCampoForm("Limite WIP", compQuadro->ChildAt(2)->Render(), "1 a 25", qdrErroLimite, tema),
+                qdrErroGeral.empty() ? text("") : text(" " + tema.symErro + " " + qdrErroGeral) | color(tema.erro),
+                text(""),
+                compQuadro->ChildAt(3)->Render() | center
+            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+
+        case Modal::FORM_CARTAO: {
+            Elements corpo;
+            corpo.push_back(text(crtModoCriacao ? " Novo cartao " : (" Cartao " + crtId + " ")) |
+                            bold | color(tema.foco) | center);
+            corpo.push_back(separator());
+
+            if (ehGestor()) {
+                corpo.push_back(renderCampoForm("ID",
+                    crtModoCriacao ? compCartao->ChildAt(0)->Render()
+                                   : (text(crtId + " (fixo)") | color(tema.textoSuave)),
+                    "3 letras + 3 digitos", crtErroId, tema));
+                corpo.push_back(renderCampoForm("Nome", compCartao->ChildAt(1)->Render(), "1-15 letras", crtErroNome, tema));
+                corpo.push_back(renderCampoForm("Descricao", compCartao->ChildAt(2)->Render(), "Maiuscula...ponto.", crtErroDesc, tema));
+                corpo.push_back(renderCampoForm("Prioridade", compCartao->ChildAt(3)->Render(), "", "", tema));
+                corpo.push_back(renderCampoForm("Tamanho", compCartao->ChildAt(4)->Render(), "", "", tema));
+                if (crtModoCriacao) {
+                    corpo.push_back(renderCampoForm("Desenvolvedor",
+                        compCartao->ChildAt(5)->Render() | yframe | size(HEIGHT, LESS_THAN, 5), "", "", tema));
+                } else {
+                    corpo.push_back(renderCampoForm("Desenvolvedor", text("@" + crtDevLeitura) | color(tema.textoSuave), "", "", tema));
+                }
+            } else {
+                corpo.push_back(renderCampoForm("ID", text(crtId) | color(tema.desabilitado), "", "", tema));
+                corpo.push_back(renderCampoForm("Nome", text(crtNome) | color(tema.desabilitado), "", "", tema));
+                corpo.push_back(renderCampoForm("Descricao", text(crtDesc) | color(tema.desabilitado), "", "", tema));
+                corpo.push_back(renderCampoForm("Prioridade", text(OPCOES_PRIO[crtPrioIdx]) | color(tema.desabilitado), "", "", tema));
+                corpo.push_back(renderCampoForm("Tamanho", text(OPCOES_TAM[crtTamIdx]) | color(tema.desabilitado), "", "", tema));
+                corpo.push_back(renderCampoForm("Desenvolvedor", text("@" + crtDevLeitura) | color(tema.desabilitado), "", "", tema));
+            }
+
+            if (!crtModoCriacao) {
+                corpo.push_back(text(" -- Somente leitura --") | color(tema.textoSuave));
+                corpo.push_back(renderCampoForm("Estado", text(crtEstado) | color(tema.textoSuave), "", "", tema));
+                corpo.push_back(renderCampoForm("Entrada", text(crtEntrada) | color(tema.textoSuave), "", "", tema));
