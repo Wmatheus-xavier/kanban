@@ -49,6 +49,7 @@ bool ehPontuacao(char c);
  * @brief Converte um timestamp válido para minutos desde 01-JAN-2000-00:00
  * @param ts Timestamp no formato DIA-MES-ANO-HH:MM
  * @return Número de minutos desde 01-JAN-2000-00:00
+ * @throw invalid_argument Se o texto não estiver no formato DIA-MES-ANO-HH:MM
  */
 long timestampParaMinutos(const string& ts);
 
