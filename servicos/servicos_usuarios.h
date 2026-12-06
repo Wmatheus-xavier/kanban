@@ -6,6 +6,7 @@
 #ifndef KANBAN_SERVICOS_USUARIOS_H
 #define KANBAN_SERVICOS_USUARIOS_H
 
+#include <functional>
 #include <map>
 #include <list>
 #include "interfaces/interfaces.h"
@@ -25,7 +26,15 @@ using namespace std;
 class ContainerPessoas {
   private:
     map<string, Pessoa> dados; ///< email.getEmail() -> Pessoa
+    function<void()>    aoAlterar; ///< Observador chamado apos cada alteracao (persistencia)
+    void notificar() const { if (aoAlterar) aoAlterar(); }
   public:
+    /**
+     * @brief Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido
+     * @param observador Funcao sem argumentos (vazia desativa a notificacao)
+     */
+    void setObservador(function<void()> observador) { aoAlterar = observador; }
+
     /**
      * @brief Inclui uma nova pessoa no repositorio
      * @param pessoa Objeto Pessoa completamente preenchido
@@ -120,8 +129,9 @@ class CntrServicosAutenticacao : public IServicosAutenticacao {
  * @brief Controladora de servico de pessoas
  *
  * Implementa IServicosPessoas aplicando as seguintes regras de negocio:
- * - criar: falha se o email ja estiver cadastrado.
- * - atualizar: nao altera o email (chave primaria); falha se pessoa nao existe.
+ * - criar: falha se o email ja estiver cadastrado ou se faltar nome/senha/papel.
+ * - atualizar: nao altera email nem papel; falha se pessoa nao existe.
+ * - atualizarPapel: so por solicitante GESTOR e sem vinculos (projetos/cartoes).
  * - excluir: falha se a pessoa for gestor de ao menos um projeto, ou
  *            desenvolvedor de ao menos um cartao de atividade.
  */
@@ -158,12 +168,23 @@ class CntrServicosPessoas : public IServicosPessoas {
     bool ler(Pessoa* pessoa) override;
 
     /**
-     * @brief Atualiza nome, senha e papel de uma pessoa; email nao e alterado
+     * @brief Atualiza nome e senha de uma pessoa; email e papel nao sao alterados
      * @param pessoa Objeto com email existente e novos dados
      * @retval true  Atualizado com sucesso
-     * @retval false Pessoa nao encontrada
+     * @retval false Pessoa nao encontrada, dados incompletos ou papel diferente do cadastrado
      */
     bool atualizar(const Pessoa& pessoa) override;
+
+    /**
+     * @brief Troca o papel de uma pessoa (apenas gestor; bloqueado se houver vinculos)
+     * @param solicitante Email de quem pede (deve ser GESTOR)
+     * @param alvo        Email da pessoa alvo
+     * @param papel       Novo papel
+     * @retval true  Papel alterado ou ja igual
+     * @retval false Solicitante nao gestor, alvo inexistente ou com vinculos
+     */
+    bool atualizarPapel(const Email& solicitante, const Email& alvo,
+                        const Papel& papel) override;
 
     /**
      * @brief Exclui uma pessoa; falha se ela tiver vinculos ativos

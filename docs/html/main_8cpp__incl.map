@@ -1,57 +1,111 @@
 <map id="main.cpp" name="main.cpp">
-<area shape="rect" id="Node000001" title="Ponto de entrada do sistema Kanban." alt="" coords="1089,5,1172,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,86,85,111"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1089,23,890,28,603,39,311,56,189,68,98,81,86,84,84,79,97,76,189,62,310,51,603,33,890,23,1089,17"/>
-<area shape="rect" id="Node000003" href="$servicos__usuarios_8h.html" title="Declaracao do ContainerPessoas, CntrServicosAutenticacao e CntrServicosPessoas." alt="" coords="797,86,1005,111"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1098,33,949,84,947,79,1096,28"/>
-<area shape="rect" id="Node000012" href="$servicos__projetos_8h.html" title="Declaracao do ContainerProjetos e CntrServicosProjetos." alt="" coords="110,86,317,111"/>
-<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="1089,24,774,42,554,59,330,81,291,87,290,81,329,76,553,53,773,37,1089,18"/>
-<area shape="rect" id="Node000013" href="$servicos__quadros_8h.html" title="Declaracao do ContainerQuadros e CntrServicosQuadros." alt="" coords="341,86,547,111"/>
-<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="1090,25,863,47,559,81,524,86,523,81,558,76,863,41,1089,20"/>
-<area shape="rect" id="Node000014" href="$servicos__cartoes_8h.html" title="Declaracao do ContainerCartoes e CntrServicosCartaoDeAtividade." alt="" coords="571,86,773,111"/>
-<area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="1090,29,753,86,752,81,1089,24"/>
-<area shape="rect" id="Node000015" href="$apresentacao__usuarios_8h.html" title="Declaracao das controladoras de apresentacao de autenticacao e de pessoas." alt="" coords="1709,79,1912,119"/>
-<area shape="poly" id="edge25_Node000001_Node000015" title=" " alt="" coords="1172,20,1392,41,1696,76,1695,81,1391,46,1172,25"/>
-<area shape="rect" id="Node000016" href="$apresentacao__projetos_8h.html" title="Declaracao da controladora de apresentacao de projetos." alt="" coords="1029,79,1232,119"/>
-<area shape="poly" id="edge27_Node000001_Node000016" title=" " alt="" coords="1133,31,1133,65,1128,65,1128,31"/>
-<area shape="rect" id="Node000017" href="$apresentacao__quadros_8h.html" title="Declaracao da controladora de apresentacao de quadros." alt="" coords="1256,79,1459,119"/>
-<area shape="poly" id="edge29_Node000001_Node000017" title=" " alt="" coords="1164,28,1291,72,1289,77,1163,33"/>
-<area shape="rect" id="Node000018" href="$apresentacao__cartoes_8h.html" title="Declaracao da controladora de apresentacao de cartoes de atividade." alt="" coords="1483,79,1685,119"/>
-<area shape="poly" id="edge31_Node000001_Node000018" title=" " alt="" coords="1173,24,1469,75,1468,80,1172,29"/>
-<area shape="rect" id="Node000019" href="$teste__fumaca_8h.html" title="Declaracao da funcao de teste de fumaca do sistema Kanban." alt="" coords="1987,86,2147,111"/>
-<area shape="poly" id="edge33_Node000001_Node000019" title=" " alt="" coords="1172,18,1502,34,1733,51,1968,76,2000,81,1999,86,1968,81,1732,56,1502,39,1172,23"/>
-<area shape="rect" id="Node000020" href="$utilitarios_8h.html" title="Funcoes utilitarias do sistema Kanban." alt="" coords="1569,313,1732,339"/>
-<area shape="poly" id="edge34_Node000001_Node000020" title=" " alt="" coords="1172,17,1349,18,1588,25,1705,33,1807,43,1884,58,1910,66,1926,77,1939,95,1946,113,1946,132,1941,150,1918,184,1881,217,1835,246,1786,272,1697,311,1695,306,1784,267,1833,241,1878,212,1914,181,1936,148,1941,131,1941,114,1935,98,1922,81,1908,71,1883,63,1806,49,1705,38,1587,31,1348,23,1172,22"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="533,167,584,192"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="852,114,598,172,597,167,851,109"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="651,240,693,265"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="886,114,702,235,699,230,883,109"/>
-<area shape="rect" id="Node000006" href="$interfaces_8h.html" title="Declaracao das interfaces que conectam as camadas de servico e apresentacao." alt="" coords="892,167,1060,192"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="914,110,958,155,954,159,910,113"/>
-<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="928,195,708,246,706,241,927,189"/>
-<area shape="rect" id="Node000007" href="$dominios_8h.html" title="Declaração das classes de domínio do sistema Kanban." alt="" coords="1022,313,1173,339"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="980,192,987,226,994,246,1005,264,1029,287,1058,305,1055,309,1026,291,1001,267,989,248,982,228,974,193"/>
-<area shape="rect" id="Node000011" href="$entidades_8h.html" title="Declaração das classes de entidade do sistema Kanban." alt="" coords="1014,240,1181,265"/>
-<area shape="poly" id="edge11_Node000006_Node000011" title=" " alt="" coords="997,190,1067,231,1065,235,994,194"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="1223,387,1281,412"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="1123,336,1215,378,1213,383,1121,341"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="1117,387,1173,412"/>
-<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="1107,338,1132,374,1128,377,1103,341"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="1006,387,1093,412"/>
-<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="1092,341,1067,377,1062,374,1087,338"/>
-<area shape="poly" id="edge12_Node000011_Node000007" title=" " alt="" coords="1100,266,1100,300,1095,300,1095,266"/>
-<area shape="poly" id="edge14_Node000012_Node000004" title=" " alt="" coords="264,109,521,167,519,172,263,114"/>
-<area shape="poly" id="edge15_Node000012_Node000005" title=" " alt="" coords="248,109,490,189,639,238,637,243,488,195,246,114"/>
-<area shape="poly" id="edge16_Node000012_Node000006" title=" " alt="" coords="279,109,330,116,629,148,878,168,878,174,629,153,329,121,278,114"/>
-<area shape="poly" id="edge18_Node000013_Node000004" title=" " alt="" coords="462,109,532,157,529,161,459,114"/>
-<area shape="poly" id="edge19_Node000013_Node000005" title=" " alt="" coords="453,110,481,149,501,171,523,190,551,207,582,221,638,240,636,245,580,226,549,212,520,194,497,175,477,152,449,113"/>
-<area shape="poly" id="edge20_Node000013_Node000006" title=" " alt="" coords="513,109,559,116,880,162,879,167,558,121,512,114"/>
-<area shape="poly" id="edge22_Node000014_Node000004" title=" " alt="" coords="657,114,588,161,585,157,654,109"/>
-<area shape="poly" id="edge23_Node000014_Node000005" title=" " alt="" coords="675,111,675,226,669,226,669,111"/>
-<area shape="poly" id="edge24_Node000014_Node000006" title=" " alt="" coords="717,109,919,161,918,166,716,114"/>
-<area shape="poly" id="edge26_Node000015_Node000006" title=" " alt="" coords="1709,120,1698,121,1354,155,1074,175,1073,170,1354,150,1697,116,1708,115"/>
-<area shape="poly" id="edge28_Node000016_Node000006" title=" " alt="" coords="1095,121,1012,163,1010,158,1092,116"/>
-<area shape="poly" id="edge30_Node000017_Node000006" title=" " alt="" coords="1267,121,1045,167,1044,161,1265,116"/>
-<area shape="poly" id="edge32_Node000018_Node000006" title=" " alt="" coords="1482,120,1471,121,1074,170,1074,165,1470,116,1482,114"/>
-<area shape="poly" id="edge35_Node000020_Node000008" title=" " alt="" coords="1587,341,1295,393,1294,388,1586,336"/>
+<area shape="rect" id="Node000001" title="Ponto de entrada do sistema Kanban." alt="" coords="758,5,841,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="1435,475,1494,500"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="841,17,994,20,1197,30,1296,37,1382,47,1446,60,1468,68,1481,77,1488,87,1489,98,1482,120,1466,147,1447,165,1406,190,1364,213,1346,231,1330,256,1319,281,1314,304,1314,325,1318,346,1338,385,1373,425,1401,447,1431,466,1428,470,1398,452,1369,429,1333,388,1313,347,1308,326,1309,303,1314,279,1325,253,1342,227,1361,209,1403,185,1444,161,1462,143,1477,118,1484,97,1483,89,1477,81,1465,73,1444,65,1381,52,1295,42,1196,35,994,26,841,22"/>
+<area shape="rect" id="Node000003" href="$servicos__usuarios_8h.html" title="Declaracao do ContainerPessoas, CntrServicosAutenticacao e CntrServicosPessoas." alt="" coords="501,174,709,199"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="758,26,644,45,592,60,572,70,560,80,553,100,557,121,570,143,585,162,581,165,565,146,552,123,548,100,556,77,569,65,590,55,643,40,757,21"/>
+<area shape="rect" id="Node000012" href="$servicos__projetos_8h.html" title="Declaracao do ContainerProjetos e CntrServicosProjetos." alt="" coords="733,174,940,199"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="758,25,689,34,617,51,589,63,571,78,565,96,575,117,598,129,645,143,762,169,761,174,643,148,596,134,571,120,560,96,567,75,586,59,615,46,688,29,757,20"/>
+<area shape="rect" id="Node000013" href="$servicos__quadros_8h.html" title="Declaracao do ContainerQuadros e CntrServicosQuadros." alt="" coords="271,174,477,199"/>
+<area shape="poly" id="edge20_Node000001_Node000013" title=" " alt="" coords="758,24,637,30,485,41,349,58,303,69,278,81,272,91,272,103,276,114,284,125,310,147,339,165,337,170,307,151,280,129,271,116,266,103,267,90,275,77,301,64,348,53,485,36,637,24,758,18"/>
+<area shape="rect" id="Node000014" href="$servicos__cartoes_8h.html" title="Declaracao do ContainerCartoes e CntrServicosCartaoDeAtividade." alt="" coords="45,174,247,199"/>
+<area shape="poly" id="edge25_Node000001_Node000014" title=" " alt="" coords="758,23,647,28,503,39,363,56,306,67,264,81,234,99,207,121,165,165,161,161,203,117,231,94,262,76,305,62,362,51,502,34,646,23,757,18"/>
+<area shape="rect" id="Node000015" href="$persistencia_8h.html" title="Persistencia em arquivo local dos containers de servico." alt="" coords="289,86,459,111"/>
+<area shape="poly" id="edge30_Node000001_Node000015" title=" " alt="" coords="758,30,450,86,449,81,757,24"/>
+<area shape="rect" id="Node000016" href="$apresentacao__usuarios_8h.html" title="Declaracao das controladoras de apresentacao de autenticacao e de pessoas." alt="" coords="811,79,1014,119"/>
+<area shape="poly" id="edge36_Node000001_Node000016" title=" " alt="" coords="818,29,876,69,873,73,814,33"/>
+<area shape="rect" id="Node000017" href="$apresentacao__projetos_8h.html" title="Declaracao da controladora de apresentacao de projetos." alt="" coords="1038,79,1241,119"/>
+<area shape="poly" id="edge38_Node000001_Node000017" title=" " alt="" coords="841,26,1045,73,1044,78,840,31"/>
+<area shape="rect" id="Node000018" href="$apresentacao__quadros_8h.html" title="Declaracao da controladora de apresentacao de quadros." alt="" coords="1265,79,1467,119"/>
+<area shape="poly" id="edge40_Node000001_Node000018" title=" " alt="" coords="842,22,1251,76,1250,81,841,27"/>
+<area shape="rect" id="Node000019" href="$apresentacao__cartoes_8h.html" title="Declaracao da controladora de apresentacao de cartoes de atividade." alt="" coords="585,79,787,119"/>
+<area shape="poly" id="edge42_Node000001_Node000019" title=" " alt="" coords="784,33,726,73,723,69,781,29"/>
+<area shape="rect" id="Node000020" href="$tui__app_8h.html" title="Aplicacao TUI principal do sistema Kanban usando FTXUI." alt="" coords="1553,86,1728,111"/>
+<area shape="poly" id="edge44_Node000001_Node000020" title=" " alt="" coords="841,19,1127,38,1323,55,1524,76,1562,81,1561,87,1523,81,1323,60,1126,44,840,24"/>
+<area shape="rect" id="Node000035" href="$teste__fumaca_8h.html" title="Declaracao da funcao de teste de fumaca do sistema Kanban." alt="" coords="1753,86,1913,111"/>
+<area shape="poly" id="edge74_Node000001_Node000035" title=" " alt="" coords="841,17,989,21,1211,30,1473,48,1741,76,1769,81,1769,86,1740,81,1472,53,1210,36,988,26,841,23"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="487,255,573,280"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="596,201,552,247,548,243,592,198"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="411,255,462,280"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="581,202,474,251,472,247,579,197"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="590,328,633,353"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="608,199,613,314,608,315,602,199"/>
+<area shape="rect" id="Node000007" href="$interfaces_8h.html" title="Declaracao das interfaces que conectam as camadas de servico e apresentacao." alt="" coords="873,255,1041,280"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="656,197,893,249,892,254,655,202"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="956,280,952,315,953,334,960,352,987,385,1017,401,1096,424,1160,440,1250,455,1422,478,1421,484,1249,460,1159,445,1095,429,1015,406,984,389,956,355,948,335,946,315,951,280"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="902,283,646,335,645,330,901,277"/>
+<area shape="rect" id="Node000008" href="$dominios_8h.html" title="Declaração das classes de domínio do sistema Kanban." alt="" coords="1107,401,1257,427"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="959,280,962,315,969,335,980,352,1004,372,1033,386,1094,404,1092,409,1031,391,1001,376,976,355,964,337,957,317,953,280"/>
+<area shape="rect" id="Node000011" href="$entidades_8h.html" title="Declaração das classes de entidade do sistema Kanban." alt="" coords="989,328,1156,353"/>
+<area shape="poly" id="edge13_Node000007_Node000011" title=" " alt="" coords="977,278,1043,318,1041,323,974,282"/>
+<area shape="poly" id="edge10_Node000008_Node000002" title=" " alt="" coords="1228,424,1422,473,1421,478,1227,429"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1154,475,1210,500"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="1185,427,1185,461,1179,461,1179,427"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1244,475,1331,500"/>
+<area shape="poly" id="edge12_Node000008_Node000010" title=" " alt="" coords="1200,424,1260,465,1257,469,1197,429"/>
+<area shape="poly" id="edge14_Node000011_Node000008" title=" " alt="" coords="1092,351,1154,391,1151,396,1089,356"/>
+<area shape="poly" id="edge16_Node000012_Node000004" title=" " alt="" coords="793,202,587,254,586,249,791,197"/>
+<area shape="poly" id="edge17_Node000012_Node000005" title=" " alt="" coords="770,202,619,229,476,257,475,252,618,224,769,197"/>
+<area shape="poly" id="edge18_Node000012_Node000006" title=" " alt="" coords="821,202,641,322,639,318,818,197"/>
+<area shape="poly" id="edge19_Node000012_Node000007" title=" " alt="" coords="856,197,929,245,926,249,853,202"/>
+<area shape="poly" id="edge21_Node000013_Node000004" title=" " alt="" coords="398,197,496,246,494,251,395,202"/>
+<area shape="poly" id="edge22_Node000013_Node000005" title=" " alt="" coords="385,198,421,242,417,246,381,201"/>
+<area shape="poly" id="edge23_Node000013_Node000006" title=" " alt="" coords="376,199,381,238,388,260,401,278,420,294,441,307,489,324,536,334,576,337,576,342,535,339,487,330,439,312,417,298,397,282,384,262,376,239,371,200"/>
+<area shape="poly" id="edge24_Node000013_Node000007" title=" " alt="" coords="442,197,489,204,859,252,858,257,488,209,441,202"/>
+<area shape="poly" id="edge26_Node000014_Node000004" title=" " alt="" coords="202,197,474,252,473,257,201,202"/>
+<area shape="poly" id="edge27_Node000014_Node000005" title=" " alt="" coords="189,197,399,253,397,258,188,202"/>
+<area shape="poly" id="edge28_Node000014_Node000006" title=" " alt="" coords="173,197,264,235,380,277,487,308,577,329,576,334,486,313,378,283,262,240,171,202"/>
+<area shape="poly" id="edge29_Node000014_Node000007" title=" " alt="" coords="210,197,260,204,588,237,859,257,858,263,588,243,259,209,209,202"/>
+<area shape="poly" id="edge31_Node000015_Node000002" title=" " alt="" coords="289,109,217,117,141,129,76,147,52,157,34,169,17,190,10,211,10,266,9,340,624,402,1422,479,1421,485,624,408,5,344,5,266,5,211,12,188,31,165,49,152,75,141,140,124,216,112,288,104"/>
+<area shape="poly" id="edge32_Node000015_Node000003" title=" " alt="" coords="406,109,562,167,560,172,404,114"/>
+<area shape="poly" id="edge33_Node000015_Node000012" title=" " alt="" coords="436,109,762,169,761,174,435,114"/>
+<area shape="poly" id="edge34_Node000015_Node000013" title=" " alt="" coords="377,112,377,160,371,160,371,112"/>
+<area shape="poly" id="edge35_Node000015_Node000014" title=" " alt="" coords="344,114,190,172,188,167,342,109"/>
+<area shape="poly" id="edge37_Node000016_Node000007" title=" " alt="" coords="951,117,978,137,999,166,1004,187,1000,208,979,245,974,242,995,206,998,187,994,168,974,141,948,121"/>
+<area shape="poly" id="edge39_Node000017_Node000007" title=" " alt="" coords="1120,121,981,247,977,243,1117,117"/>
+<area shape="poly" id="edge41_Node000018_Node000007" title=" " alt="" coords="1321,121,998,252,996,247,1319,116"/>
+<area shape="poly" id="edge43_Node000019_Node000007" title=" " alt="" coords="785,116,892,140,933,153,954,165,964,183,968,203,966,241,961,240,963,203,959,185,951,169,931,158,890,146,784,121"/>
+<area shape="poly" id="edge46_Node000020_Node000002" title=" " alt="" coords="1593,114,1549,134,1529,149,1514,168,1508,186,1514,205,1525,221,1539,229,1555,237,1568,253,1590,300,1602,341,1603,362,1600,382,1580,428,1566,446,1548,460,1508,478,1506,473,1545,455,1562,442,1576,425,1595,381,1598,361,1597,342,1585,302,1564,256,1551,241,1537,233,1522,225,1509,208,1502,186,1509,165,1525,145,1546,130,1591,109"/>
+<area shape="poly" id="edge73_Node000020_Node000007" title=" " alt="" coords="1594,114,1017,254,1016,249,1593,109"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="1523,174,1590,199"/>
+<area shape="poly" id="edge45_Node000020_Node000021" title=" " alt="" coords="1631,113,1580,165,1576,162,1627,110"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="1615,174,1677,199"/>
+<area shape="poly" id="edge47_Node000020_Node000022" title=" " alt="" coords="1644,111,1647,160,1642,160,1639,112"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="2251,255,2484,280"/>
+<area shape="poly" id="edge48_Node000020_Node000023" title=" " alt="" coords="1696,109,1741,116,1856,121,2048,127,2237,139,2306,150,2330,157,2345,165,2359,181,2367,201,2371,241,2366,242,2361,203,2354,184,2342,169,2328,162,2305,155,2237,145,2048,132,1856,126,1740,121,1696,114"/>
+<area shape="rect" id="Node000024" title=" " alt="" coords="1753,167,1928,207"/>
+<area shape="poly" id="edge49_Node000020_Node000024" title=" " alt="" coords="1669,109,1785,159,1783,164,1667,114"/>
+<area shape="rect" id="Node000025" title=" " alt="" coords="1953,174,2107,199"/>
+<area shape="poly" id="edge50_Node000020_Node000025" title=" " alt="" coords="1693,109,1966,168,1964,174,1692,114"/>
+<area shape="rect" id="Node000026" href="$componentes_8h.html" title="Componentes visuais reutilizaveis e validacao via dominios para a TUI." alt="" coords="1339,255,1553,280"/>
+<area shape="poly" id="edge51_Node000020_Node000026" title=" " alt="" coords="1568,114,1515,134,1490,149,1469,168,1459,185,1452,204,1448,241,1442,240,1447,202,1454,183,1465,165,1487,145,1513,129,1567,109"/>
+<area shape="rect" id="Node000030" href="$tema_8h.html" title="Sistema de design, paleta de cores e simbolos da TUI Kanban." alt="" coords="1675,328,1835,353"/>
+<area shape="poly" id="edge72_Node000020_Node000030" title=" " alt="" coords="1653,110,1672,135,1692,165,1728,246,1751,314,1746,316,1723,248,1688,168,1668,138,1649,113"/>
+<area shape="rect" id="Node000034" href="$onboarding_8h.html" title="Tutorial interativo, ajuda contextual, glossario e projeto demo." alt="" coords="2132,174,2331,199"/>
+<area shape="poly" id="edge66_Node000020_Node000034" title=" " alt="" coords="1699,109,1741,116,1930,141,2120,164,2153,169,2152,174,2119,169,1930,146,1740,121,1698,114"/>
+<area shape="poly" id="edge55_Node000026_Node000002" title=" " alt="" coords="1469,278,1500,298,1529,326,1551,361,1561,401,1563,414,1560,428,1537,455,1508,473,1505,468,1534,451,1556,425,1558,414,1555,402,1546,363,1525,330,1497,302,1466,282"/>
+<area shape="poly" id="edge62_Node000026_Node000008" title=" " alt="" coords="1399,283,1339,302,1278,330,1236,361,1203,393,1199,389,1233,357,1275,326,1338,297,1397,277"/>
+<area shape="poly" id="edge54_Node000026_Node000010" title=" " alt="" coords="1400,283,1359,301,1340,314,1324,330,1306,362,1295,397,1290,432,1289,461,1284,461,1285,431,1290,396,1301,359,1320,326,1337,310,1356,296,1398,278"/>
+<area shape="poly" id="edge63_Node000026_Node000011" title=" " alt="" coords="1386,283,1147,328,1146,323,1385,277"/>
+<area shape="rect" id="Node000027" title=" " alt="" coords="1333,328,1396,353"/>
+<area shape="poly" id="edge52_Node000026_Node000027" title=" " alt="" coords="1435,282,1390,321,1386,317,1431,278"/>
+<area shape="rect" id="Node000028" title=" " alt="" coords="1421,328,1495,353"/>
+<area shape="poly" id="edge53_Node000026_Node000028" title=" " alt="" coords="1451,280,1456,314,1451,315,1445,281"/>
+<area shape="rect" id="Node000029" title=" " alt="" coords="1997,401,2175,427"/>
+<area shape="poly" id="edge56_Node000026_Node000029" title=" " alt="" coords="1554,276,1695,295,1848,325,1957,359,2047,393,2046,398,1955,364,1847,331,1694,300,1553,281"/>
+<area shape="poly" id="edge57_Node000026_Node000030" title=" " alt="" coords="1496,277,1693,322,1692,328,1495,283"/>
+<area shape="rect" id="Node000033" href="$utilitarios_8h.html" title="Funcoes utilitarias do sistema Kanban." alt="" coords="1383,401,1546,427"/>
+<area shape="poly" id="edge64_Node000026_Node000033" title=" " alt="" coords="1466,278,1490,299,1510,327,1513,345,1509,362,1489,392,1485,389,1504,360,1507,345,1505,329,1486,302,1463,282"/>
+<area shape="poly" id="edge59_Node000030_Node000002" title=" " alt="" coords="1746,355,1708,391,1654,429,1617,447,1578,461,1508,480,1506,475,1576,456,1615,442,1651,424,1704,387,1743,352"/>
+<area shape="poly" id="edge60_Node000030_Node000029" title=" " alt="" coords="1809,351,2020,396,2019,401,1808,356"/>
+<area shape="rect" id="Node000031" title=" " alt="" coords="1723,401,1788,427"/>
+<area shape="poly" id="edge58_Node000030_Node000031" title=" " alt="" coords="1758,354,1758,388,1753,388,1753,354"/>
+<area shape="rect" id="Node000032" title=" " alt="" coords="1812,401,1973,427"/>
+<area shape="poly" id="edge61_Node000030_Node000032" title=" " alt="" coords="1779,351,1859,393,1857,397,1776,356"/>
+<area shape="poly" id="edge65_Node000033_Node000002" title=" " alt="" coords="1467,427,1467,461,1462,461,1462,427"/>
+<area shape="poly" id="edge67_Node000034_Node000002" title=" " alt="" coords="2234,200,2224,318,2211,385,2201,411,2189,429,2174,437,2150,445,2081,457,1884,475,1669,484,1508,488,1508,483,1669,479,1884,470,2080,452,2149,440,2172,432,2185,425,2197,409,2206,384,2219,317,2228,199"/>
+<area shape="poly" id="edge71_Node000034_Node000007" title=" " alt="" coords="2171,202,2120,209,1900,226,1600,242,1054,265,1054,260,1600,237,1900,221,2119,204,2171,197"/>
+<area shape="poly" id="edge68_Node000034_Node000023" title=" " alt="" coords="2253,197,2337,245,2334,250,2250,202"/>
+<area shape="poly" id="edge69_Node000034_Node000029" title=" " alt="" coords="2226,201,2103,391,2099,388,2222,198"/>
+<area shape="poly" id="edge70_Node000034_Node000030" title=" " alt="" coords="2196,202,1805,326,1803,321,2195,197"/>
 </map>

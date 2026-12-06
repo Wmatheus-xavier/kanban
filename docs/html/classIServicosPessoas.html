@@ -101,8 +101,11 @@ Membros Públicos</h2></td></tr>
 <tr class="memdesc:aea4733c0abeed7b4d4c8283011660220"><td class="mdescLeft">&#160;</td><td class="mdescRight">Le os dados de uma pessoa.  <br /></td></tr>
 <tr class="separator:aea4733c0abeed7b4d4c8283011660220"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d188a6c64aa8e261f7c618984ed36fb" id="r_a1d188a6c64aa8e261f7c618984ed36fb"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIServicosPessoas.html#a1d188a6c64aa8e261f7c618984ed36fb">atualizar</a> (const <a class="el" href="classPessoa.html">Pessoa</a> &amp;pessoa)=0</td></tr>
-<tr class="memdesc:a1d188a6c64aa8e261f7c618984ed36fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza os dados de uma pessoa.  <br /></td></tr>
+<tr class="memdesc:a1d188a6c64aa8e261f7c618984ed36fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza os dados de uma pessoa (nome e senha)  <br /></td></tr>
 <tr class="separator:a1d188a6c64aa8e261f7c618984ed36fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2cc4f779941212ca90e30a6df4a7724a" id="r_a2cc4f779941212ca90e30a6df4a7724a"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIServicosPessoas.html#a2cc4f779941212ca90e30a6df4a7724a">atualizarPapel</a> (const <a class="el" href="classEmail.html">Email</a> &amp;solicitante, const <a class="el" href="classEmail.html">Email</a> &amp;alvo, const <a class="el" href="classPapel.html">Papel</a> &amp;papel)=0</td></tr>
+<tr class="memdesc:a2cc4f779941212ca90e30a6df4a7724a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Troca o papel de uma pessoa (operacao restrita a gestores)  <br /></td></tr>
+<tr class="separator:a2cc4f779941212ca90e30a6df4a7724a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aafa7140dfd5eb19f1eac4b4faaad71cc" id="r_aafa7140dfd5eb19f1eac4b4faaad71cc"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIServicosPessoas.html#aafa7140dfd5eb19f1eac4b4faaad71cc">excluir</a> (const <a class="el" href="classEmail.html">Email</a> &amp;email)=0</td></tr>
 <tr class="memdesc:aafa7140dfd5eb19f1eac4b4faaad71cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exclui uma pessoa.  <br /></td></tr>
 <tr class="separator:aafa7140dfd5eb19f1eac4b4faaad71cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -138,7 +141,8 @@ Membros Públicos</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Atualiza os dados de uma pessoa. </p>
+<p>Atualiza os dados de uma pessoa (nome e senha) </p>
+<p>O papel NAO pode ser alterado por este metodo (evita escalada de privilegio); para trocar o papel use <a class="el" href="classIServicosPessoas.html#a2cc4f779941212ca90e30a6df4a7724a" title="Troca o papel de uma pessoa (operacao restrita a gestores)">atualizarPapel()</a>.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramname">pessoa</td><td><a class="el" href="classPessoa.html" title="Entidade Pessoa.">Pessoa</a> com email existente e novos dados </td></tr>
@@ -148,12 +152,73 @@ Membros Públicos</h2></td></tr>
 <dl class="retval"><dt>Valores Retornados</dt><dd>
   <table class="retval">
     <tr><td class="paramname">true</td><td>Atualizado com sucesso </td></tr>
-    <tr><td class="paramname">false</td><td><a class="el" href="classPessoa.html" title="Entidade Pessoa.">Pessoa</a> nao encontrada ou dados invalidos </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classPessoa.html" title="Entidade Pessoa.">Pessoa</a> nao encontrada, dados incompletos ou papel diferente do cadastrado </td></tr>
   </table>
   </dd>
 </dl>
 
 <p>Implementado por <a class="el" href="classCntrServicosPessoas.html#ae77d71209f6cc2df8a4ad39510286664">CntrServicosPessoas</a>.</p>
+
+</div>
+</div>
+<a id="a2cc4f779941212ca90e30a6df4a7724a" name="a2cc4f779941212ca90e30a6df4a7724a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cc4f779941212ca90e30a6df4a7724a">&#9670;&#160;</a></span>atualizarPapel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool IServicosPessoas::atualizarPapel </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classEmail.html">Email</a> &amp;&#160;</td>
+          <td class="paramname"><em>solicitante</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classEmail.html">Email</a> &amp;&#160;</td>
+          <td class="paramname"><em>alvo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classPapel.html">Papel</a> &amp;&#160;</td>
+          <td class="paramname"><em>papel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Troca o papel de uma pessoa (operacao restrita a gestores) </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">solicitante</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> de quem pede a troca (deve existir e ser GESTOR) </td></tr>
+    <tr><td class="paramname">alvo</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> da pessoa que tera o papel trocado </td></tr>
+    <tr><td class="paramname">papel</td><td>Novo papel </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td><a class="el" href="classPapel.html" title="Domínio Papel.">Papel</a> alterado (ou ja era o informado) </td></tr>
+    <tr><td class="paramname">false</td><td>Solicitante nao e gestor, alvo inexistente ou alvo com vinculos (gestor com projetos / desenvolvedor com cartoes) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementado por <a class="el" href="classCntrServicosPessoas.html#a0106817ce302e47550b08f72ae7d53b3">CntrServicosPessoas</a>.</p>
 
 </div>
 </div>

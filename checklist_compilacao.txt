@@ -1,94 +1,104 @@
 ====================================================================
-  CHECKLIST DE COMPILACAO -- SISTEMA KANBAN TP1
+  CHECKLIST DE COMPILACAO -- SISTEMA KANBAN TP1 (v2.0.0)
 ====================================================================
 
 Use esta lista antes de cada entrega para verificar que o projeto
-compila e executa corretamente nos dois ambientes alvo.
+compila e executa corretamente nos dois ambientes alvo (Linux e Windows).
 
 --------------------------------------------------------------------
 1. PRE-REQUISITOS
 --------------------------------------------------------------------
-[ ] GCC >= 9  (ou MinGW-w64 >= 9 no Windows)
+[x] GCC >= 9 (ou MinGW-w64 >= 9 no Windows)
     Verificar:  g++ --version
-[ ] Code::Blocks >= 20.03 instalado (abre kanban.cbp)
-[ ] (Opcional) Graphviz para gerar graficos no Doxygen
+[ ] CMake >= 3.14 (recomendado para baixar/linkar FTXUI v5.0.0)
+    Verificar:  cmake --version
+    (Alternativa sem CMake: FTXUI v5.0.0 pre-compilado + g++ com -I.)
+[ ] Code::Blocks >= 20.03 no Windows (abre kanban.cbp; requer FTXUI
+    configurado nas bibliotecas do linker, ou uso do CMake com MinGW)
+[x] Doxygen + Graphviz (dot) para gerar documentacao HTML
 
 --------------------------------------------------------------------
-2. COMPILACAO NA LINHA DE COMANDO (Linux / macOS)
+2. COMPILACAO VIA CMAKE (Linux / macOS / Windows MinGW)
 --------------------------------------------------------------------
-[ ] Abrir terminal na pasta raiz do projeto
-[ ] Executar o comando abaixo e confirmar saida sem erros:
+[ ] Na raiz do projeto, configurar e compilar (baixa FTXUI v5.0.0):
 
-    g++ -std=c++17 -Wall -Wextra -o kanban \
-        dominios.cpp entidades.cpp utilitarios.cpp \
-        servicos_usuarios.cpp servicos_projetos.cpp \
-        servicos_quadros.cpp servicos_cartoes.cpp \
-        apresentacao_usuarios.cpp apresentacao_projetos.cpp \
-        apresentacao_quadros.cpp apresentacao_cartoes.cpp \
-        teste_fumaca.cpp main.cpp
+    cmake -B build
+    cmake --build build
 
-[ ] Nenhum warning de -Wall / -Wextra (exceto -Wno-unused-parameter
-    se a turma decidir suprimir)
+    No Windows com MinGW-w64:
+    cmake -B build -G "MinGW Makefiles"
+    cmake --build build
+
+[ ] Compilacao sem erros e sem warnings (-Wall -Wextra configurado
+    no CMakeLists.txt)
 
 --------------------------------------------------------------------
-3. COMPILACAO NO CODE::BLOCKS
+3. COMPILACAO DIRETA COM G++ (usando FTXUI v5.0.0 pre-compilado)
 --------------------------------------------------------------------
-[ ] Abrir kanban.cbp no Code::Blocks
-[ ] Verificar que todos os .cpp aparecem na arvore do projeto
-    (18 arquivos .cpp + 1 main.cpp)
-[ ] Build > Build (F9) -- sem erros
-[ ] Alvo "Release": Build > Set active target > Release; F9
+[x] Na raiz do projeto, compilar com -std=c++17 -Wall -Wextra -I.:
+
+    g++ -std=c++17 -Wall -Wextra -I. -I/caminho/ftxui/include \
+        main.cpp dominio/*.cpp entidades/*.cpp utilitarios/*.cpp \
+        servicos/*.cpp apresentacao/*.cpp teste/*.cpp \
+        /caminho/ftxui-build/libftxui-component.a \
+        /caminho/ftxui-build/libftxui-dom.a \
+        /caminho/ftxui-build/libftxui-screen.a \
+        -pthread -o kanban
+
+[x] Zero warnings com -Wall -Wextra
 
 --------------------------------------------------------------------
-4. TESTE DE FUMACA (26 casos)
+4. TESTE DE FUMACA (42 casos)
 --------------------------------------------------------------------
-[ ] Executar o binario e digitar "T" no menu inicial:
-      ./kanban        (Linux)
-      kanban.exe      (Windows)
-[ ] Confirmar saida:
-      Casos:  26  Passou: 26  Falhou: 0
+[x] Executar via CLI (nao interativo) ou pressionar "T" na Boas-vindas:
+      ./kanban --teste        (Linux)
+      kanban.exe --teste      (Windows)
+[x] Confirmar saida:
+      Casos:  42  Passou: 42  Falhou: 0
       RESULTADO: PASSED
 
 --------------------------------------------------------------------
-5. VERIFICACAO DE REGRAS DE NEGOCIO (manual)
+5. VERIFICACAO DA TUI E REGRAS DE NEGOCIO (ver ROTEIRO_TESTES_UI.md)
 --------------------------------------------------------------------
-[ ] Criar conta com email invalido -- sistema rejeita (loop)
-[ ] Criar conta com senha fora do formato -- sistema rejeita (loop)
-[ ] Login com senha errada -- mensagem de falha, volta ao menu
-[ ] Gestor cria projeto; desenvolvedor nao ve opcao "Criar projeto"
-[ ] Excluir projeto com quadros -- mensagem de falha
-[ ] Excluir quadro com cartoes -- mensagem de falha
-[ ] Mover cartao com WIP >= limite -- mensagem de falha
-[ ] Mover cartao com timestamp anterior -- mensagem de falha
-[ ] Tempo de ciclo de cartao nao FEITO -- mensagem de falha
+[x] Terminal >= 80x24 e aviso abaixo de 80x24 (verificado via pty)
+[x] NO_COLOR=1 e fallback ASCII (LC_ALL=C) (verificado via pty)
+[x] Demo ('d'), Ajuda ('F1'/'?'), Tutorial ('F3') (verificado via pty)
+[x] Regras de negocio, permissoes por papel e persistencia (cobertas
+    nos 42 casos de teste de fumaca)
 
 --------------------------------------------------------------------
 6. DOCUMENTACAO DOXYGEN
 --------------------------------------------------------------------
-[ ] Aplicar alteracoes de doxyfile_changes.txt ao Doxyfile
-[ ] Executar: doxygen Doxyfile
-[ ] Abrir docs/html/index.html -- sem warnings de parametro faltando
+[x] Executar: doxygen Doxyfile
+[x] Verificar doxygen_avisos.txt vazio (0 avisos)
+[x] docs/html/ regenerado
 
 --------------------------------------------------------------------
-7. ENTREGA
+7. ESTRUTURA REAL DE ARQUIVOS DO PROJETO
 --------------------------------------------------------------------
-Arquivos obrigatorios na pasta raiz do projeto:
-[ ] dominios.h / dominios.cpp
-[ ] entidades.h / entidades.cpp
-[ ] utilitarios.h / utilitarios.cpp
-[ ] interfaces.h
-[ ] servicos_usuarios.h / servicos_usuarios.cpp
-[ ] servicos_projetos.h / servicos_projetos.cpp
-[ ] servicos_quadros.h / servicos_quadros.cpp
-[ ] servicos_cartoes.h / servicos_cartoes.cpp
-[ ] apresentacao_usuarios.h / apresentacao_usuarios.cpp
-[ ] apresentacao_projetos.h / apresentacao_projetos.cpp
-[ ] apresentacao_quadros.h / apresentacao_quadros.cpp
-[ ] apresentacao_cartoes.h / apresentacao_cartoes.cpp
-[ ] teste_fumaca.h / teste_fumaca.cpp
-[ ] main.cpp
-[ ] kanban.cbp
-[ ] Doxyfile  (com as alteracoes de doxyfile_changes.txt)
-[ ] README.txt
+[x] main.cpp
+[x] dominio/dominios.h / dominios.cpp
+[x] entidades/entidades.h / entidades.cpp
+[x] utilitarios/utilitarios.h / utilitarios.cpp
+[x] interfaces/interfaces.h
+[x] servicos/servicos_usuarios.h / servicos_usuarios.cpp
+[x] servicos/servicos_projetos.h / servicos_projetos.cpp
+[x] servicos/servicos_quadros.h / servicos_quadros.cpp
+[x] servicos/servicos_cartoes.h / servicos_cartoes.cpp
+[x] servicos/persistencia.h / persistencia.cpp
+[x] apresentacao/apresentacao_usuarios.h / apresentacao_usuarios.cpp
+[x] apresentacao/apresentacao_projetos.h / apresentacao_projetos.cpp
+[x] apresentacao/apresentacao_quadros.h / apresentacao_quadros.cpp
+[x] apresentacao/apresentacao_cartoes.h / apresentacao_cartoes.cpp
+[x] apresentacao/tema.h
+[x] apresentacao/componentes.h
+[x] apresentacao/onboarding.h / onboarding.cpp
+[x] apresentacao/tui_app.h / tui_app.cpp
+[x] teste/teste_fumaca.h / teste_fumaca.cpp
+[x] CMakeLists.txt
+[x] kanban.cbp
+[x] Doxyfile
+[x] README.md / README.txt / README_USUARIO.md
+[x] CHANGELOG.md / ROTEIRO_TESTES_UI.md / checklist_compilacao.txt
 
 ====================================================================

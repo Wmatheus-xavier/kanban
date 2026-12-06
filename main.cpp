@@ -2,40 +2,44 @@
  * @file main.cpp
  * @brief Ponto de entrada do sistema Kanban
  *
- * Instancia todos os containers e controladoras na pilha, conecta as camadas
- * via ponteiros para interfaces e roda o fluxo principal.
+ * Instancia containers, persistencia local, controladoras de servico e a
+ * interface TUI (FTXUI), conectando as camadas por meio das interfaces.
  *
- * Menu inicial:
- *   1. Criar conta
- *   2. Autenticar (login)
- *   T  Teste de fumaca (opcao oculta)
- *   0. Sair
- *
- * Apos login: menu principal com Pessoas, Projetos, Quadros, Cartoes e Sair.
+ * Modos de execucao:
+ *   ./kanban          Inicia a interface TUI em tela cheia
+ *   ./kanban --teste  Executa o teste de fumaca nao-interativo (ou --smoke)
  */
 
-#include <iostream>
+#include <string>
 #include "servicos/servicos_usuarios.h"
 #include "servicos/servicos_projetos.h"
 #include "servicos/servicos_quadros.h"
 #include "servicos/servicos_cartoes.h"
+#include "servicos/persistencia.h"
 #include "apresentacao/apresentacao_usuarios.h"
 #include "apresentacao/apresentacao_projetos.h"
 #include "apresentacao/apresentacao_quadros.h"
 #include "apresentacao/apresentacao_cartoes.h"
+#include "apresentacao/tui_app.h"
 #include "teste/teste_fumaca.h"
-#include "utilitarios/utilitarios.h"
 
 using namespace std;
-/**
- * @brief Função principal do sistema Kanban
- *
- * Instancia as camadas de serviço e de apresentação, conecta uma na outra
- * e inicia a execução do sistema.
- * @return 0 em caso de execução normal
- */
 
-int main() {
+/**
+ * @brief Funcao principal do sistema Kanban
+ * @param argc Quantidade de argumentos de linha de comando
+ * @param argv Vetor de argumentos de linha de comando
+ * @return 0 em caso de execucao normal
+ */
+int main(int argc, char* argv[]) {
+    if (argc > 1) {
+        string arg = argv[1];
+        if (arg == "--teste" || arg == "--smoke") {
+            executarTesteFumaca();
+            return 0;
+        }
+    }
+
     // -----------------------------------------------------------------------
     // 1. Instanciar containers (objetos na pilha; sem new/delete)
     // -----------------------------------------------------------------------
@@ -45,7 +49,15 @@ int main() {
     ContainerCartoes   cntrCartoes;
 
     // -----------------------------------------------------------------------
-    // 2. Instanciar controladoras de servico (injecao de containers)
+    // 2. Carregar persistencia local e ativar auto-salvamento
+    // -----------------------------------------------------------------------
+    Persistencia persistencia("kanban_dados.txt", &cntrPessoas, &cntrProjetos,
+                              &cntrQuadros, &cntrCartoes);
+    Persistencia::Resultado resCarga = persistencia.carregar();
+    persistencia.ativarAutoSalvar();
+
+    // -----------------------------------------------------------------------
+    // 3. Instanciar controladoras de servico (injecao de containers)
     // -----------------------------------------------------------------------
     CntrServicosAutenticacao      svcAutenticacao(&cntrPessoas);
     CntrServicosPessoas           svcPessoas(&cntrPessoas, &cntrProjetos, &cntrCartoes);
@@ -54,7 +66,7 @@ int main() {
     CntrServicosCartaoDeAtividade svcCartoes(&cntrCartoes, &cntrQuadros, &cntrPessoas);
 
     // -----------------------------------------------------------------------
-    // 3. Instanciar controladoras de apresentacao
+    // 4. Instanciar controladoras de apresentacao e injetar interfaces
     // -----------------------------------------------------------------------
     CntrIUAutenticacao      iuAutenticacao;
     CntrIUPessoas           iuPessoas;
@@ -62,9 +74,6 @@ int main() {
     CntrIUQuadros           iuQuadros;
     CntrIUCartaoDeAtividade iuCartoes;
 
-    // -----------------------------------------------------------------------
-    // 4. Injetar dependencias via interfaces
-    // -----------------------------------------------------------------------
     iuAutenticacao.setCntrServicosAutenticacao(&svcAutenticacao);
     iuPessoas.setCntrServicosPessoas(&svcPessoas);
     iuProjetos.setCntrServicosProjetos(&svcProjetos);
@@ -72,68 +81,19 @@ int main() {
     iuCartoes.setCntrServicosCartaoDeAtividade(&svcCartoes);
 
     // -----------------------------------------------------------------------
-    // 5. Loop principal
+    // 5. Iniciar interface TUI (FTXUI)
     // -----------------------------------------------------------------------
-    cout << "===========================\n";
-    cout << "   Sistema Kanban TP1\n";
-    cout << "===========================\n";
+    TuiApp app(&svcAutenticacao, &svcPessoas, &svcProjetos, &svcQuadros, &svcCartoes);
 
-    string entrada;
-    bool sair = false;
-    while (!sair) {
-        cout << "\n1. Criar conta\n";
-        cout << "2. Entrar (autenticar)\n";
-        cout << "0. Sair\n";
-        cout << "Opcao: ";
-        getline(cin, entrada);
-
-        if (entrada == "0") {
-            sair = true;
-            cout << "Encerrando. Ate logo!\n";
-
-        } else if (entrada == "1") {
-            iuPessoas.cadastrar();
-
-        } else if (entrada == "2") {
-            Email  emailLogado;
-            Papel  papelLogado;
-            if (!iuAutenticacao.autenticar(&emailLogado, &papelLogado)) continue;
-
-            // ----- Menu principal pos-login -----
-            bool deslogar = false;
-            while (!deslogar) {
-                cout << "\n=== MENU PRINCIPAL ===\n";
-                cout << "1. Pessoas\n";
-                cout << "2. Projetos\n";
-                cout << "3. Quadros\n";
-                cout << "4. Cartoes\n";
-                cout << "0. Sair (deslogar)\n";
-                cout << "Opcao: ";
-                string opc;
-                getline(cin, opc);
-                if (opc == "0") {
-                    deslogar = true;
-                } else if (opc == "1") {
-                    iuPessoas.executar(emailLogado, papelLogado);
-                } else if (opc == "2") {
-                    iuProjetos.executar(emailLogado, papelLogado);
-                } else if (opc == "3") {
-                    iuQuadros.executar(emailLogado, papelLogado);
-                } else if (opc == "4") {
-                    iuCartoes.executar(emailLogado, papelLogado);
-                } else {
-                    cout << "Opcao invalida.\n";
-                }
-            }
-
-        } else if (entrada == "T" || entrada == "t") {
-            // Opcao oculta: executa o teste de fumaca
-            executarTesteFumaca();
-
-        } else {
-            cout << "Opcao invalida.\n";
-        }
+    if (resCarga == Persistencia::Resultado::RECUPERADO_BACKUP) {
+        app.definirMensagemInicial(
+            TipoMensagem::AVISO,
+            "Arquivo principal corrompido; dados recuperados do backup.");
+    } else if (resCarga == Persistencia::Resultado::CORROMPIDO) {
+        app.definirMensagemInicial(
+            TipoMensagem::ERRO,
+            "Dados corrompidos (preservados em .corrompido). Iniciando vazio.");
     }
 
-    return 0;
+    return app.executar();
 }

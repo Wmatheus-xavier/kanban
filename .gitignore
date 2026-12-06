@@ -16,10 +16,15 @@ CMakeFiles/
 cmake_install.cmake
 Makefile
 
-# Binários compilados
+# Binários compilados e saídas de IDE
 *.o
 *.out
 *.exe
+bin/
+obj/
 doxygen_avisos.txt
 .~lock.*
 /kanban
+
+# Arquivos locais de persistencia
+kanban_dados.txt*

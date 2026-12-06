@@ -1,0 +1,164 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kanban: Código-Fonte de servicos/persistencia.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Kanban
+   </div>
+   <div id="projectbrief">Sistema de apoio a gestao de projetos com o metodo Kanban</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_fa49581e8216608203c933f0c6512d3f.html">servicos</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">persistencia.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="persistencia_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#ifndef KANBAN_PERSISTENCIA_H</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#define KANBAN_PERSISTENCIA_H</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &quot;<a class="code" href="servicos__usuarios_8h.html">servicos/servicos_usuarios.h</a>&quot;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &quot;<a class="code" href="servicos__projetos_8h.html">servicos/servicos_projetos.h</a>&quot;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#include &quot;<a class="code" href="servicos__quadros_8h.html">servicos/servicos_quadros.h</a>&quot;</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">#include &quot;<a class="code" href="servicos__cartoes_8h.html">servicos/servicos_cartoes.h</a>&quot;</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">using namespace </span>std;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="};">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classPersistencia.html">   49</a></span><span class="keyword">class </span><a class="code hl_class" href="classPersistencia.html">Persistencia</a> {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="};">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3">   52</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3">Resultado</a> {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <a class="code hl_enumvalue" href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3a4557beab1dfcab46d2b843e4938375da">CARREGADO</a>,           </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <a class="code hl_enumvalue" href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3ae75263a4dc825f713e8a1df0c8dcfa1f">ARQUIVO_NOVO</a>,        </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <a class="code hl_enumvalue" href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3a5d4c14f3cdb1a384835a2e2f399c7114">RECUPERADO_BACKUP</a>,   </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <a class="code hl_enumvalue" href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3acf6d558b7c59da165b7e5b386bb65d2a">CORROMPIDO</a>           </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    };</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">string</span>             caminho;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <a class="code hl_class" href="classContainerPessoas.html">ContainerPessoas</a>*  cntrPessoas;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_class" href="classContainerProjetos.html">ContainerProjetos</a>* cntrProjetos;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_class" href="classContainerQuadros.html">ContainerQuadros</a>*  cntrQuadros;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_class" href="classContainerCartoes.html">ContainerCartoes</a>*  cntrCartoes;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">bool</span>               carregando;  </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">string</span>             erro;        </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_class" href="classPersistencia.html">Persistencia</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; caminho, <a class="code hl_class" href="classContainerPessoas.html">ContainerPessoas</a>* cntrPessoas,</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                 <a class="code hl_class" href="classContainerProjetos.html">ContainerProjetos</a>* cntrProjetos, <a class="code hl_class" href="classContainerQuadros.html">ContainerQuadros</a>* cntrQuadros,</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                 <a class="code hl_class" href="classContainerCartoes.html">ContainerCartoes</a>* cntrCartoes);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_class" href="classPersistencia.html">Persistencia</a>(<span class="keyword">const</span> <a class="code hl_class" href="classPersistencia.html">Persistencia</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <a class="code hl_class" href="classPersistencia.html">Persistencia</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_class" href="classPersistencia.html">Persistencia</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <a class="code hl_enumeration" href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3">Resultado</a> <a class="code hl_function" href="classPersistencia.html#ab8af7ba72f6214ae84c131f70fc43b70">carregar</a>();</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classPersistencia.html#a9e9005d9aa1bfb448a9a25b38650a9a1">salvar</a>();</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPersistencia.html#a8727ef573c7b49f6fb4715036201d693">ativarAutoSalvar</a>();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordtype">string</span> <a class="code hl_function" href="classPersistencia.html#a40ea27aaaf727748e11a82e08de5504e">getCaminho</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordtype">string</span> <a class="code hl_function" href="classPersistencia.html#a95b350983ff329752ae6b7c223b797fe">ultimoErro</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>};</div>
+</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="preprocessor">#endif </span><span class="comment">// KANBAN_PERSISTENCIA_H</span></div>
+<div class="ttc" id="aclassContainerCartoes_html"><div class="ttname"><a href="classContainerCartoes.html">ContainerCartoes</a></div><div class="ttdoc">Repositorio de cartoes de atividade em memoria.</div><div class="ttdef"><b>Definição</b> servicos_cartoes.h:30</div></div>
+<div class="ttc" id="aclassContainerPessoas_html"><div class="ttname"><a href="classContainerPessoas.html">ContainerPessoas</a></div><div class="ttdoc">Repositorio de pessoas em memoria.</div><div class="ttdef"><b>Definição</b> servicos_usuarios.h:26</div></div>
+<div class="ttc" id="aclassContainerProjetos_html"><div class="ttname"><a href="classContainerProjetos.html">ContainerProjetos</a></div><div class="ttdoc">Repositorio de projetos em memoria.</div><div class="ttdef"><b>Definição</b> servicos_projetos.h:27</div></div>
+<div class="ttc" id="aclassContainerQuadros_html"><div class="ttname"><a href="classContainerQuadros.html">ContainerQuadros</a></div><div class="ttdoc">Repositorio de quadros em memoria.</div><div class="ttdef"><b>Definição</b> servicos_quadros.h:27</div></div>
+<div class="ttc" id="aclassPersistencia_html"><div class="ttname"><a href="classPersistencia.html">Persistencia</a></div><div class="ttdoc">Carrega e salva o estado dos quatro containers em um arquivo local.</div><div class="ttdef"><b>Definição</b> persistencia.h:49</div></div>
+<div class="ttc" id="aclassPersistencia_html_a40ea27aaaf727748e11a82e08de5504e"><div class="ttname"><a href="classPersistencia.html#a40ea27aaaf727748e11a82e08de5504e">Persistencia::getCaminho</a></div><div class="ttdeci">string getCaminho() const</div><div class="ttdoc">Informa o caminho do arquivo principal.</div><div class="ttdef"><b>Definição</b> persistencia.cpp:205</div></div>
+<div class="ttc" id="aclassPersistencia_html_a8727ef573c7b49f6fb4715036201d693"><div class="ttname"><a href="classPersistencia.html#a8727ef573c7b49f6fb4715036201d693">Persistencia::ativarAutoSalvar</a></div><div class="ttdeci">void ativarAutoSalvar()</div><div class="ttdoc">Passa a gravar automaticamente apos cada alteracao nos containers.</div><div class="ttdef"><b>Definição</b> persistencia.cpp:355</div></div>
+<div class="ttc" id="aclassPersistencia_html_a95b350983ff329752ae6b7c223b797fe"><div class="ttname"><a href="classPersistencia.html#a95b350983ff329752ae6b7c223b797fe">Persistencia::ultimoErro</a></div><div class="ttdeci">string ultimoErro() const</div><div class="ttdoc">Descricao da ultima falha (vazia se a ultima operacao deu certo)</div><div class="ttdef"><b>Definição</b> persistencia.cpp:207</div></div>
+<div class="ttc" id="aclassPersistencia_html_a9e9005d9aa1bfb448a9a25b38650a9a1"><div class="ttname"><a href="classPersistencia.html#a9e9005d9aa1bfb448a9a25b38650a9a1">Persistencia::salvar</a></div><div class="ttdeci">bool salvar()</div><div class="ttdoc">Grava o estado atual dos containers no arquivo (escrita atomica)</div><div class="ttdef"><b>Definição</b> persistencia.cpp:255</div></div>
+<div class="ttc" id="aclassPersistencia_html_ab8af7ba72f6214ae84c131f70fc43b70"><div class="ttname"><a href="classPersistencia.html#ab8af7ba72f6214ae84c131f70fc43b70">Persistencia::carregar</a></div><div class="ttdeci">Resultado carregar()</div><div class="ttdoc">Carrega o arquivo para os containers (que devem estar vazios)</div><div class="ttdef"><b>Definição</b> persistencia.cpp:209</div></div>
+<div class="ttc" id="aclassPersistencia_html_abf05649e89667a9ec85d7cf52b2bf0f3"><div class="ttname"><a href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3">Persistencia::Resultado</a></div><div class="ttdeci">Resultado</div><div class="ttdoc">Resultado de carregar()</div><div class="ttdef"><b>Definição</b> persistencia.h:52</div></div>
+<div class="ttc" id="aclassPersistencia_html_abf05649e89667a9ec85d7cf52b2bf0f3a4557beab1dfcab46d2b843e4938375da"><div class="ttname"><a href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3a4557beab1dfcab46d2b843e4938375da">Persistencia::Resultado::CARREGADO</a></div><div class="ttdeci">@ CARREGADO</div><div class="ttdoc">Arquivo lido e aplicado.</div></div>
+<div class="ttc" id="aclassPersistencia_html_abf05649e89667a9ec85d7cf52b2bf0f3a5d4c14f3cdb1a384835a2e2f399c7114"><div class="ttname"><a href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3a5d4c14f3cdb1a384835a2e2f399c7114">Persistencia::Resultado::RECUPERADO_BACKUP</a></div><div class="ttdeci">@ RECUPERADO_BACKUP</div><div class="ttdoc">Arquivo principal corrompido; dados vieram de &quot;&lt;arquivo&gt;.bak&quot;.</div></div>
+<div class="ttc" id="aclassPersistencia_html_abf05649e89667a9ec85d7cf52b2bf0f3acf6d558b7c59da165b7e5b386bb65d2a"><div class="ttname"><a href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3acf6d558b7c59da165b7e5b386bb65d2a">Persistencia::Resultado::CORROMPIDO</a></div><div class="ttdeci">@ CORROMPIDO</div><div class="ttdoc">Arquivo e backup invalidos; containers vazios; original preservado em &quot;&lt;arquivo&gt;.corrompido&quot;.</div></div>
+<div class="ttc" id="aclassPersistencia_html_abf05649e89667a9ec85d7cf52b2bf0f3ae75263a4dc825f713e8a1df0c8dcfa1f"><div class="ttname"><a href="classPersistencia.html#abf05649e89667a9ec85d7cf52b2bf0f3ae75263a4dc825f713e8a1df0c8dcfa1f">Persistencia::Resultado::ARQUIVO_NOVO</a></div><div class="ttdeci">@ ARQUIVO_NOVO</div><div class="ttdoc">Nao havia arquivo; containers ficam vazios (situacao normal na 1a execucao)</div></div>
+<div class="ttc" id="aservicos__cartoes_8h_html"><div class="ttname"><a href="servicos__cartoes_8h.html">servicos_cartoes.h</a></div><div class="ttdoc">Declaracao do ContainerCartoes e CntrServicosCartaoDeAtividade.</div></div>
+<div class="ttc" id="aservicos__projetos_8h_html"><div class="ttname"><a href="servicos__projetos_8h.html">servicos_projetos.h</a></div><div class="ttdoc">Declaracao do ContainerProjetos e CntrServicosProjetos.</div></div>
+<div class="ttc" id="aservicos__quadros_8h_html"><div class="ttname"><a href="servicos__quadros_8h.html">servicos_quadros.h</a></div><div class="ttdoc">Declaracao do ContainerQuadros e CntrServicosQuadros.</div></div>
+<div class="ttc" id="aservicos__usuarios_8h_html"><div class="ttname"><a href="servicos__usuarios_8h.html">servicos_usuarios.h</a></div><div class="ttdoc">Declaracao do ContainerPessoas, CntrServicosAutenticacao e CntrServicosPessoas.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

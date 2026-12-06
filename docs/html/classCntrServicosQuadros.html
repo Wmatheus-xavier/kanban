@@ -122,6 +122,12 @@ Membros Públicos</h2></td></tr>
 <tr class="memitem:aa52f5f1b4bca89a742e290b24ef5b2b4" id="r_aa52f5f1b4bca89a742e290b24ef5b2b4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosQuadros.html#aa52f5f1b4bca89a742e290b24ef5b2b4">listar</a> (list&lt; <a class="el" href="classIdentificador.html">Identificador</a> &gt; *lista) override</td></tr>
 <tr class="memdesc:aa52f5f1b4bca89a742e290b24ef5b2b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista os identificadores de todos os quadros cadastrados.  <br /></td></tr>
 <tr class="separator:aa52f5f1b4bca89a742e290b24ef5b2b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f2b75ae6680cac18d12eb8b94cbecfb" id="r_a9f2b75ae6680cac18d12eb8b94cbecfb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosQuadros.html#a9f2b75ae6680cac18d12eb8b94cbecfb">lerProjeto</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;quadro, <a class="el" href="classIdentificador.html">Identificador</a> *projeto) override</td></tr>
+<tr class="memdesc:a9f2b75ae6680cac18d12eb8b94cbecfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Le o identificador do projeto ao qual um quadro pertence.  <br /></td></tr>
+<tr class="separator:a9f2b75ae6680cac18d12eb8b94cbecfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad695f695d2fb87f4aa87157c8c5a1d6b" id="r_ad695f695d2fb87f4aa87157c8c5a1d6b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCntrServicosQuadros.html#ad695f695d2fb87f4aa87157c8c5a1d6b">listarPorProjeto</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;projeto, list&lt; <a class="el" href="classIdentificador.html">Identificador</a> &gt; *lista) override</td></tr>
+<tr class="memdesc:ad695f695d2fb87f4aa87157c8c5a1d6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista os quadros de um projeto.  <br /></td></tr>
+<tr class="separator:ad695f695d2fb87f4aa87157c8c5a1d6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
 <div class="textblock"><p>Controladora de servico de quadros. </p>
@@ -211,7 +217,7 @@ Membros Públicos</h2></td></tr>
 <dl class="retval"><dt>Valores Retornados</dt><dd>
   <table class="retval">
     <tr><td class="paramname">true</td><td>Atualizado com sucesso </td></tr>
-    <tr><td class="paramname">false</td><td>Nao encontrado ou quadro.getLimite() &lt; WIP atual </td></tr>
+    <tr><td class="paramname">false</td><td>Nao encontrado, dados incompletos ou quadro.getLimite() &lt; WIP atual </td></tr>
   </table>
   </dd>
 </dl>
@@ -265,7 +271,7 @@ Membros Públicos</h2></td></tr>
 <dl class="retval"><dt>Valores Retornados</dt><dd>
   <table class="retval">
     <tr><td class="paramname">true</td><td>Criado com sucesso </td></tr>
-    <tr><td class="paramname">false</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> de quadro duplicado ou projeto inexistente </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> de quadro duplicado, dados incompletos ou projeto inexistente </td></tr>
   </table>
   </dd>
 </dl>
@@ -360,6 +366,60 @@ Membros Públicos</h2></td></tr>
 
 </div>
 </div>
+<a id="a9f2b75ae6680cac18d12eb8b94cbecfb" name="a9f2b75ae6680cac18d12eb8b94cbecfb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f2b75ae6680cac18d12eb8b94cbecfb">&#9670;&#160;</a></span>lerProjeto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosQuadros::lerProjeto </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>quadro</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIdentificador.html">Identificador</a> *&#160;</td>
+          <td class="paramname"><em>projeto</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Le o identificador do projeto ao qual um quadro pertence. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">quadro</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do quadro </td></tr>
+    <tr><td class="paramname">projeto</td><td>Saida: identificador do projeto </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Encontrado </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classQuadro.html" title="Entidade Quadro.">Quadro</a> nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosQuadros.html#a0374b0e240f2b9cd8a81db479fc1f284">IServicosQuadros</a>.</p>
+
+</div>
+</div>
 <a id="aa52f5f1b4bca89a742e290b24ef5b2b4" name="aa52f5f1b4bca89a742e290b24ef5b2b4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa52f5f1b4bca89a742e290b24ef5b2b4">&#9670;&#160;</a></span>listar()</h2>
 
@@ -400,6 +460,60 @@ Membros Públicos</h2></td></tr>
 </dl>
 
 <p>Implementa <a class="el" href="classIServicosQuadros.html#ad668915efb8334e991f894e1813c9e36">IServicosQuadros</a>.</p>
+
+</div>
+</div>
+<a id="ad695f695d2fb87f4aa87157c8c5a1d6b" name="ad695f695d2fb87f4aa87157c8c5a1d6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad695f695d2fb87f4aa87157c8c5a1d6b">&#9670;&#160;</a></span>listarPorProjeto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CntrServicosQuadros::listarPorProjeto </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>projeto</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">list&lt; <a class="el" href="classIdentificador.html">Identificador</a> &gt; *&#160;</td>
+          <td class="paramname"><em>lista</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lista os quadros de um projeto. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projeto</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do projeto (deve existir) </td></tr>
+    <tr><td class="paramname">lista</td><td>Saida: identificadores dos quadros (sobrescrita) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Listagem realizada </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classProjeto.html" title="Entidade Projeto.">Projeto</a> nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="classIServicosQuadros.html#a47de6ce36e05532b3e69813a3e4deb5b">IServicosQuadros</a>.</p>
 
 </div>
 </div>

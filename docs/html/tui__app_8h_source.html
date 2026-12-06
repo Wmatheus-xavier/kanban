@@ -1,0 +1,430 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kanban: Código-Fonte de apresentacao/tui_app.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Kanban
+   </div>
+   <div id="projectbrief">Sistema de apoio a gestao de projetos com o metodo Kanban</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_78015d4a88d21dcbe8c670230b613833.html">apresentacao</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">tui_app.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="tui__app_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#ifndef KANBAN_APRESENTACAO_TUI_APP_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#define KANBAN_APRESENTACAO_TUI_APP_H</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;ftxui/component/component.hpp&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;ftxui/component/screen_interactive.hpp&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;ftxui/screen/box.hpp&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="componentes_8h.html">apresentacao/componentes.h</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="onboarding_8h.html">apresentacao/onboarding.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="tema_8h.html">apresentacao/tema.h</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &quot;<a class="code" href="interfaces_8h.html">interfaces/interfaces.h</a>&quot;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">using namespace </span>std;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classTuiApp.html">   29</a></span><span class="keyword">class </span><a class="code hl_class" href="classTuiApp.html">TuiApp</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_class" href="classTuiApp.html">TuiApp</a>(<a class="code hl_class" href="classIServicosAutenticacao.html">IServicosAutenticacao</a>* auth,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>           <a class="code hl_class" href="classIServicosPessoas.html">IServicosPessoas</a>* pessoas,</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>           <a class="code hl_class" href="classIServicosProjetos.html">IServicosProjetos</a>* projetos,</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>           <a class="code hl_class" href="classIServicosQuadros.html">IServicosQuadros</a>* quadros,</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>           <a class="code hl_class" href="classIServicosCartaoDeAtividade.html">IServicosCartaoDeAtividade</a>* cartoes);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classTuiApp.html#a3cf9e0c4f78a4d4d617a4aae6e423a0a">definirMensagemInicial</a>(<a class="code hl_enumeration" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7">TipoMensagem</a> tipo, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; texto);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classTuiApp.html#a10a4a7f4911b0946fc18c4938d557486">executar</a>();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">enum class</span> Tela {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        BOAS_VINDAS,</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        PROJETOS,</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        QUADROS,</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        KANBAN,</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        USUARIOS</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    };</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">enum class</span> Modal {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        NENHUM,</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        LOGIN,</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        CADASTRO,</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        FORM_PROJETO,</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        FORM_QUADRO,</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        FORM_CARTAO,</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        METRICAS,</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        AJUDA,</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        TUTORIAL,</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        CONFIRMAR,</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        TESTE_FUMACA</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    };</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">enum class</span> AcaoConfirmar {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a5a91965e53cfa26599aa94edccd63a34">NENHUMA</a>,</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        SAIR_PROGRAMA,</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        DESLOGAR,</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        EXCLUIR_PROJETO,</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        EXCLUIR_QUADRO,</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        EXCLUIR_CARTAO,</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        EXCLUIR_CONTA</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    };</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keyword">struct </span>ItemProjeto {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <a class="code hl_class" href="classProjeto.html">Projeto</a> projeto;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordtype">string</span> gestor;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    };</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keyword">struct </span>ItemQuadro {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <a class="code hl_class" href="classQuadro.html">Quadro</a> quadro;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordtype">int</span> aFazer = 0;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordtype">int</span> fazendo = 0;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordtype">int</span> feito = 0;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    };</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keyword">struct </span>ItemCartao {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <a class="code hl_class" href="classCartaoDeAtividade.html">CartaoDeAtividade</a> cartao;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordtype">string</span> emailDev;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="keywordtype">double</span> cicloMin = 0.0;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordtype">bool</span> temCiclo = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordtype">double</span> leadMin = 0.0;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordtype">bool</span> temLead = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    };</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="comment">// Servicos (apenas interfaces)</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <a class="code hl_class" href="classIServicosAutenticacao.html">IServicosAutenticacao</a>* svcAuth = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <a class="code hl_class" href="classIServicosPessoas.html">IServicosPessoas</a>* svcPessoas = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <a class="code hl_class" href="classIServicosProjetos.html">IServicosProjetos</a>* svcProjetos = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <a class="code hl_class" href="classIServicosQuadros.html">IServicosQuadros</a>* svcQuadros = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_class" href="classIServicosCartaoDeAtividade.html">IServicosCartaoDeAtividade</a>* svcCartoes = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_struct" href="structTema.html">Tema</a> tema;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    ftxui::ScreenInteractive screen;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="comment">// Estado de navegacao e sessao</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    Tela tela = Tela::BOAS_VINDAS;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    Tela telaAnteriorAjuda = Tela::BOAS_VINDAS;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    Modal modal = Modal::NENHUM;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordtype">bool</span> logado = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <a class="code hl_class" href="classEmail.html">Email</a> emailLogado;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_class" href="classPapel.html">Papel</a> papelLogado;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordtype">string</span> projetoAtualId;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordtype">string</span> projetoAtualNome;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordtype">string</span> quadroAtualId;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">string</span> quadroAtualNome;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">int</span> quadroAtualLimite = 1;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="comment">// Barra de mensagem</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_enumeration" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7">TipoMensagem</a> msgTipo = <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a5a91965e53cfa26599aa94edccd63a34">TipoMensagem::NENHUMA</a>;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordtype">string</span> msgTexto;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    chrono::steady_clock::time_point msgExpiraEm;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordtype">bool</span> msgRecemDefinida = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="comment">// Boas-vindas</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keywordtype">int</span> selBoasVindas = 0;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="comment">// Projetos</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    vector&lt;ItemProjeto&gt; projetos;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordtype">int</span> selProjeto = 0;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    vector&lt;ftxui::Box&gt; boxesProjetos;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="comment">// Quadros</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    vector&lt;ItemQuadro&gt; quadros;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordtype">int</span> selQuadro = 0;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    vector&lt;ftxui::Box&gt; boxesQuadros;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="comment">// Kanban (0 = A FAZER, 1 = FAZENDO, 2 = FEITO)</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    vector&lt;ItemCartao&gt; colunas[3];</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordtype">int</span> colAtiva = 0;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">int</span> selCol[3] = {0, 0, 0};</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keywordtype">int</span> wipAtual = 0;</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordtype">double</span> cicloMedio = 0.0;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keywordtype">bool</span> temCicloMedio = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keywordtype">double</span> leadMedio = 0.0;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordtype">bool</span> temLeadMedio = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    ftxui::Box boxesColunas[3];</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    vector&lt;ftxui::Box&gt; boxesCartoes[3];</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="comment">// Drag &amp; drop e duplo clique no Kanban</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordtype">bool</span> arrastando = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keywordtype">int</span> arrasteCol = -1;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordtype">int</span> arrasteIdx = -1;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    chrono::steady_clock::time_point ultimoCliqueTempo;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keywordtype">int</span> ultimoCliqueCol = -1;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keywordtype">int</span> ultimoCliqueIdx = -1;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="comment">// Usuarios</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    vector&lt;string&gt; listaEmails;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordtype">int</span> selUsuario = 0;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <a class="code hl_class" href="classPessoa.html">Pessoa</a> pessoaSelecionada;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordtype">bool</span> temPessoaSelecionada = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    vector&lt;ftxui::Box&gt; boxesUsuarios;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordtype">string</span> usuNome;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordtype">string</span> usuSenha;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordtype">int</span> usuPapelIdx = 0;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keywordtype">string</span> usuErroNome;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordtype">string</span> usuErroSenha;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordtype">int</span> usuFocoAnt = -1;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    <span class="comment">// Modal Login</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordtype">string</span> loginEmail;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keywordtype">string</span> loginSenha;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordtype">string</span> loginErroEmail;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keywordtype">string</span> loginErroSenha;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keywordtype">string</span> loginErroGeral;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keywordtype">int</span> loginFocoAnt = -1;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="comment">// Modal Cadastro</span></div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordtype">string</span> cadEmail;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keywordtype">string</span> cadNome;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keywordtype">string</span> cadSenha;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <span class="keywordtype">int</span> cadPapelIdx = 0;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keywordtype">string</span> cadErroEmail;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordtype">string</span> cadErroNome;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <span class="keywordtype">string</span> cadErroSenha;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordtype">string</span> cadErroGeral;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordtype">int</span> cadFocoAnt = -1;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="comment">// Modal Projeto</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keywordtype">bool</span> projModoEdicao = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keywordtype">string</span> projId;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keywordtype">string</span> projNome;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordtype">string</span> projDesc;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="keywordtype">string</span> projInicio;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keywordtype">string</span> projTermino;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordtype">string</span> projErroId;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keywordtype">string</span> projErroNome;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordtype">string</span> projErroDesc;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keywordtype">string</span> projErroInicio;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keywordtype">string</span> projErroTermino;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordtype">string</span> projErroGeral;</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keywordtype">int</span> projFocoAnt = -1;</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> </div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="comment">// Modal Quadro</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keywordtype">bool</span> qdrModoEdicao = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordtype">string</span> qdrId;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keywordtype">string</span> qdrNome;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keywordtype">string</span> qdrLimite;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <span class="keywordtype">string</span> qdrErroId;</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keywordtype">string</span> qdrErroNome;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordtype">string</span> qdrErroLimite;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="keywordtype">string</span> qdrErroGeral;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    <span class="keywordtype">int</span> qdrFocoAnt = -1;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="comment">// Modal Cartao</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="keywordtype">bool</span> crtModoCriacao = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keywordtype">string</span> crtId;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keywordtype">string</span> crtNome;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="keywordtype">string</span> crtDesc;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keywordtype">int</span> crtPrioIdx = 1; <span class="comment">// 0=BAIXA, 1=MEDIA, 2=ALTA</span></div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordtype">int</span> crtTamIdx = 1;  <span class="comment">// 0=PEQUENO, 1=MEDIO, 2=GRANDE</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    vector&lt;string&gt; crtDevs;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keywordtype">int</span> crtDevIdx = 0;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keywordtype">string</span> crtDevLeitura;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <span class="keywordtype">string</span> crtEstado;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    <span class="keywordtype">string</span> crtEntrada;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keywordtype">string</span> crtInicio;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keywordtype">string</span> crtTermino;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keywordtype">string</span> crtCicloLead;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordtype">string</span> crtErroId;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keywordtype">string</span> crtErroNome;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keywordtype">string</span> crtErroDesc;</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keywordtype">string</span> crtErroGeral;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="keywordtype">int</span> crtFocoAnt = -1;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    <span class="comment">// Modal Confirmacao</span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    AcaoConfirmar acaoConfirmar = AcaoConfirmar::NENHUMA;</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <span class="keywordtype">string</span> confTitulo;</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    <span class="keywordtype">string</span> confSubtitulo;</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    <span class="keywordtype">string</span> confBotaoAcao;</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="comment">// Modal Teste de Fumaca</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="keywordtype">string</span> smokeSaida;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="comment">// Onboarding, Tutorial e Ajuda contextual</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <a class="code hl_struct" href="structEstadoTutorial.html">EstadoTutorial</a> tutorial;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <a class="code hl_enumeration" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">AbaAjuda</a> abaAjuda = <a class="code hl_enumvalue" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fdeaf2962f9da723d77deb80e3264040f04b">AbaAjuda::ATALHOS</a>;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span> </div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="comment">// Componentes FTXUI</span></div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    ftxui::Component compLogin;</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    ftxui::Component compCadastro;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    ftxui::Component compProjeto;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    ftxui::Component compQuadro;</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    ftxui::Component compCartao;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    ftxui::Component compUsuarios;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    ftxui::Component compConfirmar;</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    ftxui::Component compAjuda;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    ftxui::Component compTutorial;</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    ftxui::Component compBotaoFecharModal;</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="comment">// Inicializacao de componentes</span></div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keywordtype">void</span> construirComponentes();</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="comment">// Helpers de sessao e dados</span></div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <span class="keywordtype">bool</span> ehGestor() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="keywordtype">void</span> definirMensagem(<a class="code hl_enumeration" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7">TipoMensagem</a> tipo, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; texto);</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    <span class="keywordtype">void</span> atualizarExpiracaoMensagem();</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <span class="keywordtype">void</span> carregarProjetos();</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keywordtype">void</span> carregarQuadros();</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keywordtype">void</span> carregarKanban();</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keywordtype">void</span> carregarUsuarios();</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keywordtype">void</span> selecionarPessoaAtual();</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    <span class="keywordtype">void</span> deslogar();</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="comment">// Acoes de negocio via IServicos*</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="keywordtype">void</span> abrirLogin();</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keywordtype">void</span> submeterLogin();</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordtype">void</span> abrirCadastro();</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="keywordtype">void</span> submeterCadastro();</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    <span class="keywordtype">void</span> abrirFormProjeto(<span class="keywordtype">bool</span> editar);</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="keywordtype">void</span> submeterProjeto();</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keywordtype">void</span> abrirFormQuadro(<span class="keywordtype">bool</span> editar);</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    <span class="keywordtype">void</span> submeterQuadro();</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordtype">void</span> abrirFormCartao(<span class="keywordtype">bool</span> criar);</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <span class="keywordtype">void</span> submeterCartao();</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    <span class="keywordtype">void</span> moverCartaoSelecionado(<span class="keywordtype">int</span> colOrigem, <span class="keywordtype">int</span> idxOrigem);</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <span class="keywordtype">void</span> salvarMeuPerfil();</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    <span class="keywordtype">void</span> executarConfirmacao();</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <span class="keywordtype">void</span> rodarTesteFumaca();</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keywordtype">void</span> abrirTutorial();</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    <span class="keywordtype">void</span> acaoCarregarDemo();</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <span class="keywordtype">void</span> avancarTutorialSeNoPasso(<a class="code hl_enumeration" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a> passoEsperado);</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span> </div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="comment">// Validacao ao sair do campo</span></div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <span class="keywordtype">void</span> validarCamposLogin(<span class="keywordtype">bool</span> validarTodos);</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordtype">void</span> validarCamposCadastro(<span class="keywordtype">bool</span> validarTodos);</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    <span class="keywordtype">void</span> validarCamposProjeto(<span class="keywordtype">bool</span> validarTodos);</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="keywordtype">void</span> validarCamposQuadro(<span class="keywordtype">bool</span> validarTodos);</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keywordtype">void</span> validarCamposCartao(<span class="keywordtype">bool</span> validarTodos);</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keywordtype">void</span> validarCamposUsuario(<span class="keywordtype">bool</span> validarTodos);</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    <span class="comment">// Renderizacao</span></div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    ftxui::Element renderTelaAtual();</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    ftxui::Element renderBoasVindas();</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    ftxui::Element renderProjetos();</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    ftxui::Element renderQuadros();</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    ftxui::Element renderKanban();</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    ftxui::Element renderUsuarios();</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    ftxui::Element renderModalAtual();</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    ftxui::Element renderModalAjuda();</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    ftxui::Element renderModalMetricas();</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    ftxui::Element renderModalTesteFumaca();</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span> </div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="comment">// Tratamento de eventos globais e por tela</span></div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    <span class="keywordtype">bool</span> tratarEvento(ftxui::Event evento);</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    <span class="keywordtype">bool</span> tratarEventoBoasVindas(ftxui::Event evento);</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="keywordtype">bool</span> tratarEventoProjetos(ftxui::Event evento);</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keywordtype">bool</span> tratarEventoQuadros(ftxui::Event evento);</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keywordtype">bool</span> tratarEventoKanban(ftxui::Event evento);</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    <span class="keywordtype">bool</span> tratarEventoUsuarios(ftxui::Event evento);</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>};</div>
+</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> </div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span><span class="preprocessor">#endif </span><span class="comment">// KANBAN_APRESENTACAO_TUI_APP_H</span></div>
+<div class="ttc" id="aclassCartaoDeAtividade_html"><div class="ttname"><a href="classCartaoDeAtividade.html">CartaoDeAtividade</a></div><div class="ttdoc">Entidade Cartão de Atividade.</div><div class="ttdef"><b>Definição</b> entidades.h:155</div></div>
+<div class="ttc" id="aclassEmail_html"><div class="ttname"><a href="classEmail.html">Email</a></div><div class="ttdoc">Domínio Email.</div><div class="ttdef"><b>Definição</b> dominios.h:219</div></div>
+<div class="ttc" id="aclassIServicosAutenticacao_html"><div class="ttname"><a href="classIServicosAutenticacao.html">IServicosAutenticacao</a></div><div class="ttdoc">Interface dos servicos de autenticacao.</div><div class="ttdef"><b>Definição</b> interfaces.h:25</div></div>
+<div class="ttc" id="aclassIServicosCartaoDeAtividade_html"><div class="ttname"><a href="classIServicosCartaoDeAtividade.html">IServicosCartaoDeAtividade</a></div><div class="ttdoc">Interface dos servicos de cartao de atividade.</div><div class="ttdef"><b>Definição</b> interfaces.h:365</div></div>
+<div class="ttc" id="aclassIServicosPessoas_html"><div class="ttname"><a href="classIServicosPessoas.html">IServicosPessoas</a></div><div class="ttdoc">Interface dos servicos de pessoa.</div><div class="ttdef"><b>Definição</b> interfaces.h:74</div></div>
+<div class="ttc" id="aclassIServicosProjetos_html"><div class="ttname"><a href="classIServicosProjetos.html">IServicosProjetos</a></div><div class="ttdoc">Interface dos servicos de projeto.</div><div class="ttdef"><b>Definição</b> interfaces.h:176</div></div>
+<div class="ttc" id="aclassIServicosQuadros_html"><div class="ttname"><a href="classIServicosQuadros.html">IServicosQuadros</a></div><div class="ttdoc">Interface dos servicos de quadro.</div><div class="ttdef"><b>Definição</b> interfaces.h:266</div></div>
+<div class="ttc" id="aclassPapel_html"><div class="ttname"><a href="classPapel.html">Papel</a></div><div class="ttdoc">Domínio Papel.</div><div class="ttdef"><b>Definição</b> dominios.h:267</div></div>
+<div class="ttc" id="aclassPessoa_html"><div class="ttname"><a href="classPessoa.html">Pessoa</a></div><div class="ttdoc">Entidade Pessoa.</div><div class="ttdef"><b>Definição</b> entidades.h:285</div></div>
+<div class="ttc" id="aclassProjeto_html"><div class="ttname"><a href="classProjeto.html">Projeto</a></div><div class="ttdoc">Entidade Projeto.</div><div class="ttdef"><b>Definição</b> entidades.h:25</div></div>
+<div class="ttc" id="aclassQuadro_html"><div class="ttname"><a href="classQuadro.html">Quadro</a></div><div class="ttdoc">Entidade Quadro.</div><div class="ttdef"><b>Definição</b> entidades.h:103</div></div>
+<div class="ttc" id="aclassTuiApp_html"><div class="ttname"><a href="classTuiApp.html">TuiApp</a></div><div class="ttdoc">Controladora principal da interface TUI (FTXUI)</div><div class="ttdef"><b>Definição</b> tui_app.h:29</div></div>
+<div class="ttc" id="aclassTuiApp_html_a10a4a7f4911b0946fc18c4938d557486"><div class="ttname"><a href="classTuiApp.html#a10a4a7f4911b0946fc18c4938d557486">TuiApp::executar</a></div><div class="ttdeci">int executar()</div><div class="ttdoc">Inicia o loop interativo da interface TUI em tela cheia.</div><div class="ttdef"><b>Definição</b> tui_app.cpp:1995</div></div>
+<div class="ttc" id="aclassTuiApp_html_a3cf9e0c4f78a4d4d617a4aae6e423a0a"><div class="ttname"><a href="classTuiApp.html#a3cf9e0c4f78a4d4d617a4aae6e423a0a">TuiApp::definirMensagemInicial</a></div><div class="ttdeci">void definirMensagemInicial(TipoMensagem tipo, const string &amp;texto)</div><div class="ttdoc">Define uma mensagem inicial a ser exibida ao abrir a TUI.</div><div class="ttdef"><b>Definição</b> tui_app.cpp:71</div></div>
+<div class="ttc" id="acomponentes_8h_html"><div class="ttname"><a href="componentes_8h.html">componentes.h</a></div><div class="ttdoc">Componentes visuais reutilizaveis e validacao via dominios para a TUI.</div></div>
+<div class="ttc" id="acomponentes_8h_html_a180a7c5d1fe8e5e3471b203220e751c7"><div class="ttname"><a href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7">TipoMensagem</a></div><div class="ttdeci">TipoMensagem</div><div class="ttdoc">Tipo da mensagem exibida na barra de status inferior.</div><div class="ttdef"><b>Definição</b> componentes.h:27</div></div>
+<div class="ttc" id="acomponentes_8h_html_a180a7c5d1fe8e5e3471b203220e751c7a5a91965e53cfa26599aa94edccd63a34"><div class="ttname"><a href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a5a91965e53cfa26599aa94edccd63a34">TipoMensagem::NENHUMA</a></div><div class="ttdeci">@ NENHUMA</div><div class="ttdoc">Nenhuma mensagem ativa.</div></div>
+<div class="ttc" id="ainterfaces_8h_html"><div class="ttname"><a href="interfaces_8h.html">interfaces.h</a></div><div class="ttdoc">Declaracao das interfaces que conectam as camadas de servico e apresentacao.</div></div>
+<div class="ttc" id="aonboarding_8h_html"><div class="ttname"><a href="onboarding_8h.html">onboarding.h</a></div><div class="ttdoc">Tutorial interativo, ajuda contextual, glossario e projeto demo.</div></div>
+<div class="ttc" id="aonboarding_8h_html_a3141d62ef49454b21c4f0e7130578fde"><div class="ttname"><a href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">AbaAjuda</a></div><div class="ttdeci">AbaAjuda</div><div class="ttdoc">Abas disponiveis no modal de ajuda.</div><div class="ttdef"><b>Definição</b> onboarding.h:35</div></div>
+<div class="ttc" id="aonboarding_8h_html_a3141d62ef49454b21c4f0e7130578fdeaf2962f9da723d77deb80e3264040f04b"><div class="ttname"><a href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fdeaf2962f9da723d77deb80e3264040f04b">AbaAjuda::ATALHOS</a></div><div class="ttdeci">@ ATALHOS</div><div class="ttdoc">Cola de atalhos contextual e formatos.</div></div>
+<div class="ttc" id="aonboarding_8h_html_ae5162ed338947c3bb21b3993e3bfefc1"><div class="ttname"><a href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a></div><div class="ttdeci">PassoTutorial</div><div class="ttdoc">Etapas do tutorial interativo guiado.</div><div class="ttdef"><b>Definição</b> onboarding.h:23</div></div>
+<div class="ttc" id="astructEstadoTutorial_html"><div class="ttname"><a href="structEstadoTutorial.html">EstadoTutorial</a></div><div class="ttdoc">Estado atual do tutorial interativo na sessao.</div><div class="ttdef"><b>Definição</b> onboarding.h:43</div></div>
+<div class="ttc" id="astructTema_html"><div class="ttname"><a href="structTema.html">Tema</a></div><div class="ttdoc">Conjunto de tokens visuais (cores e simbolos) da interface TUI.</div><div class="ttdef"><b>Definição</b> tema.h:22</div></div>
+<div class="ttc" id="atema_8h_html"><div class="ttname"><a href="tema_8h.html">tema.h</a></div><div class="ttdoc">Sistema de design, paleta de cores e simbolos da TUI Kanban.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

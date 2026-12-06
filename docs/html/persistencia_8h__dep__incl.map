@@ -1,0 +1,9 @@
+<map id="servicos/persistencia.h" name="servicos/persistencia.h">
+<area shape="rect" id="Node000001" title="Persistencia em arquivo local dos containers de servico." alt="" coords="120,5,291,31"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html" title="Ponto de entrada do sistema Kanban." alt="" coords="5,79,88,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,39,74,81,72,76,167,34"/>
+<area shape="rect" id="Node000003" href="$persistencia_8cpp.html" title="Implementacao de Persistencia (arquivo local atras das interfaces de servico)" alt="" coords="112,79,299,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,44,208,79,203,79,203,44"/>
+<area shape="rect" id="Node000004" href="$teste__fumaca_8cpp.html" title="Implementacao dos 42 testes de fumaca do sistema Kanban." alt="" coords="323,79,498,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="252,33,378,76,377,81,250,38"/>
+</map>

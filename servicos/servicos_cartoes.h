@@ -6,6 +6,7 @@
 #ifndef KANBAN_SERVICOS_CARTOES_H
 #define KANBAN_SERVICOS_CARTOES_H
 
+#include <functional>
 #include <map>
 #include <list>
 #include "interfaces/interfaces.h"
@@ -31,7 +32,15 @@ class ContainerCartoes {
     map<string, CartaoDeAtividade> dados;          ///< id cartao -> CartaoDeAtividade
     map<string, string>            quadros;         ///< id cartao -> id quadro
     map<string, string>            desenvolvedores; ///< id cartao -> email dev
+    function<void()>               aoAlterar; ///< Observador chamado apos cada alteracao (persistencia)
+    void notificar() const { if (aoAlterar) aoAlterar(); }
   public:
+    /**
+     * @brief Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido
+     * @param observador Funcao sem argumentos (vazia desativa a notificacao)
+     */
+    void setObservador(function<void()> observador) { aoAlterar = observador; }
+
     /**
      * @brief Inclui um cartao associando-o a um quadro e a um desenvolvedor
      * @param cartao        Objeto CartaoDeAtividade completamente preenchido
@@ -63,6 +72,15 @@ class ContainerCartoes {
      * @retval false Cartao nao existe
      */
     bool pesquisarQuadro(const Identificador& cartao, Identificador* quadro) const;
+
+    /**
+     * @brief Pesquisa o email do desenvolvedor responsavel por um cartao
+     * @param cartao        Identificador do cartao
+     * @param desenvolvedor Saida: email do desenvolvedor
+     * @retval true  Encontrado; *desenvolvedor preenchido
+     * @retval false Cartao nao existe
+     */
+    bool pesquisarDesenvolvedor(const Identificador& cartao, Email* desenvolvedor) const;
 
     /**
      * @brief Atualiza nome, descricao, prioridade e tamanho; preserva o restante
@@ -119,6 +137,13 @@ class ContainerCartoes {
     list<CartaoDeAtividade> listarPorQuadro(const Identificador& quadro) const;
 
     /**
+     * @brief Retorna todos os cartoes de um desenvolvedor
+     * @param email Email do desenvolvedor
+     * @return list<CartaoDeAtividade> dos cartoes do desenvolvedor
+     */
+    list<CartaoDeAtividade> listarPorDesenvolvedor(const Email& email) const;
+
+    /**
      * @brief Verifica se um quadro tem ao menos um cartao vinculado
      * @param quadro Identificador do quadro
      * @retval true  Tem ao menos um cartao
@@ -144,7 +169,9 @@ class ContainerCartoes {
  *
  * Implementa IServicosCartaoDeAtividade com todas as regras de negocio:
  *
- * criar: quadro e desenvolvedor devem existir; estado inicial obrigatorio "A FAZER".
+ * criar: quadro e desenvolvedor devem existir; o desenvolvedor deve ter papel
+ *        DESENVOLVEDOR; estado inicial obrigatorio "A FAZER"; dados completos.
+ *        Se entrada estiver vazia, o servico grava o instante atual.
  *
  * atualizar: altera apenas nome, descricao, prioridade e tamanho; preserva
  *            estado, entrada, inicio, termino e relacoes.
@@ -181,12 +208,14 @@ class CntrServicosCartaoDeAtividade : public IServicosCartaoDeAtividade {
 
     /**
      * @brief Cria um cartao; exige quadro e desenvolvedor existentes e estado A FAZER
-     * @param cartao        Objeto com estado "A FAZER" e entrada preenchida
+     * @param cartao        Objeto com estado "A FAZER"; entrada/inicio/termino podem
+     *                      ficar vazios (o servico preenche)
      * @param quadro        Identificador do quadro (deve existir)
-     * @param desenvolvedor Email do desenvolvedor (deve existir em ContainerPessoas)
+     * @param desenvolvedor Email do desenvolvedor (deve existir e ter papel DESENVOLVEDOR)
      * @retval true  Criado com sucesso
-     * @retval false Identificador duplicado, quadro inexistente, desenvolvedor
-     *               inexistente ou estado diferente de A FAZER
+     * @retval false Identificador duplicado, dados incompletos, quadro inexistente,
+     *               desenvolvedor inexistente/sem papel DESENVOLVEDOR ou estado diferente
+     *               de A FAZER
      */
     bool criar(const CartaoDeAtividade& cartao, const Identificador& quadro,
                const Email& desenvolvedor) override;
@@ -306,6 +335,78 @@ class CntrServicosCartaoDeAtividade : public IServicosCartaoDeAtividade {
      * @retval false Quadro nao encontrado
      */
     bool lerWip(const Identificador& quadro, int& wip) override;
+
+    /**
+     * @brief Move um cartao informando o motivo da falha (ver mover())
+     * @param cartao  Identificador do cartao
+     * @param destino Estado destino
+     * @param momento Instante da movimentacao
+     * @param motivo  Saida opcional (nullptr aceito): causa da falha em portugues
+     * @retval true  Movido
+     * @retval false Falha; *motivo preenchido quando informado
+     */
+    bool moverComMotivo(const Identificador& cartao, const Estado& destino,
+                        const Timestamp& momento, string* motivo) override;
+
+    /**
+     * @brief Le o quadro ao qual o cartao pertence
+     * @param cartao Identificador do cartao
+     * @param quadro Saida: identificador do quadro
+     * @retval true  Encontrado
+     * @retval false Cartao nao encontrado
+     */
+    bool lerQuadro(const Identificador& cartao, Identificador* quadro) override;
+
+    /**
+     * @brief Le o desenvolvedor responsavel pelo cartao
+     * @param cartao        Identificador do cartao
+     * @param desenvolvedor Saida: email do desenvolvedor
+     * @retval true  Encontrado
+     * @retval false Cartao nao encontrado
+     */
+    bool lerDesenvolvedor(const Identificador& cartao, Email* desenvolvedor) override;
+
+    /**
+     * @brief Lista os cartoes de um quadro ordenados por prioridade, entrada e identificador
+     * @param quadro Identificador do quadro (deve existir)
+     * @param lista  Saida: cartoes (sobrescrita)
+     * @retval true  Listagem realizada
+     * @retval false Quadro nao encontrado
+     */
+    bool listarPorQuadro(const Identificador& quadro, list<CartaoDeAtividade>* lista) override;
+
+    /**
+     * @brief Lista os cartoes de um quadro em um estado, com a mesma ordenacao
+     * @param quadro Identificador do quadro (deve existir)
+     * @param estado Estado (coluna) filtrado
+     * @param lista  Saida: cartoes (sobrescrita)
+     * @retval true  Listagem realizada
+     * @retval false Quadro nao encontrado
+     */
+    bool listarPorQuadroEEstado(const Identificador& quadro, const Estado& estado,
+                                list<CartaoDeAtividade>* lista) override;
+
+    /**
+     * @brief Lista os cartoes de um desenvolvedor com a mesma ordenacao
+     * @param desenvolvedor Email do desenvolvedor (deve existir)
+     * @param lista         Saida: cartoes (sobrescrita)
+     * @retval true  Listagem realizada
+     * @retval false Desenvolvedor nao encontrado
+     */
+    bool listarPorDesenvolvedor(const Email& desenvolvedor,
+                                list<CartaoDeAtividade>* lista) override;
+
+    /**
+     * @brief Conta os cartoes de um quadro por coluna
+     * @param quadro  Identificador do quadro
+     * @param aFazer  Saida: cartoes em A FAZER
+     * @param fazendo Saida: cartoes em FAZENDO
+     * @param feito   Saida: cartoes em FEITO
+     * @retval true  Contagem realizada
+     * @retval false Quadro nao encontrado
+     */
+    bool lerContagem(const Identificador& quadro, int& aFazer, int& fazendo,
+                     int& feito) override;
 };
 
 #endif // KANBAN_SERVICOS_CARTOES_H

@@ -1,42 +1,25 @@
 /**
  * @file teste_fumaca.cpp
- * @brief Implementacao dos 26 testes de fumaca do sistema Kanban
+ * @brief Implementacao dos 42 testes de fumaca do sistema Kanban
  *
- * Roteiro de cada caso numerado:
- *  1  Criar gestor
- *  2  Criar desenvolvedor
- *  3  Criar pessoa duplicada falha
- *  4  Autenticar gestor com credenciais corretas
- *  5  Autenticar com senha errada falha
- *  6  Ler dados de pessoa cadastrada
- *  7  Listar pessoas (espera 2)
- *  8  Atualizar nome de pessoa
- *  9  Criar projeto (vinculado ao gestor)
- * 10  Criar projeto duplicado falha
- * 11  Ler dados de projeto cadastrado
- * 12  Listar projetos (espera 1)
- * 13  Atualizar dados de projeto
- * 14  Criar quadro (vinculado ao projeto)
- * 15  Criar quadro duplicado falha
- * 16  Ler dados de quadro cadastrado
- * 17  Listar quadros (espera 1)
- * 18  Atualizar quadro
- * 19  Criar cartao (vinculado ao quadro e ao dev)
- * 20  Criar cartao duplicado falha
- * 21  Ler dados de cartao cadastrado
- * 22  Listar cartoes (espera 1)
- * 23  Atualizar cartao (nome, descricao, prioridade, tamanho)
- * 24  Mover cartao A FAZER -> FAZENDO; verificar WIP e inicio gravado
- * 25  Mover cartao FAZENDO -> FEITO; verificar WIP, termino, ciclo e lead time
- * 26  Excluir em cascata: cartao, quadro, projeto, desenvolvedor, gestor
+ * Roteiro dos casos numerados:
+ *  1-26  Fluxo completo de sucesso e duplicidades (pessoas, projetos, quadros, cartoes, metricas e exclusoes)
+ *  27-29 Seguranca e permissoes por papel (anti-autopromocao, atualizarPapel por Gestor vs Dev, vinculos)
+ *  30-35 Regras de projeto/quadro/cartao, getters de relacao, exclusoes restritivas e limite < WIP
+ *  36-40 moverComMotivo (transicao, WIP, momento), metricas invalidas e exclusao de pessoa com vinculos
+ *  41-42 Persistencia em arquivo (salvar/carregar, recuperacao de .bak e tratamento de arquivo corrompido)
  */
 
+#include <cstdio>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include "teste/teste_fumaca.h"
 #include "servicos/servicos_usuarios.h"
 #include "servicos/servicos_projetos.h"
 #include "servicos/servicos_quadros.h"
 #include "servicos/servicos_cartoes.h"
+#include "servicos/persistencia.h"
 #include "utilitarios/utilitarios.h"
 
 using namespace std;
@@ -450,6 +433,349 @@ void executarTesteFumaca() {
         verificar(26,
             exclCartao && exclQuadro && exclProjeto && exclDev && exclGestor,
             "Excluir cartao, quadro, projeto, dev e gestor em cascata");
+    }
+
+    // =======================================================================
+    // CASOS 27-42 — Erros, permissoes por papel, relacoes e persistencia
+    // =======================================================================
+    Email eG2; eG2.setEmail("gestor2@kanban.com");
+    Senha sG2; sG2.setSenha("abc12");
+    Email eD2; eD2.setEmail("dev2@kanban.com");
+    Senha sD2; sD2.setSenha("xyz99");
+    Email eD3; eD3.setEmail("dev3@kanban.com");
+    Senha sD3; sD3.setSenha("qwe45");
+
+    {
+        Papel pG; pG.setPapel("GESTOR");
+        Papel pD; pD.setPapel("DESENVOLVEDOR");
+        Nome nG; nG.setNome("Gestor Dois");
+        Nome nD; nD.setNome("Dev Dois");
+        Nome nD3; nD3.setNome("Dev Tres");
+
+        Pessoa g; g.setEmail(eG2); g.setNome(nG); g.setSenha(sG2); g.setPapel(pG);
+        Pessoa d; d.setEmail(eD2); d.setNome(nD); d.setSenha(sD2); d.setPapel(pD);
+        Pessoa d3; d3.setEmail(eD3); d3.setNome(nD3); d3.setSenha(sD3); d3.setPapel(pD);
+        svcPessoas.criar(g);
+        svcPessoas.criar(d);
+        svcPessoas.criar(d3);
+    }
+
+    // CASO 27 — atualizar() nao permite autopromocao de papel
+    {
+        Pessoa dAlt;
+        Nome nAlt; nAlt.setNome("Dev Malicioso");
+        Papel pG; pG.setPapel("GESTOR");
+        dAlt.setEmail(eD2); dAlt.setNome(nAlt); dAlt.setSenha(sD2); dAlt.setPapel(pG);
+        bool falhou = !svcPessoas.atualizar(dAlt);
+
+        Pessoa check; check.setEmail(eD2);
+        svcPessoas.ler(&check);
+        verificar(27,
+            falhou && check.getPapel().getPapel() == "DESENVOLVEDOR",
+            "atualizar() bloqueia troca direta de papel (anti-autopromocao)");
+    }
+
+    // CASO 28 — atualizarPapel() bloqueado quando solicitante e DESENVOLVEDOR
+    {
+        Papel pG; pG.setPapel("GESTOR");
+        bool falhou = !svcPessoas.atualizarPapel(eD2, eD3, pG);
+        verificar(28, falhou, "atualizarPapel() rejeita solicitante DESENVOLVEDOR");
+    }
+
+    // CASO 29 — atualizarPapel() funciona para GESTOR sem vinculos e volta a DESENVOLVEDOR
+    {
+        Papel pG; pG.setPapel("GESTOR");
+        Papel pD; pD.setPapel("DESENVOLVEDOR");
+        bool promoveu = svcPessoas.atualizarPapel(eG2, eD3, pG);
+        Pessoa check; check.setEmail(eD3);
+        svcPessoas.ler(&check);
+        bool rebaixou = svcPessoas.atualizarPapel(eG2, eD3, pD);
+        verificar(29,
+            promoveu && check.getPapel().getPapel() == "GESTOR" && rebaixou,
+            "atualizarPapel() por GESTOR sem vinculos alterna papel");
+    }
+
+    // CASO 30 — Criar projeto com gestor DESENVOLVEDOR falha; termino < inicio falha
+    Identificador idP2; idP2.setValor("PRJ002");
+    {
+        Projeto p;
+        Nome np; np.setNome("Projeto Dois");
+        Texto dp; dp.setValor("Projeto de teste.");
+        Timestamp tIni; tIni.setValor("10-JAN-2024-08:00");
+        Timestamp tFim; tFim.setValor("20-JAN-2024-18:00");
+        p.setIdentificador(idP2); p.setNome(np); p.setDescricao(dp);
+        p.setInicio(tIni); p.setTermino(tFim);
+
+        bool falhouDev = !svcProjetos.criar(p, eD2);
+
+        Projeto pInv = p;
+        pInv.setInicio(tFim);
+        pInv.setTermino(tIni);
+        bool falhouData = !svcProjetos.criar(pInv, eG2);
+
+        bool criouOk = svcProjetos.criar(p, eG2);
+        verificar(30,
+            falhouDev && falhouData && criouOk,
+            "Projeto rejeita gestor DEV e termino < inicio; aceita valido");
+    }
+
+    // CASO 31 — Getters de relacao: lerGestor, lerProjeto e listarPorProjeto
+    Identificador idQ2; idQ2.setValor("QDR002");
+    {
+        Quadro q;
+        Nome nq; nq.setNome("Quadro Dois");
+        Limite lim; lim.setLimite(1);
+        q.setIdentificador(idQ2); q.setNome(nq); q.setLimite(lim);
+        bool criouQ = svcQuadros.criar(q, idP2);
+
+        Email gestorLido;
+        bool okGestor = svcProjetos.lerGestor(idP2, &gestorLido);
+
+        Identificador projLido;
+        bool okProj = svcQuadros.lerProjeto(idQ2, &projLido);
+
+        list<Identificador> quadrosProj;
+        bool okLista = svcQuadros.listarPorProjeto(idP2, &quadrosProj);
+
+        verificar(31,
+            criouQ && okGestor && gestorLido.getEmail() == eG2.getEmail() &&
+            okProj && projLido.getValor() == "PRJ002" &&
+            okLista && quadrosProj.size() == 1 && quadrosProj.front().getValor() == "QDR002",
+            "Relacoes lerGestor, lerProjeto e listarPorProjeto corretas");
+    }
+
+    // CASO 32 — Criar cartao com GESTOR como dev falha; criar 2 cartoes validos
+    Identificador idC2; idC2.setValor("CAR002");
+    Identificador idC3; idC3.setValor("CAR003");
+    {
+        CartaoDeAtividade c;
+        Nome nc; nc.setNome("Cartao Dois");
+        Texto dc; dc.setValor("Primeiro cartao.");
+        Prioridade pr; pr.setPrioridade("BAIXA");
+        Tamanho tm; tm.setTamanho("PEQUENO");
+        Estado est; est.setEstado("A FAZER");
+        Timestamp tEnt; tEnt.setValor("1-FEV-2024-09:00");
+        c.setIdentificador(idC2); c.setNome(nc); c.setDescricao(dc);
+        c.setPrioridade(pr); c.setTamanho(tm); c.setEstado(est); c.setEntrada(tEnt);
+
+        bool falhouGestor = !svcCartoes.criar(c, idQ2, eG2);
+        bool okC2 = svcCartoes.criar(c, idQ2, eD2);
+
+        CartaoDeAtividade c3;
+        Nome nc3; nc3.setNome("Cartao Tres");
+        Texto dc3; dc3.setValor("Cartao prioritario.");
+        Prioridade pr3; pr3.setPrioridade("ALTA");
+        c3.setIdentificador(idC3); c3.setNome(nc3); c3.setDescricao(dc3);
+        c3.setPrioridade(pr3); c3.setTamanho(tm); c3.setEstado(est); c3.setEntrada(tEnt);
+        bool okC3 = svcCartoes.criar(c3, idQ2, eD2);
+
+        verificar(32,
+            falhouGestor && okC2 && okC3,
+            "Cartao rejeita GESTOR como dev e cria cartoes validos");
+    }
+
+    // CASO 33 — Exclusao restritiva: projeto com quadro e quadro com cartoes falham
+    {
+        bool falhouProj = !svcProjetos.excluir(idP2);
+        bool falhouQuadro = !svcQuadros.excluir(idQ2);
+        verificar(33,
+            falhouProj && falhouQuadro,
+            "Exclusao restritiva bloqueia projeto com quadros e quadro com cartoes");
+    }
+
+    // CASO 34 — Exclusao de pessoa com vinculos e atualizarPapel com vinculos falham
+    {
+        Papel pD; pD.setPapel("DESENVOLVEDOR");
+        Papel pG; pG.setPapel("GESTOR");
+        bool exclG = !svcPessoas.excluir(eG2);
+        bool exclD = !svcPessoas.excluir(eD2);
+        bool papelG = !svcPessoas.atualizarPapel(eG2, eG2, pD);
+        bool papelD = !svcPessoas.atualizarPapel(eG2, eD2, pG);
+        verificar(34,
+            exclG && exclD && papelG && papelD,
+            "Pessoa com projeto/cartao nao pode ser excluida nem trocar papel");
+    }
+
+    // CASO 35 — Consultas de cartao: lerQuadro, lerDesenvolvedor, listarPorQuadro/Estado/Dev, lerContagem
+    {
+        Identificador qLido;
+        Email dLido;
+        list<CartaoDeAtividade> porQuadro, porEstado, porDev;
+        int af = -1, fz = -1, ft = -1;
+        Estado estAF; estAF.setEstado("A FAZER");
+
+        bool ok1 = svcCartoes.lerQuadro(idC2, &qLido);
+        bool ok2 = svcCartoes.lerDesenvolvedor(idC2, &dLido);
+        bool ok3 = svcCartoes.listarPorQuadro(idQ2, &porQuadro);
+        bool ok4 = svcCartoes.listarPorQuadroEEstado(idQ2, estAF, &porEstado);
+        bool ok5 = svcCartoes.listarPorDesenvolvedor(eD2, &porDev);
+        bool ok6 = svcCartoes.lerContagem(idQ2, af, fz, ft);
+
+        // CAR003 (ALTA) deve vir antes de CAR002 (BAIXA)
+        bool ordemOk = porQuadro.size() == 2 &&
+                       porQuadro.front().getIdentificador().getValor() == "CAR003";
+
+        verificar(35,
+            ok1 && qLido.getValor() == "QDR002" &&
+            ok2 && dLido.getEmail() == eD2.getEmail() &&
+            ok3 && ordemOk &&
+            ok4 && porEstado.size() == 2 &&
+            ok5 && porDev.size() == 2 &&
+            ok6 && af == 2 && fz == 0 && ft == 0,
+            "Consultas e ordenacao de cartoes e lerContagem corretas");
+    }
+
+    // CASO 36 — moverComMotivo falha em transicao invalida (A FAZER -> FEITO)
+    {
+        Estado feito; feito.setEstado("FEITO");
+        Timestamp tMov; tMov.setValor("2-FEV-2024-10:00");
+        string motivo;
+        bool falhou = !svcCartoes.moverComMotivo(idC2, feito, tMov, &motivo);
+        verificar(36,
+            falhou && !motivo.empty(),
+            "moverComMotivo rejeita salto A FAZER->FEITO com motivo");
+    }
+
+    // CASO 37 — moverComMotivo falha por WIP atingido
+    {
+        Estado fazendo; fazendo.setEstado("FAZENDO");
+        Timestamp tMov; tMov.setValor("2-FEV-2024-10:00");
+        string motivo;
+        bool moveu1 = svcCartoes.moverComMotivo(idC2, fazendo, tMov, &motivo);
+        bool falhouWip = !svcCartoes.moverComMotivo(idC3, fazendo, tMov, &motivo);
+
+        verificar(37,
+            moveu1 && falhouWip && !motivo.empty(),
+            "moverComMotivo rejeita movimento quando WIP >= limite");
+    }
+
+    // CASO 38 — Atualizar quadro para limite < WIP falha quando WIP=2
+    {
+        Quadro q2;
+        Nome nq; nq.setNome("Quadro Dois");
+        Limite lim2; lim2.setLimite(2);
+        q2.setIdentificador(idQ2); q2.setNome(nq); q2.setLimite(lim2);
+        bool subiuLim = svcQuadros.atualizar(q2);
+
+        Estado fazendo; fazendo.setEstado("FAZENDO");
+        Timestamp tMov; tMov.setValor("2-FEV-2024-11:00");
+        bool moveu2 = svcCartoes.mover(idC3, fazendo, tMov);
+
+        Limite lim1; lim1.setLimite(1);
+        q2.setLimite(lim1);
+        bool falhouReduzir = !svcQuadros.atualizar(q2);
+
+        verificar(38,
+            subiuLim && moveu2 && falhouReduzir,
+            "Atualizar quadro rejeita limite menor que WIP atual");
+    }
+
+    // CASO 39 — moverComMotivo rejeita momento anterior ao inicio; metricas de nao-FEITO falham
+    {
+        Estado feito; feito.setEstado("FEITO");
+        Timestamp tAnt; tAnt.setValor("1-FEV-2024-08:00");
+        string motivo;
+        bool falhouData = !svcCartoes.moverComMotivo(idC2, feito, tAnt, &motivo);
+
+        double ciclo = 0.0, lead = 0.0, mc = 0.0, ml = 0.0;
+        bool fCiclo = !svcCartoes.lerTempoCiclo(idC2, ciclo);
+        bool fLead = !svcCartoes.lerLeadTime(idC2, lead);
+        bool fMc = !svcCartoes.lerTempoCicloMedio(idQ2, mc);
+        bool fMl = !svcCartoes.lerLeadTimeMedio(idQ2, ml);
+
+        verificar(39,
+            falhouData && !motivo.empty() && fCiclo && fLead && fMc && fMl,
+            "Momento anterior ao inicio e metricas sem cartao FEITO falham");
+    }
+
+    // CASO 40 — Concluir cartao e verificar lerContagem atualizada
+    {
+        Estado feito; feito.setEstado("FEITO");
+        Timestamp tFim; tFim.setValor("3-FEV-2024-10:00");
+        bool ok = svcCartoes.mover(idC2, feito, tFim);
+        int af = -1, fz = -1, ft = -1;
+        svcCartoes.lerContagem(idQ2, af, fz, ft);
+        verificar(40,
+            ok && af == 0 && fz == 1 && ft == 1,
+            "lerContagem reflete 0 A FAZER, 1 FAZENDO, 1 FEITO");
+    }
+
+    // CASO 41 — Persistencia: salvar e carregar em novos containers
+    const std::filesystem::path dirTemp = std::filesystem::temp_directory_path();
+    const string arqDados = (dirTemp / "kanban_smoke_dados.txt").string();
+    const string arqBak = arqDados + ".bak";
+    const string arqTmp = arqDados + ".tmp";
+    const string arqCorr = arqDados + ".corrompido";
+    std::remove(arqDados.c_str());
+    std::remove(arqBak.c_str());
+    std::remove(arqTmp.c_str());
+    std::remove(arqCorr.c_str());
+
+    {
+        Persistencia pOrig(arqDados, &cntrPessoas, &cntrProjetos, &cntrQuadros, &cntrCartoes);
+        bool salvou = pOrig.salvar();
+
+        ContainerPessoas cp;
+        ContainerProjetos cj;
+        ContainerQuadros cq;
+        ContainerCartoes cc;
+        Persistencia pNovo(arqDados, &cp, &cj, &cq, &cc);
+        Persistencia::Resultado res = pNovo.carregar();
+
+        CntrServicosCartaoDeAtividade svcCNovo(&cc, &cq, &cp);
+        int af = -1, fz = -1, ft = -1;
+        svcCNovo.lerContagem(idQ2, af, fz, ft);
+
+        verificar(41,
+            salvou && res == Persistencia::Resultado::CARREGADO &&
+            cp.listar().size() == 3 && cj.listar().size() == 1 &&
+            cq.listar().size() == 1 && af == 0 && fz == 1 && ft == 1,
+            "Persistencia salva e carrega containers e relacoes");
+    }
+
+    // CASO 42 — Persistencia: recuperacao de .bak e tratamento de arquivo corrompido
+    {
+        {
+            Persistencia pOrig(arqDados, &cntrPessoas, &cntrProjetos, &cntrQuadros, &cntrCartoes);
+            pOrig.salvar();
+            pOrig.salvar(); // garante arqBak valido
+        }
+        {
+            ofstream out(arqDados, ios::trunc);
+            out << "LIXO_CORROMPIDO\n";
+        }
+
+        ContainerPessoas cp1;
+        ContainerProjetos cj1;
+        ContainerQuadros cq1;
+        ContainerCartoes cc1;
+        Persistencia pRec(arqDados, &cp1, &cj1, &cq1, &cc1);
+        Persistencia::Resultado resBak = pRec.carregar();
+
+        {
+            ofstream out(arqDados, ios::trunc);
+            out << "CORROMPIDO_TOTAL\n";
+        }
+        std::remove(arqBak.c_str());
+
+        ContainerPessoas cp2;
+        ContainerProjetos cj2;
+        ContainerQuadros cq2;
+        ContainerCartoes cc2;
+        Persistencia pCorr(arqDados, &cp2, &cj2, &cq2, &cc2);
+        Persistencia::Resultado resCorr = pCorr.carregar();
+
+        std::remove(arqDados.c_str());
+        std::remove(arqBak.c_str());
+        std::remove(arqTmp.c_str());
+        std::remove(arqCorr.c_str());
+
+        verificar(42,
+            resBak == Persistencia::Resultado::RECUPERADO_BACKUP &&
+            cp1.listar().size() == 3 &&
+            resCorr == Persistencia::Resultado::CORROMPIDO &&
+            cp2.listar().empty(),
+            "Persistencia recupera de .bak e isola arquivo corrompido");
     }
 
     // -----------------------------------------------------------------------

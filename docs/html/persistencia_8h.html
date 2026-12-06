@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kanban: Referência do Arquivo servicos/persistencia.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Kanban
+   </div>
+   <div id="projectbrief">Sistema de apoio a gestao de projetos com o metodo Kanban</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_fa49581e8216608203c933f0c6512d3f.html">servicos</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Componentes</a>  </div>
+  <div class="headertitle"><div class="title">Referência do Arquivo persistencia.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classPersistencia.html" title="Carrega e salva o estado dos quatro containers em um arquivo local.">Persistencia</a> em arquivo local dos containers de servico.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;string&gt;</code><br />
+<code>#include &quot;<a class="el" href="servicos__usuarios_8h_source.html">servicos/servicos_usuarios.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="servicos__projetos_8h_source.html">servicos/servicos_projetos.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="servicos__quadros_8h_source.html">servicos/servicos_quadros.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="servicos__cartoes_8h_source.html">servicos/servicos_cartoes.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para persistencia.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="persistencia_8h__incl.png" border="0" usemap="#aservicos_2persistencia_8h" alt=""/></div>
+<map name="aservicos_2persistencia_8h" id="aservicos_2persistencia_8h">
+<area shape="rect" title="Persistencia em arquivo local dos containers de servico." alt="" coords="294,5,465,31"/>
+<area shape="rect" title=" " alt="" coords="38,372,97,397"/>
+<area shape="poly" title=" " alt="" coords="294,26,221,33,144,44,77,59,51,69,33,81,18,99,11,117,9,163,9,239,13,273,24,306,54,359,49,362,20,308,8,274,4,240,4,163,5,115,13,96,30,77,49,65,75,54,143,38,220,28,294,21"/>
+<area shape="rect" href="servicos__usuarios_8h.html" title="Declaracao do ContainerPessoas, CntrServicosAutenticacao e CntrServicosPessoas." alt="" coords="44,79,252,104"/>
+<area shape="poly" title=" " alt="" coords="343,33,199,77,197,72,342,28"/>
+<area shape="rect" href="servicos__projetos_8h.html" title="Declaracao do ContainerProjetos e CntrServicosProjetos." alt="" coords="276,79,483,104"/>
+<area shape="poly" title=" " alt="" coords="382,31,382,65,377,65,377,31"/>
+<area shape="rect" href="servicos__quadros_8h.html" title="Declaracao do ContainerQuadros e CntrServicosQuadros." alt="" coords="508,79,713,104"/>
+<area shape="poly" title=" " alt="" coords="418,28,561,72,559,77,416,33"/>
+<area shape="rect" href="servicos__cartoes_8h.html" title="Declaracao do ContainerCartoes e CntrServicosCartaoDeAtividade." alt="" coords="738,79,939,104"/>
+<area shape="poly" title=" " alt="" coords="454,28,751,74,751,79,453,33"/>
+<area shape="rect" title=" " alt="" coords="492,152,579,177"/>
+<area shape="poly" title=" " alt="" coords="214,101,479,149,478,155,213,107"/>
+<area shape="rect" title=" " alt="" coords="417,152,468,177"/>
+<area shape="poly" title=" " alt="" coords="196,101,404,151,403,157,194,107"/>
+<area shape="rect" title=" " alt="" coords="358,225,401,251"/>
+<area shape="poly" title=" " alt="" coords="195,102,250,120,305,150,340,180,366,212,362,216,336,184,302,154,248,125,193,107"/>
+<area shape="rect" href="interfaces_8h.html" title="Declaracao das interfaces que conectam as camadas de servico e apresentacao." alt="" coords="124,152,292,177"/>
+<area shape="poly" title=" " alt="" coords="160,103,191,140,187,143,156,106"/>
+<area shape="poly" title=" " alt="" coords="166,180,128,198,110,211,95,227,79,259,70,295,67,329,68,358,63,358,62,329,65,294,74,257,91,224,106,207,125,193,164,175"/>
+<area shape="poly" title=" " alt="" coords="236,175,347,220,345,225,234,180"/>
+<area shape="rect" href="dominios_8h.html" title="Declaração das classes de domínio do sistema Kanban." alt="" coords="114,299,264,324"/>
+<area shape="poly" title=" " alt="" coords="233,175,256,189,278,207,290,228,291,240,287,252,265,278,237,295,234,291,262,274,283,249,286,239,285,229,274,210,253,193,231,180"/>
+<area shape="rect" href="entidades_8h.html" title="Declaração das classes de entidade do sistema Kanban." alt="" coords="106,225,272,251"/>
+<area shape="poly" title=" " alt="" coords="207,178,198,213,193,212,202,177"/>
+<area shape="poly" title=" " alt="" coords="171,326,100,367,98,363,168,322"/>
+<area shape="rect" title=" " alt="" coords="141,372,197,397"/>
+<area shape="poly" title=" " alt="" coords="188,325,179,360,173,358,183,324"/>
+<area shape="rect" title=" " alt="" coords="222,372,308,397"/>
+<area shape="poly" title=" " alt="" coords="203,322,244,361,241,364,199,326"/>
+<area shape="poly" title=" " alt="" coords="192,251,192,285,186,285,186,251"/>
+<area shape="poly" title=" " alt="" coords="406,102,499,144,497,149,404,106"/>
+<area shape="poly" title=" " alt="" coords="392,103,425,140,421,143,388,106"/>
+<area shape="poly" title=" " alt="" coords="382,104,382,212,377,212,377,104"/>
+<area shape="poly" title=" " alt="" coords="353,106,249,149,247,144,351,102"/>
+<area shape="poly" title=" " alt="" coords="600,106,560,144,556,141,597,102"/>
+<area shape="poly" title=" " alt="" coords="584,106,482,150,480,145,582,102"/>
+<area shape="poly" title=" " alt="" coords="614,104,612,140,605,161,594,179,574,196,552,210,504,228,456,237,415,240,415,235,455,232,503,223,550,205,571,192,590,176,600,159,606,140,609,104"/>
+<area shape="poly" title=" " alt="" coords="546,107,286,152,285,147,545,101"/>
+<area shape="poly" title=" " alt="" coords="790,107,593,153,592,148,789,101"/>
+<area shape="poly" title=" " alt="" coords="752,107,624,127,482,155,481,155,480,149,480,149,623,121,751,101"/>
+<area shape="poly" title=" " alt="" coords="813,106,727,141,618,180,507,210,415,232,414,227,506,205,616,175,725,136,811,102"/>
+<area shape="poly" title=" " alt="" coords="738,107,306,155,305,150,737,101"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><img src="persistencia_8h__dep__incl.png" border="0" usemap="#aservicos_2persistencia_8hdep" alt=""/></div>
+<map name="aservicos_2persistencia_8hdep" id="aservicos_2persistencia_8hdep">
+<area shape="rect" title="Persistencia em arquivo local dos containers de servico." alt="" coords="120,5,291,31"/>
+<area shape="rect" href="main_8cpp.html" title="Ponto de entrada do sistema Kanban." alt="" coords="5,79,88,104"/>
+<area shape="poly" title=" " alt="" coords="169,39,74,81,72,76,167,34"/>
+<area shape="rect" href="persistencia_8cpp.html" title="Implementacao de Persistencia (arquivo local atras das interfaces de servico)" alt="" coords="112,79,299,104"/>
+<area shape="poly" title=" " alt="" coords="208,44,208,79,203,79,203,44"/>
+<area shape="rect" href="teste__fumaca_8cpp.html" title="Implementacao dos 42 testes de fumaca do sistema Kanban." alt="" coords="323,79,498,104"/>
+<area shape="poly" title=" " alt="" coords="252,33,378,76,377,81,250,38"/>
+</map>
+</div>
+</div>
+<p><a href="persistencia_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Componentes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPersistencia.html">Persistencia</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carrega e salva o estado dos quatro containers em um arquivo local.  <a href="classPersistencia.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p><a class="el" href="classPersistencia.html" title="Carrega e salva o estado dos quatro containers em um arquivo local.">Persistencia</a> em arquivo local dos containers de servico. </p>
+<p>A persistencia fica atras das interfaces de servico: a interface com o usuario continua falando apenas com IServicos*; quem monta o sistema (main) cria um <a class="el" href="classPersistencia.html" title="Carrega e salva o estado dos quatro containers em um arquivo local.">Persistencia</a>, chama carregar() e ativarAutoSalvar(). Dai em diante cada alteracao feita pelos servicos e gravada automaticamente.</p>
+<p>Formato (texto, UTF-8, campos separados por TAB, uma linha por registro): </p><div class="fragment"><div class="line">KANBAN-DADOS&lt;TAB&gt;1</div>
+<div class="line">P&lt;TAB&gt;email&lt;TAB&gt;nome&lt;TAB&gt;senha&lt;TAB&gt;papel</div>
+<div class="line">J&lt;TAB&gt;id&lt;TAB&gt;nome&lt;TAB&gt;descricao&lt;TAB&gt;inicio&lt;TAB&gt;termino&lt;TAB&gt;emailGestor</div>
+<div class="line">Q&lt;TAB&gt;id&lt;TAB&gt;nome&lt;TAB&gt;limite&lt;TAB&gt;idProjeto</div>
+<div class="line">C&lt;TAB&gt;id&lt;TAB&gt;nome&lt;TAB&gt;descricao&lt;TAB&gt;prioridade&lt;TAB&gt;estado&lt;TAB&gt;tamanho&lt;TAB&gt;entrada&lt;TAB&gt;inicio&lt;TAB&gt;termino&lt;TAB&gt;idQuadro&lt;TAB&gt;emailDev</div>
+<div class="line">FIM&lt;TAB&gt;totalDeRegistros</div>
+</div><!-- fragment --><p> Os formatos dos campos sao garantidos pelos dominios (nenhum aceita TAB nem quebra de linha), portanto nao ha escape.</p>
+<p>Seguranca de escrita: grava em "&lt;arquivo&gt;.tmp", confere o resultado e so entao troca o arquivo por rename atomico, guardando a versao anterior em "&lt;arquivo&gt;.bak". Seguranca de leitura: o arquivo e lido e validado por inteiro (formato, dominios, chaves duplicadas, referencias entre registros, linha FIM) antes de tocar nos containers; qualquer erro rejeita o arquivo todo.</p>
+<p>Observacao: as senhas sao gravadas em texto puro (o dominio <a class="el" href="classSenha.html" title="Domínio Senha.">Senha</a> tem 5 caracteres); o arquivo e criado com permissao 0600 (somente o dono). </p>
+</div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

@@ -60,18 +60,27 @@ long timestampParaMinutos(const string& ts) {
     // Formato: DIA-MES-ANO-HH:MM
     // Encontrar posicoes
     size_t p1 = ts.find('-');
-    size_t p2 = ts.find('-', p1 + 1);
-    size_t p3 = ts.find('-', p2 + 1);
+    size_t p2 = (p1 == string::npos) ? string::npos : ts.find('-', p1 + 1);
+    size_t p3 = (p2 == string::npos) ? string::npos : ts.find('-', p2 + 1);
+    if (p3 == string::npos) {
+        throw invalid_argument("Timestamp invalido.");
+    }
 
     int dia  = paraInt(ts.substr(0, p1));
     string mes = ts.substr(p1 + 1, p2 - p1 - 1);
     int ano  = paraInt(ts.substr(p2 + 1, p3 - p2 - 1));
     string hm = ts.substr(p3 + 1); // HH:MM
     size_t pc = hm.find(':');
+    if (pc == string::npos) {
+        throw invalid_argument("Timestamp invalido.");
+    }
     int hora = paraInt(hm.substr(0, pc));
     int min  = paraInt(hm.substr(pc + 1));
 
     int idxMes = indiceMes(mes);
+    if (idxMes < 0) {
+        throw invalid_argument("Timestamp invalido.");
+    }
 
     // Contar dias desde 01-JAN-2000
     long totalDias = 0;

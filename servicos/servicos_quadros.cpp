@@ -18,6 +18,7 @@ bool ContainerQuadros::incluir(const Quadro& quadro, const Identificador& projet
     if (dados.count(chave)) return false;
     dados[chave]    = quadro;
     projetos[chave] = projeto.getValor();
+    notificar();
     return true;
 }
 
@@ -43,6 +44,7 @@ bool ContainerQuadros::atualizar(const Quadro& quadro) {
     auto it = dados.find(chave);
     if (it == dados.end()) return false;
     it->second = quadro;
+    notificar();
     return true;
 }
 
@@ -52,6 +54,7 @@ bool ContainerQuadros::remover(const Identificador& identificador) {
     if (it == dados.end()) return false;
     dados.erase(it);
     projetos.erase(chave);
+    notificar();
     return true;
 }
 
@@ -74,6 +77,17 @@ bool ContainerQuadros::projetoTemQuadros(const Identificador& projeto) const {
     return false;
 }
 
+list<Identificador> ContainerQuadros::listarPorProjeto(const Identificador& projeto) const {
+    list<Identificador> resultado;
+    for (auto& par : projetos) {
+        if (par.second == projeto.getValor()) {
+            auto it = dados.find(par.first);
+            if (it != dados.end()) resultado.push_back(it->second.getIdentificador());
+        }
+    }
+    return resultado;
+}
+
 // ---------------------------------------------------------------------------
 // CntrServicosQuadros
 // ---------------------------------------------------------------------------
@@ -84,6 +98,9 @@ CntrServicosQuadros::CntrServicosQuadros(ContainerQuadros*  cntrQuadros,
     : cntrQuadros(cntrQuadros), cntrProjetos(cntrProjetos), cntrCartoes(cntrCartoes) {}
 
 bool CntrServicosQuadros::criar(const Quadro& quadro, const Identificador& projeto) {
+    if (quadro.getIdentificador().getValor().empty() || quadro.getNome().getNome().empty()) {
+        return false;
+    }
     if (!cntrProjetos->existe(projeto)) return false;
     return cntrQuadros->incluir(quadro, projeto);
 }
@@ -94,6 +111,7 @@ bool CntrServicosQuadros::ler(Quadro* quadro) {
 
 bool CntrServicosQuadros::atualizar(const Quadro& quadro) {
     if (!cntrQuadros->existe(quadro.getIdentificador())) return false;
+    if (quadro.getNome().getNome().empty()) return false;
     // Verificar se novo limite >= WIP atual
     int wip = 0;
     list<CartaoDeAtividade> cartoes = cntrCartoes->listarPorQuadro(quadro.getIdentificador());
@@ -112,5 +130,16 @@ bool CntrServicosQuadros::excluir(const Identificador& identificador) {
 
 bool CntrServicosQuadros::listar(list<Identificador>* lista) {
     *lista = cntrQuadros->listar();
+    return true;
+}
+
+bool CntrServicosQuadros::lerProjeto(const Identificador& quadro, Identificador* projeto) {
+    return cntrQuadros->pesquisarProjeto(quadro, projeto);
+}
+
+bool CntrServicosQuadros::listarPorProjeto(const Identificador& projeto,
+                                           list<Identificador>* lista) {
+    if (!cntrProjetos->existe(projeto)) return false;
+    *lista = cntrQuadros->listarPorProjeto(projeto);
     return true;
 }

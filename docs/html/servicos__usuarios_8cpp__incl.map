@@ -1,33 +1,38 @@
 <map id="servicos/servicos_usuarios.cpp" name="servicos/servicos_usuarios.cpp">
-<area shape="rect" id="Node000001" title="Implementacao de ContainerPessoas, CntrServicosAutenticacao e CntrServicosPessoas." alt="" coords="227,5,450,31"/>
-<area shape="rect" id="Node000002" href="$servicos__usuarios_8h.html" title="Declaracao do ContainerPessoas, CntrServicosAutenticacao e CntrServicosPessoas." alt="" coords="5,79,213,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="303,33,161,77,159,72,301,28"/>
-<area shape="rect" id="Node000011" href="$servicos__projetos_8h.html" title="Declaracao do ContainerProjetos e CntrServicosProjetos." alt="" coords="463,79,670,104"/>
-<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="376,28,517,72,516,77,375,33"/>
-<area shape="rect" id="Node000012" href="$servicos__cartoes_8h.html" title="Declaracao do ContainerCartoes e CntrServicosCartaoDeAtividade." alt="" coords="238,79,439,104"/>
-<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="341,31,341,65,336,65,336,31"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="180,152,231,177"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="126,102,180,141,177,146,123,106"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="444,225,487,251"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="116,103,136,140,151,159,170,175,203,194,234,205,263,210,292,212,354,213,390,216,431,223,430,228,389,221,354,218,291,217,262,216,233,210,201,199,166,180,147,163,131,142,111,105"/>
-<area shape="rect" id="Node000005" href="$interfaces_8h.html" title="Declaracao das interfaces que conectam as camadas de servico e apresentacao." alt="" coords="255,152,423,177"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="147,101,289,145,287,150,145,107"/>
-<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="360,175,434,216,431,221,358,180"/>
-<area shape="rect" id="Node000006" href="$dominios_8h.html" title="Declaração das classes de domínio do sistema Kanban." alt="" coords="199,299,350,324"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="304,180,269,198,254,211,242,227,238,241,241,257,257,287,253,290,236,259,233,241,238,224,250,207,266,194,301,175"/>
-<area shape="rect" id="Node000010" href="$entidades_8h.html" title="Declaração das classes de entidade do sistema Kanban." alt="" coords="253,225,419,251"/>
-<area shape="poly" id="edge10_Node000005_Node000010" title=" " alt="" coords="341,178,340,212,334,212,336,178"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="164,372,223,397"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="263,326,219,365,215,361,260,322"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="247,372,303,397"/>
-<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="277,324,277,358,272,358,272,324"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="327,372,414,397"/>
-<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="292,322,345,361,342,366,289,326"/>
-<area shape="poly" id="edge11_Node000010_Node000006" title=" " alt="" coords="328,253,296,290,292,286,324,249"/>
-<area shape="poly" id="edge13_Node000011_Node000003" title=" " alt="" coords="491,107,379,126,245,154,244,149,378,121,490,101"/>
-<area shape="poly" id="edge14_Node000011_Node000004" title=" " alt="" coords="561,106,483,216,479,213,556,103"/>
-<area shape="poly" id="edge15_Node000011_Node000005" title=" " alt="" coords="531,107,390,150,388,145,529,101"/>
-<area shape="poly" id="edge17_Node000012_Node000003" title=" " alt="" coords="318,106,240,148,238,143,316,102"/>
-<area shape="poly" id="edge18_Node000012_Node000004" title=" " alt="" coords="368,102,404,121,437,150,454,180,463,211,458,212,449,183,433,154,401,126,366,106"/>
-<area shape="poly" id="edge19_Node000012_Node000005" title=" " alt="" coords="341,104,341,138,336,138,336,104"/>
+<area shape="rect" id="Node000001" title="Implementacao de ContainerPessoas, CntrServicosAutenticacao e CntrServicosPessoas." alt="" coords="223,5,445,31"/>
+<area shape="rect" id="Node000002" href="$servicos__usuarios_8h.html" title="Declaracao do ContainerPessoas, CntrServicosAutenticacao e CntrServicosPessoas." alt="" coords="462,79,670,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="372,28,516,72,515,77,370,33"/>
+<area shape="rect" id="Node000012" href="$servicos__projetos_8h.html" title="Declaracao do ContainerProjetos e CntrServicosProjetos." alt="" coords="231,79,437,104"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="337,31,337,65,331,65,331,31"/>
+<area shape="rect" id="Node000013" href="$servicos__cartoes_8h.html" title="Declaracao do ContainerCartoes e CntrServicosCartaoDeAtividade." alt="" coords="5,79,207,104"/>
+<area shape="poly" id="edge19_Node000001_Node000013" title=" " alt="" coords="298,33,157,77,155,72,297,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="221,152,308,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="518,107,322,153,320,148,517,101"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="333,152,383,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="533,107,397,153,395,148,532,101"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="251,225,294,251"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="544,106,447,154,397,180,308,223,306,218,394,175,445,150,542,102"/>
+<area shape="rect" id="Node000006" href="$interfaces_8h.html" title="Declaracao das interfaces que conectam as camadas de servico e apresentacao." alt="" coords="458,152,626,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="565,105,553,140,548,138,560,103"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="499,180,308,230,307,225,498,175"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="629,372,687,397"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="576,175,610,194,627,208,640,224,656,258,663,294,664,358,658,358,658,295,651,259,636,227,623,211,607,199,573,180"/>
+<area shape="rect" id="Node000008" href="$dominios_8h.html" title="Declaração das classes de domínio do sistema Kanban." alt="" coords="467,299,617,324"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="509,180,476,198,461,211,450,227,446,236,447,245,457,263,476,278,499,291,497,295,473,282,453,266,441,247,441,236,445,224,457,208,473,194,507,175"/>
+<area shape="rect" id="Node000011" href="$entidades_8h.html" title="Declaração das classes de entidade do sistema Kanban." alt="" coords="459,225,625,251"/>
+<area shape="poly" id="edge12_Node000006_Node000011" title=" " alt="" coords="545,178,545,212,539,212,539,178"/>
+<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="562,322,629,362,626,367,559,326"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="425,372,481,397"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="529,326,480,365,476,361,526,322"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="505,372,592,397"/>
+<area shape="poly" id="edge11_Node000008_Node000010" title=" " alt="" coords="546,324,549,358,544,359,540,325"/>
+<area shape="poly" id="edge13_Node000011_Node000008" title=" " alt="" coords="545,251,545,285,539,285,539,251"/>
+<area shape="poly" id="edge15_Node000012_Node000003" title=" " alt="" coords="324,106,287,144,283,140,321,102"/>
+<area shape="poly" id="edge16_Node000012_Node000004" title=" " alt="" coords="340,103,352,138,347,140,335,105"/>
+<area shape="poly" id="edge17_Node000012_Node000005" title=" " alt="" coords="281,106,242,124,225,137,211,153,207,170,213,186,227,202,243,215,240,219,223,205,209,189,202,170,206,151,221,133,239,120,279,102"/>
+<area shape="poly" id="edge18_Node000012_Node000006" title=" " alt="" coords="368,101,496,145,494,150,367,107"/>
+<area shape="poly" id="edge20_Node000013_Node000003" title=" " alt="" coords="133,102,227,144,225,149,130,106"/>
+<area shape="poly" id="edge21_Node000013_Node000004" title=" " alt="" coords="149,101,320,149,319,154,148,107"/>
+<area shape="poly" id="edge22_Node000013_Node000005" title=" " alt="" coords="120,102,201,175,249,215,246,219,198,179,117,106"/>
+<area shape="poly" id="edge23_Node000013_Node000006" title=" " alt="" coords="176,101,459,147,458,152,176,107"/>
 </map>

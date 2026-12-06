@@ -1,0 +1,11 @@
+<map id="apresentacao/componentes.h" name="apresentacao/componentes.h">
+<area shape="rect" id="Node000001" title="Componentes visuais reutilizaveis e validacao via dominios para a TUI." alt="" coords="115,5,329,31"/>
+<area shape="rect" id="Node000002" href="$onboarding_8cpp.html" title="Implementacao do tutorial interativo, ajuda contextual, glossario e projeto demo." alt="" coords="5,79,220,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,40,132,81,129,76,192,36"/>
+<area shape="rect" id="Node000003" href="$tui__app_8h.html" title="Aplicacao TUI principal do sistema Kanban usando FTXUI." alt="" coords="244,79,419,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="252,36,315,76,312,81,250,40"/>
+<area shape="rect" id="Node000004" href="$tui__app_8cpp.html" title="Implementacao da interface TUI principal do sistema Kanban (FTXUI)" alt="" coords="157,152,346,177"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="310,115,266,154,263,150,307,111"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html" title="Ponto de entrada do sistema Kanban." alt="" coords="370,152,453,177"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="356,111,400,150,396,154,352,115"/>
+</map>

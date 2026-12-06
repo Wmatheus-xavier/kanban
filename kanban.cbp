@@ -82,6 +82,12 @@
         <Unit filename="servicos/servicos_cartoes.cpp">
             <Option compilerVar="CPP" />
         </Unit>
+        <Unit filename="servicos/persistencia.h">
+            <Option compilerVar="CC" />
+        </Unit>
+        <Unit filename="servicos/persistencia.cpp">
+            <Option compilerVar="CPP" />
+        </Unit>
         <Unit filename="apresentacao/apresentacao_usuarios.h">
             <Option compilerVar="CC" />
         </Unit>
@@ -104,6 +110,24 @@
             <Option compilerVar="CC" />
         </Unit>
         <Unit filename="apresentacao/apresentacao_cartoes.cpp">
+            <Option compilerVar="CPP" />
+        </Unit>
+        <Unit filename="apresentacao/tema.h">
+            <Option compilerVar="CC" />
+        </Unit>
+        <Unit filename="apresentacao/componentes.h">
+            <Option compilerVar="CC" />
+        </Unit>
+        <Unit filename="apresentacao/onboarding.h">
+            <Option compilerVar="CC" />
+        </Unit>
+        <Unit filename="apresentacao/onboarding.cpp">
+            <Option compilerVar="CPP" />
+        </Unit>
+        <Unit filename="apresentacao/tui_app.h">
+            <Option compilerVar="CC" />
+        </Unit>
+        <Unit filename="apresentacao/tui_app.cpp">
             <Option compilerVar="CPP" />
         </Unit>
         <Unit filename="teste/teste_fumaca.h">

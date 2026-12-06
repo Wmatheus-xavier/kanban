@@ -11,11 +11,12 @@ em C++17, compativel com Code::Blocks.  A arquitetura separa
 responsabilidades em duas camadas comunicantes apenas por interfaces
 (classes abstratas com metodos virtuais puros).
 
-Camada de Apresentacao  -- interage com o usuario via cin / cout;
-                           valida formato dos dados de entrada
-                           usando os dominios (try/catch em loop).
-Camada de Servico       -- aplica regras de negocio; armazena
-                           entidades em memoria (std::map).
+Camada de Apresentacao  -- TUI interativa em FTXUI v5.0.0 (TuiApp, Tema,
+                           Onboarding); valida formato dos dados de entrada
+                           usando os dominios (try/catch / validar*Campo).
+Camada de Servico       -- aplica regras de negocio e permissoes por papel;
+                           armazena entidades em memoria (std::map) com
+                           persistencia local atomica (Persistencia).
 
 --------------------------------------------------------------------
 DIAGRAMA DE CAMADAS (PlantUML)
@@ -26,11 +27,10 @@ skinparam packageStyle rectangle
 skinparam componentStyle uml2
 
 package "Apresentacao" {
-    [CntrIUAutenticacao]
-    [CntrIUPessoas]
-    [CntrIUProjetos]
-    [CntrIUQuadros]
-    [CntrIUCartaoDeAtividade]
+    [TuiApp]
+    [Onboarding]
+    [Tema / Componentes]
+    [CntrIU*]
 }
 
 package "Interfaces" {
@@ -56,6 +56,7 @@ package "Servico" {
     [ContainerProjetos]
     [ContainerQuadros]
     [ContainerCartoes]
+    [Persistencia]
 }
 
 package "Dominio" {
@@ -79,17 +80,19 @@ package "Entidades" {
     [CartaoDeAtividade]
 }
 
-[CntrIUAutenticacao]       ..> IUAutenticacao
-[CntrIUPessoas]            ..> IUPessoas
-[CntrIUProjetos]           ..> IUProjetos
-[CntrIUQuadros]            ..> IUQuadros
-[CntrIUCartaoDeAtividade]  ..> IUCartaoDeAtividade
+[TuiApp]                   --> [Onboarding]
+[TuiApp]                   --> [Tema / Componentes]
+[TuiApp]                   --> IServicosAutenticacao
+[TuiApp]                   --> IServicosPessoas
+[TuiApp]                   --> IServicosProjetos
+[TuiApp]                   --> IServicosQuadros
+[TuiApp]                   --> IServicosCartaoDeAtividade
 
-[CntrIUAutenticacao]       --> IServicosAutenticacao
-[CntrIUPessoas]            --> IServicosPessoas
-[CntrIUProjetos]           --> IServicosProjetos
-[CntrIUQuadros]            --> IServicosQuadros
-[CntrIUCartaoDeAtividade]  --> IServicosCartaoDeAtividade
+[CntrIU*]                  ..> IUAutenticacao
+[CntrIU*]                  ..> IUPessoas
+[CntrIU*]                  ..> IUProjetos
+[CntrIU*]                  ..> IUQuadros
+[CntrIU*]                  ..> IUCartaoDeAtividade
 
 [CntrServicosAutenticacao]      ..> IServicosAutenticacao
 [CntrServicosPessoas]           ..> IServicosPessoas
@@ -110,6 +113,10 @@ package "Entidades" {
 [CntrServicosCartaoDeAtividade] --> ContainerCartoes
 [CntrServicosCartaoDeAtividade] --> ContainerQuadros
 [CntrServicosCartaoDeAtividade] --> ContainerPessoas
+[Persistencia]                  --> ContainerPessoas
+[Persistencia]                  --> ContainerProjetos
+[Persistencia]                  --> ContainerQuadros
+[Persistencia]                  --> ContainerCartoes
 @enduml
 
 --------------------------------------------------------------------
@@ -347,47 +354,58 @@ ESTRUTURA DE ARQUIVOS
 --------------------------------------------------------------------
 
 kanban/
-|-- dominios.h / .cpp          Tipos de dominio com validacao
-|-- entidades.h / .cpp         Pessoa, Projeto, Quadro, CartaoDeAtividade
-|-- utilitarios.h / .cpp       timestampParaMinutos(), timestampAgora()
-|-- interfaces.h               10 interfaces puras (contrato fixo)
-|-- servicos_usuarios.h / .cpp ContainerPessoas + Autenticacao + Pessoas
-|-- servicos_projetos.h / .cpp ContainerProjetos + CntrServicosProjetos
-|-- servicos_quadros.h / .cpp  ContainerQuadros + CntrServicosQuadros
-|-- servicos_cartoes.h / .cpp  ContainerCartoes + CntrServicosCartaoDeAtividade
-|-- apresentacao_usuarios.h / .cpp CntrIUAutenticacao + CntrIUPessoas
-|-- apresentacao_projetos.h / .cpp CntrIUProjetos
-|-- apresentacao_quadros.h / .cpp  CntrIUQuadros
-|-- apresentacao_cartoes.h / .cpp  CntrIUCartaoDeAtividade
-|-- teste_fumaca.h / .cpp      26 casos de teste sem cin/cout interativo
-|-- main.cpp                   Ponto de entrada; opcao oculta "T" => testes
-|-- kanban.cbp                 Projeto Code::Blocks
-|-- Doxyfile                   Configuracao Doxygen
-|-- doxyfile_changes.txt       Alteracoes recomendadas ao Doxyfile
-|-- checklist_compilacao.txt   Lista de verificacao pre-entrega
-|-- README.txt                 Este arquivo
+|-- dominio/dominios.h / .cpp           Tipos de dominio com validacao
+|-- entidades/entidades.h / .cpp        Pessoa, Projeto, Quadro, CartaoDeAtividade
+|-- utilitarios/utilitarios.h / .cpp    timestampParaMinutos(), timestampAgora()
+|-- interfaces/interfaces.h             10 interfaces puras (contrato entre camadas)
+|-- servicos/servicos_usuarios.h / .cpp ContainerPessoas + Autenticacao + Pessoas
+|-- servicos/servicos_projetos.h / .cpp ContainerProjetos + CntrServicosProjetos
+|-- servicos/servicos_quadros.h / .cpp  ContainerQuadros + CntrServicosQuadros
+|-- servicos/servicos_cartoes.h / .cpp  ContainerCartoes + CntrServicosCartaoDeAtividade
+|-- servicos/persistencia.h / .cpp      Persistencia atomica em kanban_dados.txt
+|-- apresentacao/tui_app.h / .cpp       Interface TUI FTXUI (7 telas/modais)
+|-- apresentacao/tema.h                 Paleta truecolor/16 cores e fallback ASCII
+|-- apresentacao/componentes.h          Componentes visuais reutilizaveis
+|-- apresentacao/onboarding.h / .cpp    Tutorial (F3), Ajuda (F1/?) e Demo
+|-- apresentacao/apresentacao_*.h / .cpp Controladoras classicas (referencia)
+|-- teste/teste_fumaca.h / .cpp         42 casos de teste sem terminal interativo
+|-- main.cpp                            Ponto de entrada; --teste / --smoke / "T"
+|-- CMakeLists.txt                      Build CMake com FetchContent FTXUI v5.0.0
+|-- kanban.cbp                          Projeto Code::Blocks
+|-- Doxyfile                            Configuracao Doxygen
+|-- checklist_compilacao.txt            Lista de verificacao pre-entrega
+|-- CHANGELOG.md                        Historico de versoes
+|-- ROTEIRO_TESTES_UI.md                Roteiro de teste manual da TUI
+|-- README_USUARIO.md                   Guia do usuario final da TUI
+|-- README.md                           Documentacao principal
+|-- README.txt                          Este arquivo
 
 --------------------------------------------------------------------
 COMO COMPILAR (linha de comando)
 --------------------------------------------------------------------
 
-  g++ -std=c++17 -Wall -Wextra -o kanban \
-      dominios.cpp entidades.cpp utilitarios.cpp \
-      servicos_usuarios.cpp servicos_projetos.cpp \
-      servicos_quadros.cpp servicos_cartoes.cpp \
-      apresentacao_usuarios.cpp apresentacao_projetos.cpp \
-      apresentacao_quadros.cpp apresentacao_cartoes.cpp \
-      teste_fumaca.cpp main.cpp
+  Via CMake (Linux / Windows MinGW -- baixa FTXUI v5.0.0):
+    cmake -B build
+    cmake --build build
+
+  Via g++ direto (com FTXUI v5.0.0 pre-compilado):
+    g++ -std=c++17 -Wall -Wextra -I. -I/caminho/ftxui/include \
+        main.cpp dominio/*.cpp entidades/*.cpp utilitarios/*.cpp \
+        servicos/*.cpp apresentacao/*.cpp teste/*.cpp \
+        /caminho/ftxui-build/libftxui-component.a \
+        /caminho/ftxui-build/libftxui-dom.a \
+        /caminho/ftxui-build/libftxui-screen.a \
+        -pthread -o kanban
 
 --------------------------------------------------------------------
 COMO EXECUTAR O TESTE DE FUMACA
 --------------------------------------------------------------------
 
-  ./kanban
-  (menu) T  <Enter>
+  ./build/kanban --teste
+  (ou na tela de Boas-vindas da TUI: pressionar T)
 
   Saida esperada:
-    Casos:  26  Passou: 26  Falhou: 0
+    Casos:  42  Passou: 42  Falhou: 0
     RESULTADO: PASSED
 
 --------------------------------------------------------------------

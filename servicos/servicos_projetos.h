@@ -6,6 +6,7 @@
 #ifndef KANBAN_SERVICOS_PROJETOS_H
 #define KANBAN_SERVICOS_PROJETOS_H
 
+#include <functional>
 #include <map>
 #include <list>
 #include "interfaces/interfaces.h"
@@ -27,7 +28,15 @@ class ContainerProjetos {
   private:
     map<string, Projeto> dados;    ///< identificador.getValor() -> Projeto
     map<string, string>  gestores; ///< identificador.getValor() -> email do gestor
+    function<void()>     aoAlterar; ///< Observador chamado apos cada alteracao (persistencia)
+    void notificar() const { if (aoAlterar) aoAlterar(); }
   public:
+    /**
+     * @brief Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido
+     * @param observador Funcao sem argumentos (vazia desativa a notificacao)
+     */
+    void setObservador(function<void()> observador) { aoAlterar = observador; }
+
     /**
      * @brief Inclui um projeto associando-o a um gestor
      * @param projeto Objeto Projeto completamente preenchido
@@ -105,8 +114,10 @@ class ContainerProjetos {
  * @brief Controladora de servico de projetos
  *
  * Implementa IServicosProjetos aplicando as seguintes regras de negocio:
- * - criar: o gestor deve existir em ContainerPessoas; identificador unico.
- * - atualizar: identificador nao e alterado; falha se projeto nao existe.
+ * - criar: o gestor deve existir, ter papel GESTOR; identificador unico; dados
+ *           completos e termino >= inicio.
+ * - atualizar: identificador nao e alterado; falha se projeto nao existe, dados
+ *              incompletos ou termino < inicio.
  * - excluir: falha se o projeto possuir ao menos um quadro vinculado.
  */
 class CntrServicosProjetos : public IServicosProjetos {
@@ -134,7 +145,8 @@ class CntrServicosProjetos : public IServicosProjetos {
      * @param projeto Objeto completamente preenchido
      * @param gestor  Email do gestor (deve existir em ContainerPessoas)
      * @retval true  Criado com sucesso
-     * @retval false Gestor inexistente ou identificador duplicado
+     * @retval false Gestor inexistente/sem papel GESTOR, identificador duplicado,
+     *               dados incompletos ou termino anterior ao inicio
      */
     bool criar(const Projeto& projeto, const Email& gestor) override;
 
@@ -150,7 +162,7 @@ class CntrServicosProjetos : public IServicosProjetos {
      * @brief Atualiza os dados de um projeto; identificador nao e alterado
      * @param projeto Objeto com identificador existente e novos dados
      * @retval true  Atualizado com sucesso
-     * @retval false Projeto nao encontrado
+     * @retval false Projeto nao encontrado, dados incompletos ou termino anterior ao inicio
      */
     bool atualizar(const Projeto& projeto) override;
 
@@ -169,6 +181,15 @@ class CntrServicosProjetos : public IServicosProjetos {
      * @retval false Nao ocorre nesta implementacao
      */
     bool listar(list<Identificador>* lista) override;
+
+    /**
+     * @brief Le o email do gestor responsavel por um projeto
+     * @param projeto Identificador do projeto
+     * @param gestor  Saida: email do gestor
+     * @retval true  Encontrado
+     * @retval false Projeto nao encontrado
+     */
+    bool lerGestor(const Identificador& projeto, Email* gestor) override;
 };
 
 #endif // KANBAN_SERVICOS_PROJETOS_H

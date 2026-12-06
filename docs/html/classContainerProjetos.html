@@ -84,6 +84,9 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membros Públicos</h2></td></tr>
+<tr class="memitem:a9550fcfaeb1752f0a034fd2e214e4c50" id="r_a9550fcfaeb1752f0a034fd2e214e4c50"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classContainerProjetos.html#a9550fcfaeb1752f0a034fd2e214e4c50">setObservador</a> (function&lt; void()&gt; observador)</td></tr>
+<tr class="memdesc:a9550fcfaeb1752f0a034fd2e214e4c50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido.  <br /></td></tr>
+<tr class="separator:a9550fcfaeb1752f0a034fd2e214e4c50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4767ec729f0170f1a00b4567b24505de" id="r_a4767ec729f0170f1a00b4567b24505de"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classContainerProjetos.html#a4767ec729f0170f1a00b4567b24505de">incluir</a> (const <a class="el" href="classProjeto.html">Projeto</a> &amp;projeto, const <a class="el" href="classEmail.html">Email</a> &amp;gestor)</td></tr>
 <tr class="memdesc:a4767ec729f0170f1a00b4567b24505de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inclui um projeto associando-o a um gestor.  <br /></td></tr>
 <tr class="separator:a4767ec729f0170f1a00b4567b24505de"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -381,6 +384,40 @@ Membros Públicos</h2></td></tr>
   <table class="retval">
     <tr><td class="paramname">true</td><td>Removido com sucesso </td></tr>
     <tr><td class="paramname">false</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9550fcfaeb1752f0a034fd2e214e4c50" name="a9550fcfaeb1752f0a034fd2e214e4c50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9550fcfaeb1752f0a034fd2e214e4c50">&#9670;&#160;</a></span>setObservador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ContainerProjetos::setObservador </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void()&gt;&#160;</td>
+          <td class="paramname"><em>observador</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">observador</td><td>Funcao sem argumentos (vazia desativa a notificacao) </td></tr>
   </table>
   </dd>
 </dl>

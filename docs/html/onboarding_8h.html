@@ -1,0 +1,589 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kanban: Referência do Arquivo apresentacao/onboarding.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Kanban
+   </div>
+   <div id="projectbrief">Sistema de apoio a gestao de projetos com o metodo Kanban</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_78015d4a88d21dcbe8c670230b613833.html">apresentacao</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Componentes</a> &#124;
+<a href="#enum-members">Enumerações</a> &#124;
+<a href="#func-members">Funções</a>  </div>
+  <div class="headertitle"><div class="title">Referência do Arquivo onboarding.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Tutorial interativo, ajuda contextual, glossario e projeto demo.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;string&gt;</code><br />
+<code>#include &lt;ftxui/component/component.hpp&gt;</code><br />
+<code>#include &lt;ftxui/dom/elements.hpp&gt;</code><br />
+<code>#include &quot;<a class="el" href="tema_8h_source.html">apresentacao/tema.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="interfaces_8h_source.html">interfaces/interfaces.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para onboarding.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="onboarding_8h__incl.png" border="0" usemap="#aapresentacao_2onboarding_8h" alt=""/></div>
+<map name="aapresentacao_2onboarding_8h" id="aapresentacao_2onboarding_8h">
+<area shape="rect" title="Tutorial interativo, ajuda contextual, glossario e projeto demo." alt="" coords="195,5,394,31"/>
+<area shape="rect" title=" " alt="" coords="493,299,552,324"/>
+<area shape="poly" title=" " alt="" coords="195,30,139,37,85,48,40,62,23,71,12,80,8,91,13,103,31,133,54,161,79,185,108,207,171,242,239,268,308,286,373,297,479,307,478,312,373,303,307,291,237,273,168,247,105,211,76,189,50,164,27,136,8,105,3,91,8,77,20,66,38,57,83,42,138,32,194,24"/>
+<area shape="rect" title=" " alt="" coords="23,79,256,104"/>
+<area shape="poly" title=" " alt="" coords="270,33,178,75,176,70,268,28"/>
+<area shape="rect" title=" " alt="" coords="126,152,303,177"/>
+<area shape="poly" title=" " alt="" coords="295,32,286,66,270,105,239,144,235,141,265,103,281,64,290,30"/>
+<area shape="rect" href="tema_8h.html" title="Sistema de design, paleta de cores e simbolos da TUI Kanban." alt="" coords="332,79,492,104"/>
+<area shape="poly" title=" " alt="" coords="314,28,382,69,379,74,312,33"/>
+<area shape="rect" href="interfaces_8h.html" title="Declaracao das interfaces que conectam as camadas de servico e apresentacao." alt="" coords="642,79,810,104"/>
+<area shape="poly" title=" " alt="" coords="364,28,644,74,643,79,363,33"/>
+<area shape="poly" title=" " alt="" coords="399,106,373,138,366,157,369,176,392,213,423,245,457,270,488,290,485,294,454,275,420,249,388,216,364,178,361,157,368,136,395,103"/>
+<area shape="poly" title=" " alt="" coords="381,107,260,150,258,145,379,102"/>
+<area shape="rect" title=" " alt="" coords="379,152,444,177"/>
+<area shape="poly" title=" " alt="" coords="414,104,414,138,409,138,409,104"/>
+<area shape="rect" title=" " alt="" coords="468,152,630,177"/>
+<area shape="poly" title=" " alt="" coords="435,102,516,143,513,148,432,106"/>
+<area shape="poly" title=" " alt="" coords="717,106,545,290,541,286,713,103"/>
+<area shape="rect" title=" " alt="" coords="705,152,748,177"/>
+<area shape="poly" title=" " alt="" coords="729,104,729,138,724,138,724,104"/>
+<area shape="rect" href="dominios_8h.html" title="Declaração das classes de domínio do sistema Kanban." alt="" coords="710,225,860,251"/>
+<area shape="poly" title=" " alt="" coords="736,103,762,151,781,211,776,212,757,153,731,105"/>
+<area shape="rect" href="entidades_8h.html" title="Declaração das classes de entidade do sistema Kanban." alt="" coords="823,152,990,177"/>
+<area shape="poly" title=" " alt="" coords="756,102,865,144,863,149,754,107"/>
+<area shape="poly" title=" " alt="" coords="743,253,565,301,564,296,742,248"/>
+<area shape="rect" title=" " alt="" coords="709,299,765,324"/>
+<area shape="poly" title=" " alt="" coords="779,253,754,289,750,286,775,250"/>
+<area shape="rect" title=" " alt="" coords="790,299,876,324"/>
+<area shape="poly" title=" " alt="" coords="795,250,820,286,815,289,791,253"/>
+<area shape="poly" title=" " alt="" coords="888,180,818,221,815,216,885,175"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><img src="onboarding_8h__dep__incl.png" border="0" usemap="#aapresentacao_2onboarding_8hdep" alt=""/></div>
+<map name="aapresentacao_2onboarding_8hdep" id="aapresentacao_2onboarding_8hdep">
+<area shape="rect" title="Tutorial interativo, ajuda contextual, glossario e projeto demo." alt="" coords="123,5,321,31"/>
+<area shape="rect" href="onboarding_8cpp.html" title="Implementacao do tutorial interativo, ajuda contextual, glossario e projeto demo." alt="" coords="5,79,220,104"/>
+<area shape="poly" title=" " alt="" coords="194,40,132,81,129,76,192,36"/>
+<area shape="rect" href="tui__app_8h.html" title="Aplicacao TUI principal do sistema Kanban usando FTXUI." alt="" coords="244,79,419,104"/>
+<area shape="poly" title=" " alt="" coords="252,36,315,76,312,81,250,40"/>
+<area shape="rect" href="tui__app_8cpp.html" title="Implementacao da interface TUI principal do sistema Kanban (FTXUI)" alt="" coords="157,152,346,177"/>
+<area shape="poly" title=" " alt="" coords="310,115,266,154,263,150,307,111"/>
+<area shape="rect" href="main_8cpp.html" title="Ponto de entrada do sistema Kanban." alt="" coords="370,152,453,177"/>
+<area shape="poly" title=" " alt="" coords="356,111,400,150,396,154,352,115"/>
+</map>
+</div>
+</div>
+<p><a href="onboarding_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Componentes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structEstadoTutorial.html">EstadoTutorial</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classEstado.html" title="Domínio Estado.">Estado</a> atual do tutorial interativo na sessao.  <a href="structEstadoTutorial.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:ae5162ed338947c3bb21b3993e3bfefc1" id="r_ae5162ed338947c3bb21b3993e3bfefc1"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a> { <br />
+&#160;&#160;<a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a60ad03d02cc36c7866c9c9b67c4675c4">INATIVO</a>
+, <a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a84277bf6e76cc7572da8c5262816f70c">CRIAR_PROJETO</a>
+, <a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1ac1943016966437369ffaa483c5bc6a16">CRIAR_QUADRO</a>
+, <a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a5807c634a5ec68e044526e9004ac1a1e">CRIAR_CARTAO</a>
+, <br />
+&#160;&#160;<a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1af7801e85187b589844a44e31f0e7a7dd">MOVER_CARTAO</a>
+, <a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1a9495ba1109816bef65a10944ca5a3740">CONCLUIDO</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ae5162ed338947c3bb21b3993e3bfefc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Etapas do tutorial interativo guiado.  <a href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">Mais...</a><br /></td></tr>
+<tr class="separator:ae5162ed338947c3bb21b3993e3bfefc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3141d62ef49454b21c4f0e7130578fde" id="r_a3141d62ef49454b21c4f0e7130578fde"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">AbaAjuda</a> { <a class="el" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fdeaf2962f9da723d77deb80e3264040f04b">ATALHOS</a>
+, <a class="el" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fdea4b24cf6c899071d535bcd04a2fd71df2">GLOSSARIO</a>
+ }</td></tr>
+<tr class="memdesc:a3141d62ef49454b21c4f0e7130578fde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abas disponiveis no modal de ajuda.  <a href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">Mais...</a><br /></td></tr>
+<tr class="separator:a3141d62ef49454b21c4f0e7130578fde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:abd0e7d50c8a02686b8eb75827b33f869" id="r_abd0e7d50c8a02686b8eb75827b33f869"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="onboarding_8h.html#abd0e7d50c8a02686b8eb75827b33f869">tituloPassoTutorial</a> (<a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a> passo)</td></tr>
+<tr class="memdesc:abd0e7d50c8a02686b8eb75827b33f869"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o titulo curto do passo atual do tutorial.  <br /></td></tr>
+<tr class="separator:abd0e7d50c8a02686b8eb75827b33f869"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af354c045334e7a7e78b5f60c6a909606" id="r_af354c045334e7a7e78b5f60c6a909606"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="onboarding_8h.html#af354c045334e7a7e78b5f60c6a909606">instrucaoPassoTutorial</a> (<a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a> passo, bool ehGestor)</td></tr>
+<tr class="memdesc:af354c045334e7a7e78b5f60c6a909606"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a instrucao pratica do passo atual do tutorial.  <br /></td></tr>
+<tr class="separator:af354c045334e7a7e78b5f60c6a909606"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b102520a2b9dbe3e328422c6f852a14" id="r_a6b102520a2b9dbe3e328422c6f852a14"><td class="memItemLeft" align="right" valign="top">ftxui::Element&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="onboarding_8h.html#a6b102520a2b9dbe3e328422c6f852a14">renderBannerTutorial</a> (const <a class="el" href="structEstadoTutorial.html">EstadoTutorial</a> &amp;estado, bool ehGestor, const <a class="el" href="structTema.html">Tema</a> &amp;tema)</td></tr>
+<tr class="memdesc:a6b102520a2b9dbe3e328422c6f852a14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renderiza o banner compacto do tutorial abaixo do cabecalho.  <br /></td></tr>
+<tr class="separator:a6b102520a2b9dbe3e328422c6f852a14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66f315344f5c8301279825619c949889" id="r_a66f315344f5c8301279825619c949889"><td class="memItemLeft" align="right" valign="top">ftxui::Element&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="onboarding_8h.html#a66f315344f5c8301279825619c949889">renderModalTutorial</a> (const <a class="el" href="structEstadoTutorial.html">EstadoTutorial</a> &amp;estado, ftxui::Component botoes, int larguraMax, const <a class="el" href="structTema.html">Tema</a> &amp;tema)</td></tr>
+<tr class="memdesc:a66f315344f5c8301279825619c949889"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renderiza o modal de boas-vindas e controle do tutorial.  <br /></td></tr>
+<tr class="separator:a66f315344f5c8301279825619c949889"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2450bafc36fbed0c4c927e5f8e44e61" id="r_ab2450bafc36fbed0c4c927e5f8e44e61"><td class="memItemLeft" align="right" valign="top">ftxui::Element&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="onboarding_8h.html#ab2450bafc36fbed0c4c927e5f8e44e61">renderModalAjudaContextual</a> (int telaIdx, bool ehGestor, bool logado, <a class="el" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">AbaAjuda</a> aba, ftxui::Component btnAtalhos, ftxui::Component btnGloss, ftxui::Component btnFechar, int larguraMax, const <a class="el" href="structTema.html">Tema</a> &amp;tema)</td></tr>
+<tr class="memdesc:ab2450bafc36fbed0c4c927e5f8e44e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renderiza o modal de ajuda contextual com cola de atalhos e glossario.  <br /></td></tr>
+<tr class="separator:ab2450bafc36fbed0c4c927e5f8e44e61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7078858ba3a04b1fa6db464b24362a3" id="r_ab7078858ba3a04b1fa6db464b24362a3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="onboarding_8h.html#ab7078858ba3a04b1fa6db464b24362a3">carregarProjetoDemo</a> (<a class="el" href="classIServicosPessoas.html">IServicosPessoas</a> *svcPessoas, <a class="el" href="classIServicosProjetos.html">IServicosProjetos</a> *svcProjetos, <a class="el" href="classIServicosQuadros.html">IServicosQuadros</a> *svcQuadros, <a class="el" href="classIServicosCartaoDeAtividade.html">IServicosCartaoDeAtividade</a> *svcCartoes, const <a class="el" href="classEmail.html">Email</a> *gestorPreferencial, string &amp;outMensagem)</td></tr>
+<tr class="memdesc:ab7078858ba3a04b1fa6db464b24362a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria um projeto de exemplo completo (gestor, dev, projeto, quadro e 3 cartoes)  <br /></td></tr>
+<tr class="separator:ab7078858ba3a04b1fa6db464b24362a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Tutorial interativo, ajuda contextual, glossario e projeto demo. </p>
+<p>Centraliza os recursos de onboarding e ajuda da interface TUI em portugues do Brasil, comunicando-se apenas com as interfaces IServicos*. </p>
+</div><h2 class="groupheader">Enumerações</h2>
+<a id="a3141d62ef49454b21c4f0e7130578fde" name="a3141d62ef49454b21c4f0e7130578fde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3141d62ef49454b21c4f0e7130578fde">&#9670;&#160;</a></span>AbaAjuda</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">AbaAjuda</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Abas disponiveis no modal de ajuda. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="a3141d62ef49454b21c4f0e7130578fdeaf2962f9da723d77deb80e3264040f04b" name="a3141d62ef49454b21c4f0e7130578fdeaf2962f9da723d77deb80e3264040f04b"></a>ATALHOS&#160;</td><td class="fielddoc"><p>Cola de atalhos contextual e formatos. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a3141d62ef49454b21c4f0e7130578fdea4b24cf6c899071d535bcd04a2fd71df2" name="a3141d62ef49454b21c4f0e7130578fdea4b24cf6c899071d535bcd04a2fd71df2"></a>GLOSSARIO&#160;</td><td class="fielddoc"><p>Definicoes de termos do Kanban. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ae5162ed338947c3bb21b3993e3bfefc1" name="ae5162ed338947c3bb21b3993e3bfefc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5162ed338947c3bb21b3993e3bfefc1">&#9670;&#160;</a></span>PassoTutorial</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Etapas do tutorial interativo guiado. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="ae5162ed338947c3bb21b3993e3bfefc1a60ad03d02cc36c7866c9c9b67c4675c4" name="ae5162ed338947c3bb21b3993e3bfefc1a60ad03d02cc36c7866c9c9b67c4675c4"></a>INATIVO&#160;</td><td class="fielddoc"><p>Tutorial desligado. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae5162ed338947c3bb21b3993e3bfefc1a84277bf6e76cc7572da8c5262816f70c" name="ae5162ed338947c3bb21b3993e3bfefc1a84277bf6e76cc7572da8c5262816f70c"></a>CRIAR_PROJETO&#160;</td><td class="fielddoc"><p>Passo 1: criar primeiro projeto. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae5162ed338947c3bb21b3993e3bfefc1ac1943016966437369ffaa483c5bc6a16" name="ae5162ed338947c3bb21b3993e3bfefc1ac1943016966437369ffaa483c5bc6a16"></a>CRIAR_QUADRO&#160;</td><td class="fielddoc"><p>Passo 2: abrir projeto e criar primeiro quadro. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae5162ed338947c3bb21b3993e3bfefc1a5807c634a5ec68e044526e9004ac1a1e" name="ae5162ed338947c3bb21b3993e3bfefc1a5807c634a5ec68e044526e9004ac1a1e"></a>CRIAR_CARTAO&#160;</td><td class="fielddoc"><p>Passo 3: abrir quadro e criar primeiro cartao. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae5162ed338947c3bb21b3993e3bfefc1af7801e85187b589844a44e31f0e7a7dd" name="ae5162ed338947c3bb21b3993e3bfefc1af7801e85187b589844a44e31f0e7a7dd"></a>MOVER_CARTAO&#160;</td><td class="fielddoc"><p>Passo 4: mover cartao para FAZENDO ou FEITO. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae5162ed338947c3bb21b3993e3bfefc1a9495ba1109816bef65a10944ca5a3740" name="ae5162ed338947c3bb21b3993e3bfefc1a9495ba1109816bef65a10944ca5a3740"></a>CONCLUIDO&#160;</td><td class="fielddoc"><p>Tutorial finalizado. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Funções</h2>
+<a id="ab7078858ba3a04b1fa6db464b24362a3" name="ab7078858ba3a04b1fa6db464b24362a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7078858ba3a04b1fa6db464b24362a3">&#9670;&#160;</a></span>carregarProjetoDemo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool carregarProjetoDemo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classIServicosPessoas.html">IServicosPessoas</a> *&#160;</td>
+          <td class="paramname"><em>svcPessoas</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIServicosProjetos.html">IServicosProjetos</a> *&#160;</td>
+          <td class="paramname"><em>svcProjetos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIServicosQuadros.html">IServicosQuadros</a> *&#160;</td>
+          <td class="paramname"><em>svcQuadros</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIServicosCartaoDeAtividade.html">IServicosCartaoDeAtividade</a> *&#160;</td>
+          <td class="paramname"><em>svcCartoes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classEmail.html">Email</a> *&#160;</td>
+          <td class="paramname"><em>gestorPreferencial</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string &amp;&#160;</td>
+          <td class="paramname"><em>outMensagem</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cria um projeto de exemplo completo (gestor, dev, projeto, quadro e 3 cartoes) </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">svcPessoas</td><td>Servico de pessoas </td></tr>
+    <tr><td class="paramname">svcProjetos</td><td>Servico de projetos </td></tr>
+    <tr><td class="paramname">svcQuadros</td><td>Servico de quadros </td></tr>
+    <tr><td class="paramname">svcCartoes</td><td>Servico de cartoes </td></tr>
+    <tr><td class="paramname">gestorPreferencial</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> do gestor logado (nullptr para criar <a href="#" onclick="location.href='mai'+'lto:'+'ges'+'to'+'r@d'+'em'+'o.c'+'om'; return false;">gesto<span class="obfuscator">.nosp@m.</span>r@de<span class="obfuscator">.nosp@m.</span>mo.co<span class="obfuscator">.nosp@m.</span>m</a>) </td></tr>
+    <tr><td class="paramname">outMensagem</td><td>Mensagem amigavel com o resultado ou credenciais demo </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>true se o projeto demo foi criado agora; false se ja existia ou falhou </dd></dl>
+
+</div>
+</div>
+<a id="af354c045334e7a7e78b5f60c6a909606" name="af354c045334e7a7e78b5f60c6a909606"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af354c045334e7a7e78b5f60c6a909606">&#9670;&#160;</a></span>instrucaoPassoTutorial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string instrucaoPassoTutorial </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a>&#160;</td>
+          <td class="paramname"><em>passo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>ehGestor</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a instrucao pratica do passo atual do tutorial. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">passo</td><td>Etapa do tutorial </td></tr>
+    <tr><td class="paramname">ehGestor</td><td>Verdadeiro se o usuario logado for gestor </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Mensagem orientando a proxima acao do usuario </dd></dl>
+
+</div>
+</div>
+<a id="a6b102520a2b9dbe3e328422c6f852a14" name="a6b102520a2b9dbe3e328422c6f852a14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b102520a2b9dbe3e328422c6f852a14">&#9670;&#160;</a></span>renderBannerTutorial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ftxui::Element renderBannerTutorial </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structEstadoTutorial.html">EstadoTutorial</a> &amp;&#160;</td>
+          <td class="paramname"><em>estado</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>ehGestor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structTema.html">Tema</a> &amp;&#160;</td>
+          <td class="paramname"><em>tema</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Renderiza o banner compacto do tutorial abaixo do cabecalho. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">estado</td><td><a class="el" href="classEstado.html" title="Domínio Estado.">Estado</a> atual do tutorial </td></tr>
+    <tr><td class="paramname">ehGestor</td><td>Verdadeiro se o usuario logado for gestor </td></tr>
+    <tr><td class="paramname">tema</td><td>Paleta visual ativa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Elemento FTXUI do banner (ou texto vazio se inativo) </dd></dl>
+
+</div>
+</div>
+<a id="ab2450bafc36fbed0c4c927e5f8e44e61" name="ab2450bafc36fbed0c4c927e5f8e44e61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2450bafc36fbed0c4c927e5f8e44e61">&#9670;&#160;</a></span>renderModalAjudaContextual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ftxui::Element renderModalAjudaContextual </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>telaIdx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>ehGestor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>logado</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="onboarding_8h.html#a3141d62ef49454b21c4f0e7130578fde">AbaAjuda</a>&#160;</td>
+          <td class="paramname"><em>aba</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ftxui::Component&#160;</td>
+          <td class="paramname"><em>btnAtalhos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ftxui::Component&#160;</td>
+          <td class="paramname"><em>btnGloss</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ftxui::Component&#160;</td>
+          <td class="paramname"><em>btnFechar</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>larguraMax</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structTema.html">Tema</a> &amp;&#160;</td>
+          <td class="paramname"><em>tema</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Renderiza o modal de ajuda contextual com cola de atalhos e glossario. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">telaIdx</td><td>Indice da tela de origem (0=Boas-vindas, 1=Projetos, 2=Quadros, 3=Kanban, 4=Usuarios) </td></tr>
+    <tr><td class="paramname">ehGestor</td><td>Verdadeiro se o usuario logado for gestor </td></tr>
+    <tr><td class="paramname">logado</td><td>Verdadeiro se ha usuario autenticado </td></tr>
+    <tr><td class="paramname">aba</td><td>Aba ativa (ATALHOS ou GLOSSARIO) </td></tr>
+    <tr><td class="paramname">btnAtalhos</td><td>Botao da aba Atalhos </td></tr>
+    <tr><td class="paramname">btnGloss</td><td>Botao da aba Glossario </td></tr>
+    <tr><td class="paramname">btnFechar</td><td>Botao Fechar </td></tr>
+    <tr><td class="paramname">larguraMax</td><td>Largura maxima disponivel no terminal </td></tr>
+    <tr><td class="paramname">tema</td><td>Paleta visual ativa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Elemento FTXUI do modal de ajuda </dd></dl>
+
+</div>
+</div>
+<a id="a66f315344f5c8301279825619c949889" name="a66f315344f5c8301279825619c949889"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66f315344f5c8301279825619c949889">&#9670;&#160;</a></span>renderModalTutorial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ftxui::Element renderModalTutorial </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structEstadoTutorial.html">EstadoTutorial</a> &amp;&#160;</td>
+          <td class="paramname"><em>estado</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ftxui::Component&#160;</td>
+          <td class="paramname"><em>botoes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>larguraMax</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structTema.html">Tema</a> &amp;&#160;</td>
+          <td class="paramname"><em>tema</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Renderiza o modal de boas-vindas e controle do tutorial. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">estado</td><td><a class="el" href="classEstado.html" title="Domínio Estado.">Estado</a> atual do tutorial </td></tr>
+    <tr><td class="paramname">botoes</td><td>Container FTXUI com os botoes de acao </td></tr>
+    <tr><td class="paramname">larguraMax</td><td>Largura maxima disponivel no terminal </td></tr>
+    <tr><td class="paramname">tema</td><td>Paleta visual ativa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Elemento FTXUI do modal do tutorial </dd></dl>
+
+</div>
+</div>
+<a id="abd0e7d50c8a02686b8eb75827b33f869" name="abd0e7d50c8a02686b8eb75827b33f869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd0e7d50c8a02686b8eb75827b33f869">&#9670;&#160;</a></span>tituloPassoTutorial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string tituloPassoTutorial </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="onboarding_8h.html#ae5162ed338947c3bb21b3993e3bfefc1">PassoTutorial</a>&#160;</td>
+          <td class="paramname"><em>passo</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o titulo curto do passo atual do tutorial. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">passo</td><td>Etapa do tutorial </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Titulo legivel em pt-BR </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>
