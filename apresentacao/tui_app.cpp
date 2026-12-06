@@ -1614,3 +1614,104 @@ bool TuiApp::tratarEventoProjetos(ftxui::Event ev) {
     }
     if (ehGestor()) {
         if (ev == ftxui::Event::Character('n')) { abrirFormProjeto(false); return true; }
+        if (ev == ftxui::Event::Character('e')) { abrirFormProjeto(true); return true; }
+        if ((ev == ftxui::Event::Character('x') || ev == ftxui::Event::Delete) && !projetos.empty()) {
+            acaoConfirmar = AcaoConfirmar::EXCLUIR_PROJETO;
+            confTitulo = "Excluir projeto?";
+            confSubtitulo = projetos[selProjeto].projeto.getIdentificador().getValor() + " " +
+                            projetos[selProjeto].projeto.getNome().getNome();
+            confBotaoAcao = " Excluir ";
+            modal = Modal::CONFIRMAR;
+            return true;
+        }
+    }
+    if (ev == ftxui::Event::Escape) {
+        acaoConfirmar = AcaoConfirmar::DESLOGAR;
+        confTitulo = "Sair da conta?";
+        confSubtitulo = emailLogado.getEmail();
+        confBotaoAcao = " Deslogar ";
+        modal = Modal::CONFIRMAR;
+        return true;
+    }
+    return false;
+}
+
+bool TuiApp::tratarEventoQuadros(ftxui::Event ev) {
+    if (ev == ftxui::Event::ArrowUp || ev == ftxui::Event::Character('k')) {
+        if (!quadros.empty()) selQuadro = (selQuadro > 0) ? selQuadro - 1 : 0;
+        return true;
+    }
+    if (ev == ftxui::Event::ArrowDown || ev == ftxui::Event::Character('j')) {
+        if (!quadros.empty() && selQuadro + 1 < static_cast<int>(quadros.size())) selQuadro++;
+        return true;
+    }
+    if (ev == ftxui::Event::Return && !quadros.empty()) {
+        quadroAtualId = quadros[selQuadro].quadro.getIdentificador().getValor();
+        colAtiva = 0;
+        selCol[0] = selCol[1] = selCol[2] = 0;
+        carregarKanban();
+        tela = Tela::KANBAN;
+        return true;
+    }
+    if (ehMouseClique(ev)) {
+        for (size_t i = 0; i < boxesQuadros.size(); ++i) {
+            if (contemPonto(boxesQuadros[i], ev.mouse().x, ev.mouse().y)) {
+                auto agora = chrono::steady_clock::now();
+                bool duplo = (ultimoCliqueIdx == static_cast<int>(i)) &&
+                             (agora - ultimoCliqueTempo < chrono::milliseconds(400));
+                selQuadro = static_cast<int>(i);
+                ultimoCliqueIdx = selQuadro;
+                ultimoCliqueTempo = agora;
+                if (duplo) {
+                    quadroAtualId = quadros[selQuadro].quadro.getIdentificador().getValor();
+                    colAtiva = 0;
+                    selCol[0] = selCol[1] = selCol[2] = 0;
+                    carregarKanban();
+                    tela = Tela::KANBAN;
+                }
+                return true;
+            }
+        }
+    }
+    if (ev == ftxui::Event::Character('r')) {
+        carregarQuadros();
+        definirMensagem(TipoMensagem::SUCESSO, "Quadros atualizados.");
+        return true;
+    }
+    if (ehGestor()) {
+        if (ev == ftxui::Event::Character('n')) { abrirFormQuadro(false); return true; }
+        if (ev == ftxui::Event::Character('e')) { abrirFormQuadro(true); return true; }
+        if ((ev == ftxui::Event::Character('x') || ev == ftxui::Event::Delete) && !quadros.empty()) {
+            acaoConfirmar = AcaoConfirmar::EXCLUIR_QUADRO;
+            confTitulo = "Excluir quadro?";
+            confSubtitulo = quadros[selQuadro].quadro.getIdentificador().getValor() + " " +
+                            quadros[selQuadro].quadro.getNome().getNome();
+            confBotaoAcao = " Excluir ";
+            modal = Modal::CONFIRMAR;
+            return true;
+        }
+    }
+    if (ev == ftxui::Event::Escape) {
+        tela = Tela::PROJETOS;
+        carregarProjetos();
+        return true;
+    }
+    return false;
+}
+
+bool TuiApp::tratarEventoKanban(ftxui::Event ev) {
+    if (ev == ftxui::Event::ArrowLeft || ev == ftxui::Event::Character('h')) {
+        colAtiva = (colAtiva + 2) % 3;
+        return true;
+    }
+    if (ev == ftxui::Event::ArrowRight || ev == ftxui::Event::Character('l')) {
+        colAtiva = (colAtiva + 1) % 3;
+        return true;
+    }
+    if (ev == ftxui::Event::ArrowUp || ev == ftxui::Event::Character('k')) {
+        if (!colunas[colAtiva].empty() && selCol[colAtiva] > 0) selCol[colAtiva]--;
+        return true;
+    }
+    if (ev == ftxui::Event::ArrowDown || ev == ftxui::Event::Character('j')) {
+        if (!colunas[colAtiva].empty() &&
+            selCol[colAtiva] + 1 < static_cast<int>(colunas[colAtiva].size())) {
