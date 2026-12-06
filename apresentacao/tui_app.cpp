@@ -200,3 +200,104 @@ void TuiApp::construirComponentes() {
             btnCrtExcluir | Maybe([this] { return !crtModoCriacao && ehGestor(); }),
             btnCrtFechar
         })
+    });
+
+    // --- Usuarios (Meu perfil) ---
+    auto inUsuNome = Input(&usuNome, "Seu nome");
+    auto inUsuSenha = Input(&usuSenha, "nova senha (opcional)", optSenha);
+    auto rbUsuPapel = Radiobox(&OPCOES_PAPEL, &usuPapelIdx);
+    auto btnUsuSalvar = Button(" Salvar ", [this] { salvarMeuPerfil(); }, ButtonOption::Ascii());
+    auto btnUsuExcluir = Button(" Excluir minha conta ", [this] {
+        acaoConfirmar = AcaoConfirmar::EXCLUIR_CONTA;
+        confTitulo = "Excluir minha conta?";
+        confSubtitulo = emailLogado.getEmail();
+        confBotaoAcao = " Excluir ";
+        modal = Modal::CONFIRMAR;
+    }, ButtonOption::Ascii());
+
+    compUsuarios = Container::Vertical({
+        inUsuNome,
+        inUsuSenha,
+        rbUsuPapel | Maybe([this] { return ehGestor(); }),
+        Container::Horizontal({btnUsuSalvar, btnUsuExcluir})
+    });
+
+    // --- Confirmar (foco inicial em Cancelar) ---
+    auto btnConfCancelar = Button(" Cancelar ", [this] { modal = Modal::NENHUM; }, ButtonOption::Ascii());
+    auto btnConfAcao = Button(&confBotaoAcao, [this] { executarConfirmacao(); }, ButtonOption::Ascii());
+    compConfirmar = Container::Horizontal({btnConfCancelar, btnConfAcao});
+
+    // --- Fechar modal simples (Metricas / Teste) ---
+    compBotaoFecharModal = Button(" Fechar ", [this] { modal = Modal::NENHUM; }, ButtonOption::Ascii());
+
+    // --- Ajuda contextual + Glossario ---
+    auto btnAbaAtalhos = Button(" Atalhos ", [this] { abaAjuda = AbaAjuda::ATALHOS; }, ButtonOption::Ascii());
+    auto btnAbaGlossario = Button(" Glossario ", [this] { abaAjuda = AbaAjuda::GLOSSARIO; }, ButtonOption::Ascii());
+    auto btnAjudaFechar = Button(" Fechar ", [this] { modal = Modal::NENHUM; }, ButtonOption::Ascii());
+    compAjuda = Container::Horizontal({btnAbaAtalhos, btnAbaGlossario, btnAjudaFechar});
+
+    // --- Tutorial interativo / Projeto demo ---
+    auto btnTutIniciar = Button(" Iniciar tutorial ", [this] {
+        tutorial.ativo = true;
+        tutorial.passo = PassoTutorial::CRIAR_PROJETO;
+        tutorial.primeiraVezOferecido = true;
+        modal = Modal::NENHUM;
+        definirMensagem(TipoMensagem::SUCESSO, "Tutorial iniciado! Siga o passo no topo da tela.");
+    }, ButtonOption::Ascii());
+    auto btnTutDemo = Button(" Carregar demo ", [this] {
+        acaoCarregarDemo();
+    }, ButtonOption::Ascii());
+    auto btnTutPular = Button(" Pular ", [this] {
+        tutorial.ativo = false;
+        tutorial.passo = PassoTutorial::INATIVO;
+        tutorial.primeiraVezOferecido = true;
+        modal = Modal::NENHUM;
+    }, ButtonOption::Ascii());
+    compTutorial = Container::Horizontal({btnTutIniciar, btnTutDemo, btnTutPular});
+}
+
+// ---------------------------------------------------------------------------
+// Carregamento de dados via IServicos*
+// ---------------------------------------------------------------------------
+
+void TuiApp::carregarProjetos() {
+    projetos.clear();
+    list<Identificador> ids;
+    if (!svcProjetos || !svcProjetos->listar(&ids)) {
+        selProjeto = 0;
+        return;
+    }
+    for (const auto& id : ids) {
+        Projeto p;
+        p.setIdentificador(id);
+        if (svcProjetos->ler(&p)) {
+            Email g;
+            string gestorStr;
+            if (svcProjetos->lerGestor(id, &g)) gestorStr = g.getEmail();
+            projetos.push_back({p, gestorStr});
+        }
+    }
+    if (projetos.empty()) selProjeto = 0;
+    else if (selProjeto >= static_cast<int>(projetos.size())) {
+        selProjeto = static_cast<int>(projetos.size()) - 1;
+    }
+}
+
+void TuiApp::carregarQuadros() {
+    quadros.clear();
+    if (!svcQuadros || projetoAtualId.empty()) {
+        selQuadro = 0;
+        return;
+    }
+    Identificador idProj;
+    idProj.setValor(projetoAtualId);
+    list<Identificador> ids;
+    if (!svcQuadros->listarPorProjeto(idProj, &ids)) {
+        selQuadro = 0;
+        return;
+    }
+    for (const auto& id : ids) {
+        Quadro q;
+        q.setIdentificador(id);
+        if (svcQuadros->ler(&q)) {
+            int af = 0, fz = 0, ft = 0;
