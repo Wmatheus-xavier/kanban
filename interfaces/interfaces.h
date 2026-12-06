@@ -99,9 +99,21 @@ class IServicosPessoas {
      *
      * @param pessoa Pessoa com email existente e novos dados
      * @retval true  Atualizado com sucesso
-     * @retval false Pessoa nao encontrada ou dados invalidos
+     * @retval false Pessoa nao encontrada, dados incompletos ou papel diferente do cadastrado
      */
     virtual bool atualizar(const Pessoa& pessoa) = 0;
+
+    /**
+     * @brief Troca o papel de uma pessoa (operacao restrita a gestores)
+     * @param solicitante Email de quem pede a troca (deve existir e ser GESTOR)
+     * @param alvo        Email da pessoa que tera o papel trocado
+     * @param papel       Novo papel
+     * @retval true  Papel alterado (ou ja era o informado)
+     * @retval false Solicitante nao e gestor, alvo inexistente ou alvo com vinculos
+     *               (gestor com projetos / desenvolvedor com cartoes)
+     */
+    virtual bool atualizarPapel(const Email& solicitante, const Email& alvo,
+                                const Papel& papel) = 0;
 
     /**
      * @brief Exclui uma pessoa
