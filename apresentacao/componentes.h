@@ -223,3 +223,78 @@ inline ftxui::Element renderRodape(const string& atalhos, const Tema& t) {
  * @return Elemento FTXUI da barra WIP
  */
 inline ftxui::Element renderBarraWip(int wip, int limite, const Tema& t) {
+    using namespace ftxui;
+    string barra;
+    int totalBlocos = (limite > 0 && limite <= 10) ? limite : 5;
+    int cheios = 0;
+    if (limite > 0) {
+        cheios = (wip * totalBlocos + limite - 1) / limite;
+        if (cheios > totalBlocos) cheios = totalBlocos;
+        if (wip == 0) cheios = 0;
+    }
+    for (int i = 0; i < totalBlocos; ++i) {
+        barra += (i < cheios) ? t.symWipCheio : t.symWipVazio;
+    }
+    string rotulo = "WIP " + barra + " " + to_string(wip) + "/" + to_string(limite);
+    Color cor = (wip >= limite) ? t.aviso : t.textoSuave;
+    return text(rotulo) | color(cor);
+}
+
+/**
+ * @brief Retorna sigla de tamanho em formato badge ([G], [M], [P])
+ * @param tamanho Valor do dominio Tamanho
+ * @return Badge curto
+ */
+inline string badgeTamanho(const string& tamanho) {
+    if (tamanho == "GRANDE") return "[G]";
+    if (tamanho == "MEDIO") return "[M]";
+    return "[P]";
+}
+
+/**
+ * @brief Renderiza um cartao individual dentro de uma coluna do quadro Kanban
+ * @param cartao      Entidade CartaoDeAtividade
+ * @param emailDev    Email do desenvolvedor responsavel
+ * @param selecionado true se o cartao esta selecionado na coluna
+ * @param colFocada   true se a coluna deste cartao esta com o foco
+ * @param cicloMin    Tempo de ciclo em minutos (quando FEITO)
+ * @param temCiclo    true se cicloMin e valido
+ * @param compacto    true para terminal estreito (<100 col), omitindo email
+ * @param t           Tema ativo
+ * @return Elemento FTXUI do cartao
+ */
+inline ftxui::Element renderCartao(const CartaoDeAtividade& cartao,
+                                   const string& emailDev,
+                                   bool selecionado,
+                                   bool colFocada,
+                                   double cicloMin,
+                                   bool temCiclo,
+                                   bool compacto,
+                                   const Tema& t) {
+    using namespace ftxui;
+
+    string prio = cartao.getPrioridade().getPrioridade();
+    string symPrio = t.symPrioBaixa;
+    Color corPrio = t.prioBaixa;
+    if (prio == "ALTA") {
+        symPrio = t.symPrioAlta;
+        corPrio = t.prioAlta;
+    } else if (prio == "MEDIA") {
+        symPrio = t.symPrioMedia;
+        corPrio = t.prioMedia;
+    }
+
+    string tam = badgeTamanho(cartao.getTamanho().getTamanho());
+    string prefixo = (selecionado && colFocada) ? (t.symSel + " ") : "  ";
+
+    auto linha1 = hbox({
+        text(prefixo + symPrio + " " + prio) | color(corPrio) | bold,
+        filler(),
+        text(tam + " ") | color(t.textoSuave)
+    });
+
+    string idStr = cartao.getIdentificador().getValor();
+    string nomeStr = cartao.getNome().getNome();
+    string titulo = truncarTexto(idStr + " " + nomeStr, compacto ? 19 : 22, t);
+    auto linha2 = text("  " + titulo) | color(t.texto);
+    if (selecionado && colFocada) {
