@@ -1,42 +1,25 @@
 /**
  * @file teste_fumaca.cpp
- * @brief Implementacao dos 26 testes de fumaca do sistema Kanban
+ * @brief Implementacao dos 42 testes de fumaca do sistema Kanban
  *
- * Roteiro de cada caso numerado:
- *  1  Criar gestor
- *  2  Criar desenvolvedor
- *  3  Criar pessoa duplicada falha
- *  4  Autenticar gestor com credenciais corretas
- *  5  Autenticar com senha errada falha
- *  6  Ler dados de pessoa cadastrada
- *  7  Listar pessoas (espera 2)
- *  8  Atualizar nome de pessoa
- *  9  Criar projeto (vinculado ao gestor)
- * 10  Criar projeto duplicado falha
- * 11  Ler dados de projeto cadastrado
- * 12  Listar projetos (espera 1)
- * 13  Atualizar dados de projeto
- * 14  Criar quadro (vinculado ao projeto)
- * 15  Criar quadro duplicado falha
- * 16  Ler dados de quadro cadastrado
- * 17  Listar quadros (espera 1)
- * 18  Atualizar quadro
- * 19  Criar cartao (vinculado ao quadro e ao dev)
- * 20  Criar cartao duplicado falha
- * 21  Ler dados de cartao cadastrado
- * 22  Listar cartoes (espera 1)
- * 23  Atualizar cartao (nome, descricao, prioridade, tamanho)
- * 24  Mover cartao A FAZER -> FAZENDO; verificar WIP e inicio gravado
- * 25  Mover cartao FAZENDO -> FEITO; verificar WIP, termino, ciclo e lead time
- * 26  Excluir em cascata: cartao, quadro, projeto, desenvolvedor, gestor
+ * Roteiro dos casos numerados:
+ *  1-26  Fluxo completo de sucesso e duplicidades (pessoas, projetos, quadros, cartoes, metricas e exclusoes)
+ *  27-29 Seguranca e permissoes por papel (anti-autopromocao, atualizarPapel por Gestor vs Dev, vinculos)
+ *  30-35 Regras de projeto/quadro/cartao, getters de relacao, exclusoes restritivas e limite < WIP
+ *  36-40 moverComMotivo (transicao, WIP, momento), metricas invalidas e exclusao de pessoa com vinculos
+ *  41-42 Persistencia em arquivo (salvar/carregar, recuperacao de .bak e tratamento de arquivo corrompido)
  */
 
+#include <cstdio>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include "teste/teste_fumaca.h"
 #include "servicos/servicos_usuarios.h"
 #include "servicos/servicos_projetos.h"
 #include "servicos/servicos_quadros.h"
 #include "servicos/servicos_cartoes.h"
+#include "servicos/persistencia.h"
 #include "utilitarios/utilitarios.h"
 
 using namespace std;
@@ -452,6 +435,22 @@ void executarTesteFumaca() {
             "Excluir cartao, quadro, projeto, dev e gestor em cascata");
     }
 
+    // =======================================================================
+    // CASOS 27-42 — Erros, permissoes por papel, relacoes e persistencia
+    // =======================================================================
+    Email eG2; eG2.setEmail("gestor2@kanban.com");
+    Senha sG2; sG2.setSenha("abc12");
+    Email eD2; eD2.setEmail("dev2@kanban.com");
+    Senha sD2; sD2.setSenha("xyz99");
+    Email eD3; eD3.setEmail("dev3@kanban.com");
+    Senha sD3; sD3.setSenha("qwe45");
+
+    {
+        Papel pG; pG.setPapel("GESTOR");
+        Papel pD; pD.setPapel("DESENVOLVEDOR");
+        Nome nG; nG.setNome("Gestor Dois");
+        Nome nD; nD.setNome("Dev Dois");
+        Nome nD3; nD3.setNome("Dev Tres");
     // -----------------------------------------------------------------------
     // Resultado final
     // -----------------------------------------------------------------------
