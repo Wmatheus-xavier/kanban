@@ -298,3 +298,78 @@ inline ftxui::Element renderCartao(const CartaoDeAtividade& cartao,
     string titulo = truncarTexto(idStr + " " + nomeStr, compacto ? 19 : 22, t);
     auto linha2 = text("  " + titulo) | color(t.texto);
     if (selecionado && colFocada) {
+        linha2 = linha2 | bold;
+    }
+
+    Elements linhas = {linha1, linha2};
+
+    if (!compacto) {
+        string devTxt = truncarTexto("@" + emailDev, 18, t);
+        if (cartao.getEstado().getEstado() == "FEITO") {
+            linhas.push_back(hbox({
+                text("  " + devTxt) | color(t.textoSuave),
+                filler(),
+                text(t.symOk + " ") | color(t.sucesso)
+            }));
+        } else {
+            linhas.push_back(text("  " + devTxt) | color(t.textoSuave));
+        }
+    }
+
+    if (cartao.getEstado().getEstado() == "FEITO" && temCiclo) {
+        long minArred = static_cast<long>(llround(cicloMin));
+        linhas.push_back(text("  " + t.symTempo + " ciclo " + to_string(minArred) + " min") |
+                         color(t.textoSuave));
+    }
+
+    auto conteudo = vbox(std::move(linhas));
+    if (selecionado && colFocada) {
+        conteudo = conteudo | bgcolor(t.selecionadoFundo);
+    }
+
+    Color corBorda = (selecionado && colFocada) ? t.foco : corPrio;
+    return bordaPadrao(conteudo, t) | color(corBorda);
+}
+
+/**
+ * @brief Renderiza um campo de formulario com rotulo fixo, dica e erro inline
+ * @param rotulo    Texto do rotulo (14 colunas)
+ * @param campo     Elemento de entrada FTXUI
+ * @param dica      Texto de dica de formato (opcional)
+ * @param erroCampo Mensagem de erro inline (vazia se valido)
+ * @param t         Tema ativo
+ * @return Elemento FTXUI da linha de formulario
+ */
+inline ftxui::Element renderCampoForm(const string& rotulo,
+                                      ftxui::Element campo,
+                                      const string& dica,
+                                      const string& erroCampo,
+                                      const Tema& t) {
+    using namespace ftxui;
+    Elements bloco;
+    bloco.push_back(hbox({
+        text(rotulo) | size(WIDTH, EQUAL, 14) | color(t.texto),
+        campo | flex
+    }));
+    if (!erroCampo.empty()) {
+        bloco.push_back(text("  " + t.symErro + " " + erroCampo) | color(t.erro));
+    } else if (!dica.empty()) {
+        bloco.push_back(text("  " + dica) | color(t.textoSuave));
+    }
+    return vbox(std::move(bloco));
+}
+
+/**
+ * @brief Formata minutos medios para exibicao nas metricas do quadro
+ * @param valido  true se houver cartoes concluidos
+ * @param minutos Valor medio em minutos
+ * @param t       Tema ativo
+ * @return Texto formatado (ex.: "95 min" ou "—")
+ */
+inline string formatarMinutos(bool valido, double minutos, const Tema& t) {
+    if (!valido) return t.symTraco;
+    long m = static_cast<long>(llround(minutos));
+    return to_string(m) + " min";
+}
+
+#endif // KANBAN_APRESENTACAO_COMPONENTES_H
