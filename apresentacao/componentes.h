@@ -148,3 +148,78 @@ inline string validarSenhaCampo(const string& valor) {
         return "Senha: 5 caracteres, com ao menos 1 letra e 1 numero.";
     }
 }
+
+// ---------------------------------------------------------------------------
+// Componentes visuais FTXUI
+// ---------------------------------------------------------------------------
+
+/**
+ * @brief Renderiza o cabecalho superior (1 linha) com breadcrumb e usuario logado
+ * @param breadcrumb Texto de navegacao (ex.: "Kanban > Projetos")
+ * @param email      Email do usuario logado (vazio antes do login)
+ * @param papel      Papel do usuario logado (vazio antes do login)
+ * @param t          Tema ativo
+ * @return Elemento FTXUI do cabecalho
+ */
+inline ftxui::Element renderCabecalho(const string& breadcrumb,
+                                      const string& email,
+                                      const string& papel,
+                                      const Tema& t) {
+    using namespace ftxui;
+    auto esq = text(" " + breadcrumb) | bold | color(t.texto);
+    if (email.empty()) {
+        return hbox({esq, filler()}) | bgcolor(t.fundo);
+    }
+    auto corPapel = (papel == "GESTOR") ? t.foco : t.textoSuave;
+    auto dir = text("@" + email + " " + t.symSep + " " + papel + " ") | color(corPapel);
+    return hbox({esq, filler(), dir}) | bgcolor(t.fundo);
+}
+
+/**
+ * @brief Renderiza a barra de mensagem (1 linha acima do rodape)
+ * @param tipo  Tipo da mensagem
+ * @param texto Conteudo da mensagem
+ * @param t     Tema ativo
+ * @return Elemento FTXUI da barra de mensagem
+ */
+inline ftxui::Element renderBarraMensagem(TipoMensagem tipo,
+                                          const string& texto,
+                                          const Tema& t) {
+    using namespace ftxui;
+    if (tipo == TipoMensagem::NENHUMA || texto.empty()) {
+        return text(" ");
+    }
+    string icone = "";
+    Color cor = t.texto;
+    if (tipo == TipoMensagem::SUCESSO) {
+        icone = t.symOk + " ";
+        cor = t.sucesso;
+    } else if (tipo == TipoMensagem::AVISO) {
+        icone = t.symAviso + " ";
+        cor = t.aviso;
+    } else if (tipo == TipoMensagem::ERRO) {
+        icone = t.symErro + " ";
+        cor = t.erro;
+    }
+    return text(" " + icone + texto) | color(cor) | bold;
+}
+
+/**
+ * @brief Renderiza o rodape de atalhos (1 linha)
+ * @param atalhos Texto com atalhos contextuais
+ * @param t       Tema ativo
+ * @return Elemento FTXUI do rodape
+ */
+inline ftxui::Element renderRodape(const string& atalhos, const Tema& t) {
+    using namespace ftxui;
+    return text(" " + atalhos) | color(t.textoSuave);
+}
+
+/**
+ * @brief Renderiza a barra visual de WIP (ex.: "WIP ##- 2/3")
+ * @param wip    Quantidade atual em FAZENDO
+ * @param limite Limite WIP configurado no quadro
+ * @param t      Tema ativo
+ * @return Elemento FTXUI da barra WIP
+ */
+inline ftxui::Element renderBarraWip(int wip, int limite, const Tema& t) {
