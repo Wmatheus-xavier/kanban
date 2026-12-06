@@ -1715,3 +1715,104 @@ bool TuiApp::tratarEventoKanban(ftxui::Event ev) {
     if (ev == ftxui::Event::ArrowDown || ev == ftxui::Event::Character('j')) {
         if (!colunas[colAtiva].empty() &&
             selCol[colAtiva] + 1 < static_cast<int>(colunas[colAtiva].size())) {
+            selCol[colAtiva]++;
+        }
+        return true;
+    }
+    if (ev.is_mouse()) {
+        int mx = ev.mouse().x;
+        int my = ev.mouse().y;
+        if (ev.mouse().button == ftxui::Mouse::WheelUp) {
+            if (!colunas[colAtiva].empty() && selCol[colAtiva] > 0) selCol[colAtiva]--;
+            return true;
+        }
+        if (ev.mouse().button == ftxui::Mouse::WheelDown) {
+            if (!colunas[colAtiva].empty() &&
+                selCol[colAtiva] + 1 < static_cast<int>(colunas[colAtiva].size())) {
+                selCol[colAtiva]++;
+            }
+            return true;
+        }
+        if (ehMouseClique(ev)) {
+            for (int c = 0; c < 3; ++c) {
+                for (size_t i = 0; i < boxesCartoes[c].size(); ++i) {
+                    if (contemPonto(boxesCartoes[c][i], mx, my)) {
+                        auto agora = chrono::steady_clock::now();
+                        bool duplo = (ultimoCliqueCol == c && ultimoCliqueIdx == static_cast<int>(i)) &&
+                                     (agora - ultimoCliqueTempo < chrono::milliseconds(400));
+                        colAtiva = c;
+                        selCol[c] = static_cast<int>(i);
+                        arrastando = true;
+                        arrasteCol = c;
+                        arrasteIdx = static_cast<int>(i);
+                        ultimoCliqueCol = c;
+                        ultimoCliqueIdx = static_cast<int>(i);
+                        ultimoCliqueTempo = agora;
+                        if (duplo) {
+                            arrastando = false;
+                            abrirFormCartao(false);
+                        }
+                        return true;
+                    }
+                }
+                if (contemPonto(boxesColunas[c], mx, my)) {
+                    colAtiva = c;
+                    return true;
+                }
+            }
+        }
+        if (ehMouseSolto(ev) && arrastando) {
+            int dest = -1;
+            for (int c = 0; c < 3; ++c) {
+                if (contemPonto(boxesColunas[c], mx, my)) { dest = c; break; }
+            }
+            int orig = arrasteCol;
+            int idx = arrasteIdx;
+            arrastando = false;
+            arrasteCol = -1;
+            arrasteIdx = -1;
+            if (dest != -1 && dest != orig) {
+                if (dest == orig + 1) {
+                    moverCartaoSelecionado(orig, idx);
+                } else {
+                    definirMensagem(TipoMensagem::AVISO,
+                                    "Cartoes so avancam: A FAZER -> FAZENDO -> FEITO.");
+                }
+            }
+            return true;
+        }
+    }
+
+    if (ev == ftxui::Event::Return && !colunas[colAtiva].empty()) {
+        abrirFormCartao(false);
+        return true;
+    }
+    if (ev == ftxui::Event::Character('m') || ev == ftxui::Event::Character(' ')) {
+        moverCartaoSelecionado(colAtiva, selCol[colAtiva]);
+        return true;
+    }
+    if (ev == ftxui::Event::Character('i')) {
+        modal = Modal::METRICAS;
+        compBotaoFecharModal->TakeFocus();
+        return true;
+    }
+    if (ev == ftxui::Event::Character('r')) {
+        carregarKanban();
+        definirMensagem(TipoMensagem::SUCESSO, "Quadro atualizado.");
+        return true;
+    }
+    if (ehGestor()) {
+        if (ev == ftxui::Event::Character('n')) { abrirFormCartao(true); return true; }
+        if (ev == ftxui::Event::Character('e') && !colunas[colAtiva].empty()) {
+            abrirFormCartao(false);
+            return true;
+        }
+        if ((ev == ftxui::Event::Character('x') || ev == ftxui::Event::Delete) &&
+            !colunas[colAtiva].empty()) {
+            const auto& c = colunas[colAtiva][selCol[colAtiva]].cartao;
+            acaoConfirmar = AcaoConfirmar::EXCLUIR_CARTAO;
+            confTitulo = "Excluir cartao?";
+            confSubtitulo = c.getIdentificador().getValor() + " " + c.getNome().getNome();
+            confBotaoAcao = " Excluir ";
+            modal = Modal::CONFIRMAR;
+            return true;
