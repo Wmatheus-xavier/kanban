@@ -45,12 +45,27 @@ add_executable(kanban
         apresentacao/apresentacao_quadros.h
         apresentacao/apresentacao_cartoes.cpp
         apresentacao/apresentacao_cartoes.h
+        apresentacao/tema.h
+        apresentacao/componentes.h
+        apresentacao/onboarding.cpp
+        apresentacao/onboarding.h
+        apresentacao/tui_app.cpp
+        apresentacao/tui_app.h
 
         teste/teste_fumaca.cpp
         teste/teste_fumaca.h
 )
 
-
 target_include_directories(kanban PRIVATE
         ${CMAKE_SOURCE_DIR}
+)
+
+target_compile_options(kanban PRIVATE
+        $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra>
+)
+
+target_link_libraries(kanban PRIVATE
+        ftxui::screen
+        ftxui::dom
+        ftxui::component
 )
