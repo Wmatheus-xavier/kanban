@@ -84,6 +84,9 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membros Públicos</h2></td></tr>
+<tr class="memitem:a00ab781c35cca1b9c4cfedcf012ed34a" id="r_a00ab781c35cca1b9c4cfedcf012ed34a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classContainerPessoas.html#a00ab781c35cca1b9c4cfedcf012ed34a">setObservador</a> (function&lt; void()&gt; observador)</td></tr>
+<tr class="memdesc:a00ab781c35cca1b9c4cfedcf012ed34a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido.  <br /></td></tr>
+<tr class="separator:a00ab781c35cca1b9c4cfedcf012ed34a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9d2f0b7f5d9bb5e9e0cbae3818480453" id="r_a9d2f0b7f5d9bb5e9e0cbae3818480453"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classContainerPessoas.html#a9d2f0b7f5d9bb5e9e0cbae3818480453">incluir</a> (const <a class="el" href="classPessoa.html">Pessoa</a> &amp;pessoa)</td></tr>
 <tr class="memdesc:a9d2f0b7f5d9bb5e9e0cbae3818480453"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inclui uma nova pessoa no repositorio.  <br /></td></tr>
 <tr class="separator:a9d2f0b7f5d9bb5e9e0cbae3818480453"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -288,6 +291,40 @@ Membros Públicos</h2></td></tr>
   <table class="retval">
     <tr><td class="paramname">true</td><td>Removida com sucesso </td></tr>
     <tr><td class="paramname">false</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a00ab781c35cca1b9c4cfedcf012ed34a" name="a00ab781c35cca1b9c4cfedcf012ed34a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00ab781c35cca1b9c4cfedcf012ed34a">&#9670;&#160;</a></span>setObservador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ContainerPessoas::setObservador </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void()&gt;&#160;</td>
+          <td class="paramname"><em>observador</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">observador</td><td>Funcao sem argumentos (vazia desativa a notificacao) </td></tr>
   </table>
   </dd>
 </dl>

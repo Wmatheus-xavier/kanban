@@ -109,6 +109,9 @@ Membros Públicos</h2></td></tr>
 <tr class="memitem:a27c73cb9c6b02405f2a9d5b7848e78b7" id="r_a27c73cb9c6b02405f2a9d5b7848e78b7"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIServicosProjetos.html#a27c73cb9c6b02405f2a9d5b7848e78b7">listar</a> (list&lt; <a class="el" href="classIdentificador.html">Identificador</a> &gt; *lista)=0</td></tr>
 <tr class="memdesc:a27c73cb9c6b02405f2a9d5b7848e78b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista os identificadores de todos os projetos cadastrados.  <br /></td></tr>
 <tr class="separator:a27c73cb9c6b02405f2a9d5b7848e78b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65593fc934a8b005fda46a926f117710" id="r_a65593fc934a8b005fda46a926f117710"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIServicosProjetos.html#a65593fc934a8b005fda46a926f117710">lerGestor</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;projeto, <a class="el" href="classEmail.html">Email</a> *gestor)=0</td></tr>
+<tr class="memdesc:a65593fc934a8b005fda46a926f117710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Le o email do gestor responsavel por um projeto.  <br /></td></tr>
+<tr class="separator:a65593fc934a8b005fda46a926f117710"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
 <div class="textblock"><p>Interface dos servicos de projeto. </p>
@@ -148,7 +151,7 @@ Membros Públicos</h2></td></tr>
 <dl class="retval"><dt>Valores Retornados</dt><dd>
   <table class="retval">
     <tr><td class="paramname">true</td><td>Atualizado com sucesso </td></tr>
-    <tr><td class="paramname">false</td><td><a class="el" href="classProjeto.html" title="Entidade Projeto.">Projeto</a> nao encontrado ou dados invalidos </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classProjeto.html" title="Entidade Projeto.">Projeto</a> nao encontrado, dados incompletos ou termino anterior ao inicio </td></tr>
   </table>
   </dd>
 </dl>
@@ -202,7 +205,7 @@ Membros Públicos</h2></td></tr>
 <dl class="retval"><dt>Valores Retornados</dt><dd>
   <table class="retval">
     <tr><td class="paramname">true</td><td><a class="el" href="classProjeto.html" title="Entidade Projeto.">Projeto</a> criado </td></tr>
-    <tr><td class="paramname">false</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> ja existente ou gestor inexistente </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> ja existente, dados incompletos, termino anterior ao inicio, gestor inexistente ou pessoa que nao tem papel GESTOR </td></tr>
   </table>
   </dd>
 </dl>
@@ -294,6 +297,60 @@ Membros Públicos</h2></td></tr>
 </dl>
 
 <p>Implementado por <a class="el" href="classCntrServicosProjetos.html#a6f40da994c107b2ebaa071b868e9bfca">CntrServicosProjetos</a>.</p>
+
+</div>
+</div>
+<a id="a65593fc934a8b005fda46a926f117710" name="a65593fc934a8b005fda46a926f117710"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65593fc934a8b005fda46a926f117710">&#9670;&#160;</a></span>lerGestor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool IServicosProjetos::lerGestor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>projeto</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classEmail.html">Email</a> *&#160;</td>
+          <td class="paramname"><em>gestor</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Le o email do gestor responsavel por um projeto. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">projeto</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do projeto </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">gestor</td><td><a class="el" href="classEmail.html" title="Domínio Email.">Email</a> do gestor </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Valores Retornados</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>Gestor encontrado </td></tr>
+    <tr><td class="paramname">false</td><td><a class="el" href="classProjeto.html" title="Entidade Projeto.">Projeto</a> nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementado por <a class="el" href="classCntrServicosProjetos.html#ae403d12029732a408bdc09d4ad6e84db">CntrServicosProjetos</a>.</p>
 
 </div>
 </div>

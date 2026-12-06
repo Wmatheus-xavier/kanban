@@ -84,6 +84,9 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membros Públicos</h2></td></tr>
+<tr class="memitem:a791c7deb8c43acf57ad87e90c0f7e8e5" id="r_a791c7deb8c43acf57ad87e90c0f7e8e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classContainerQuadros.html#a791c7deb8c43acf57ad87e90c0f7e8e5">setObservador</a> (function&lt; void()&gt; observador)</td></tr>
+<tr class="memdesc:a791c7deb8c43acf57ad87e90c0f7e8e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido.  <br /></td></tr>
+<tr class="separator:a791c7deb8c43acf57ad87e90c0f7e8e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad9e54dae17b380e8e86bff24c4375597" id="r_ad9e54dae17b380e8e86bff24c4375597"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classContainerQuadros.html#ad9e54dae17b380e8e86bff24c4375597">incluir</a> (const <a class="el" href="classQuadro.html">Quadro</a> &amp;quadro, const <a class="el" href="classIdentificador.html">Identificador</a> &amp;projeto)</td></tr>
 <tr class="memdesc:ad9e54dae17b380e8e86bff24c4375597"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inclui um quadro associando-o a um projeto.  <br /></td></tr>
 <tr class="separator:ad9e54dae17b380e8e86bff24c4375597"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -108,6 +111,9 @@ Membros Públicos</h2></td></tr>
 <tr class="memitem:ac4e5fcb07e6b5e4c5c3d8347b6eff08f" id="r_ac4e5fcb07e6b5e4c5c3d8347b6eff08f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classContainerQuadros.html#ac4e5fcb07e6b5e4c5c3d8347b6eff08f">projetoTemQuadros</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;projeto) const</td></tr>
 <tr class="memdesc:ac4e5fcb07e6b5e4c5c3d8347b6eff08f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se um projeto tem ao menos um quadro vinculado.  <br /></td></tr>
 <tr class="separator:ac4e5fcb07e6b5e4c5c3d8347b6eff08f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d9a0ed742d316207f0002d3394ef465" id="r_a9d9a0ed742d316207f0002d3394ef465"><td class="memItemLeft" align="right" valign="top">list&lt; <a class="el" href="classIdentificador.html">Identificador</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classContainerQuadros.html#a9d9a0ed742d316207f0002d3394ef465">listarPorProjeto</a> (const <a class="el" href="classIdentificador.html">Identificador</a> &amp;projeto) const</td></tr>
+<tr class="memdesc:a9d9a0ed742d316207f0002d3394ef465"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna os identificadores dos quadros de um projeto.  <br /></td></tr>
+<tr class="separator:a9d9a0ed742d316207f0002d3394ef465"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
 <div class="textblock"><p>Repositorio de quadros em memoria. </p>
@@ -240,6 +246,33 @@ Membros Públicos</h2></td></tr>
 
 <p>Retorna a lista de identificadores de todos os quadros cadastrados. </p>
 <dl class="section return"><dt>Retorna</dt><dd>list&lt;Identificador&gt; em ordem alfanumerica </dd></dl>
+
+</div>
+</div>
+<a id="a9d9a0ed742d316207f0002d3394ef465" name="a9d9a0ed742d316207f0002d3394ef465"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d9a0ed742d316207f0002d3394ef465">&#9670;&#160;</a></span>listarPorProjeto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">list&lt; <a class="el" href="classIdentificador.html">Identificador</a> &gt; ContainerQuadros::listarPorProjeto </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIdentificador.html">Identificador</a> &amp;&#160;</td>
+          <td class="paramname"><em>projeto</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna os identificadores dos quadros de um projeto. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projeto</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> do projeto </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>list&lt;Identificador&gt; em ordem alfanumerica (vazia se nao ha quadros) </dd></dl>
 
 </div>
 </div>
@@ -381,6 +414,40 @@ Membros Públicos</h2></td></tr>
   <table class="retval">
     <tr><td class="paramname">true</td><td>Removido com sucesso </td></tr>
     <tr><td class="paramname">false</td><td><a class="el" href="classIdentificador.html" title="Domínio Identificador.">Identificador</a> nao encontrado </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a791c7deb8c43acf57ad87e90c0f7e8e5" name="a791c7deb8c43acf57ad87e90c0f7e8e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a791c7deb8c43acf57ad87e90c0f7e8e5">&#9670;&#160;</a></span>setObservador()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ContainerQuadros::setObservador </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void()&gt;&#160;</td>
+          <td class="paramname"><em>observador</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">observador</td><td>Funcao sem argumentos (vazia desativa a notificacao) </td></tr>
   </table>
   </dd>
 </dl>

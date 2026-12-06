@@ -1,0 +1,467 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kanban: Código-Fonte de apresentacao/componentes.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Kanban
+   </div>
+   <div id="projectbrief">Sistema de apoio a gestao de projetos com o metodo Kanban</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_78015d4a88d21dcbe8c670230b613833.html">apresentacao</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">componentes.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="componentes_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef KANBAN_APRESENTACAO_COMPONENTES_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define KANBAN_APRESENTACAO_COMPONENTES_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;sstream&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;ftxui/dom/elements.hpp&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="tema_8h.html">apresentacao/tema.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="dominios_8h.html">dominio/dominios.h</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="entidades_8h.html">entidades/entidades.h</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="utilitarios_8h.html">utilitarios/utilitarios.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">using namespace </span>std;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7">   27</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7">TipoMensagem</a> {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a5a91965e53cfa26599aa94edccd63a34">NENHUMA</a>, </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a4c131985d84d7dd5b652ff8e84bfa333">SUCESSO</a>, </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7af3a0ef5c251305360eb46cb79f2ff48c">AVISO</a>,   </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a575b02432ca24ea0507bb14a34f21e66">ERRO</a>     </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>};</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">// ---------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">// Validacao via Dominios (retorna string vazia se valido, ou erro pt-BR)</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">// ---------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="componentes_8h.html#ac9d29697f3b8cd34f1a2803a8b255847">   43</a></span><span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="componentes_8h.html#ac9d29697f3b8cd34f1a2803a8b255847">validarIdentificadorCampo</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; valor) {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <a class="code hl_class" href="classIdentificador.html">Identificador</a> id;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordtype">id</span>.<a class="code hl_function" href="classIdentificador.html#a2d63ead0e0d6fa7df57bcada3edbae00">setValor</a>(valor);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> invalid_argument&amp;) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;ID invalido. Use 3 letras e 3 numeros (ex.: ABC123).&quot;</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}</div>
+</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="componentes_8h.html#a6323dfd66838c26eca12fbd130b38162">   58</a></span><span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="componentes_8h.html#a6323dfd66838c26eca12fbd130b38162">validarNomeCampo</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; valor) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <a class="code hl_class" href="classNome.html">Nome</a> n;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        n.<a class="code hl_function" href="classNome.html#a8f977942aba7072d114d086849260251">setNome</a>(valor);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> invalid_argument&amp;) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;Nome: 1 a 15 letras, sem acentos nem numeros.&quot;</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    }</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>}</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="}">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="componentes_8h.html#a1ff2069e55395fea00d00ac3ea119a86">   73</a></span><span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="componentes_8h.html#a1ff2069e55395fea00d00ac3ea119a86">validarTextoCampo</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; valor) {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <a class="code hl_class" href="classTexto.html">Texto</a> t;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        t.<a class="code hl_function" href="classTexto.html#a048804cec769c0d3becc7bc56224cab6">setValor</a>(valor);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> invalid_argument&amp;) {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;Texto: 1 a 30 caracteres, inicie com maiuscula e termine com &#39;.&#39;.&quot;</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>}</div>
+</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="componentes_8h.html#aeb6b826d7fad3c8093dd6dfd24d7af6b">   88</a></span><span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="componentes_8h.html#aeb6b826d7fad3c8093dd6dfd24d7af6b">validarTimestampCampo</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; valor) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <a class="code hl_class" href="classTimestamp.html">Timestamp</a> ts;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        ts.<a class="code hl_function" href="classTimestamp.html#ab1f776a4688e3416ea2e54b7bf9f1054">setValor</a>(valor);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> invalid_argument&amp;) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;Data invalida. Use DD-MES-AAAA-HH:MM (ex.: 05-MAR-2026-08:00).&quot;</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>}</div>
+</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="foldopen" id="foldopen00103" data-start="{" data-end="}">
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="componentes_8h.html#a789a8ec3a43850f5f5ff2ea34c54b259">  103</a></span><span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="componentes_8h.html#a789a8ec3a43850f5f5ff2ea34c54b259">validarLimiteCampo</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; valor) {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">if</span> (valor.empty()) {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;Limite deve ser de 1 a 25.&quot;</span>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordflow">for</span> (<span class="keywordtype">char</span> c : valor) {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordflow">if</span> (c &lt; <span class="charliteral">&#39;0&#39;</span> || c &gt; <span class="charliteral">&#39;9&#39;</span>) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            <span class="keywordflow">return</span> <span class="stringliteral">&quot;Limite deve ser de 1 a 25.&quot;</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keywordtype">int</span> n = stoi(valor);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <a class="code hl_class" href="classLimite.html">Limite</a> l;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        l.<a class="code hl_function" href="classLimite.html#a3e6880dfddcb4b70462da70635b74694">setLimite</a>(n);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> exception&amp;) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;Limite deve ser de 1 a 25.&quot;</span>;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    }</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}</div>
+</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="foldopen" id="foldopen00127" data-start="{" data-end="}">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="componentes_8h.html#a5bdafe191719f1e6693fff386e5a633f">  127</a></span><span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="componentes_8h.html#a5bdafe191719f1e6693fff386e5a633f">validarEmailCampo</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; valor) {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <a class="code hl_class" href="classEmail.html">Email</a> e;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        e.<a class="code hl_function" href="classEmail.html#af212f6983e0b7a58350a047cccfb142f">setEmail</a>(valor);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> invalid_argument&amp;) {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;E-mail: letras minusculas, numeros, ponto e hifen (ex.: ana@ex.com).&quot;</span>;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>}</div>
+</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="foldopen" id="foldopen00142" data-start="{" data-end="}">
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="componentes_8h.html#af56f190a96b35c3da28e0b3996c2152a">  142</a></span><span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="componentes_8h.html#af56f190a96b35c3da28e0b3996c2152a">validarSenhaCampo</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; valor) {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <a class="code hl_class" href="classSenha.html">Senha</a> s;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        s.<a class="code hl_function" href="classSenha.html#ab29b4eb94108a0fca7d0da8b385d38fb">setSenha</a>(valor);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> invalid_argument&amp;) {</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;Senha: 5 caracteres, com ao menos 1 letra e 1 numero.&quot;</span>;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>}</div>
+</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="comment">// ---------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment">// Componentes visuais FTXUI</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="comment">// ---------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="foldopen" id="foldopen00164" data-start="{" data-end="}">
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="componentes_8h.html#a7af1d6884b1693c6191e8466a920550a">  164</a></span><span class="keyword">inline</span> ftxui::Element <a class="code hl_function" href="componentes_8h.html#a7af1d6884b1693c6191e8466a920550a">renderCabecalho</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; breadcrumb,</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                                      <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; email,</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>                                      <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; papel,</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>                                      <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; t) {</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keyword">using namespace </span>ftxui;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keyword">auto</span> esq = text(<span class="stringliteral">&quot; &quot;</span> + breadcrumb) | bold | color(t.<a class="code hl_variable" href="structTema.html#ac453c1f5a7665f09ef05b399ccb44847">texto</a>);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keywordflow">if</span> (email.empty()) {</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <span class="keywordflow">return</span> hbox({esq, filler()}) | bgcolor(t.<a class="code hl_variable" href="structTema.html#ac6a4bca8d7d021e5862e933125162c2c">fundo</a>);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    }</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="keyword">auto</span> corPapel = (papel == <span class="stringliteral">&quot;GESTOR&quot;</span>) ? t.<a class="code hl_variable" href="structTema.html#a4b07c1bd0f48e248ea0dcda86e844d93">foco</a> : t.<a class="code hl_variable" href="structTema.html#a353c3801c7315175d9e4d95d4a804146">textoSuave</a>;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keyword">auto</span> dir = text(<span class="stringliteral">&quot;@&quot;</span> + email + <span class="stringliteral">&quot; &quot;</span> + t.<a class="code hl_variable" href="structTema.html#a55d68948220c237c436e88e10e99ab17">symSep</a> + <span class="stringliteral">&quot; &quot;</span> + papel + <span class="stringliteral">&quot; &quot;</span>) | color(corPapel);</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keywordflow">return</span> hbox({esq, filler(), dir}) | bgcolor(t.<a class="code hl_variable" href="structTema.html#ac6a4bca8d7d021e5862e933125162c2c">fundo</a>);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>}</div>
+</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span> </div>
+<div class="foldopen" id="foldopen00185" data-start="{" data-end="}">
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno"><a class="line" href="componentes_8h.html#a4ebe843ed015e3ea0e7b0c84463bead6">  185</a></span><span class="keyword">inline</span> ftxui::Element <a class="code hl_function" href="componentes_8h.html#a4ebe843ed015e3ea0e7b0c84463bead6">renderBarraMensagem</a>(<a class="code hl_enumeration" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7">TipoMensagem</a> tipo,</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>                                          <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; texto,</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                                          <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; t) {</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keyword">using namespace </span>ftxui;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keywordflow">if</span> (tipo == <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a5a91965e53cfa26599aa94edccd63a34">TipoMensagem::NENHUMA</a> || texto.empty()) {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        <span class="keywordflow">return</span> text(<span class="stringliteral">&quot; &quot;</span>);</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    }</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keywordtype">string</span> icone = <span class="stringliteral">&quot;&quot;</span>;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    Color cor = t.<a class="code hl_variable" href="structTema.html#ac453c1f5a7665f09ef05b399ccb44847">texto</a>;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keywordflow">if</span> (tipo == <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a4c131985d84d7dd5b652ff8e84bfa333">TipoMensagem::SUCESSO</a>) {</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        icone = t.<a class="code hl_variable" href="structTema.html#ab1ad2114ad75278bad4c057f8a3440ba">symOk</a> + <span class="stringliteral">&quot; &quot;</span>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        cor = t.<a class="code hl_variable" href="structTema.html#a3c2190103755266f02420070223a9269">sucesso</a>;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (tipo == <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7af3a0ef5c251305360eb46cb79f2ff48c">TipoMensagem::AVISO</a>) {</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        icone = t.<a class="code hl_variable" href="structTema.html#a3140df30af96c25d6fddc26082c10763">symAviso</a> + <span class="stringliteral">&quot; &quot;</span>;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        cor = t.<a class="code hl_variable" href="structTema.html#a146379881c7da7bbe4ec104e065e8c2f">aviso</a>;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (tipo == <a class="code hl_enumvalue" href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a575b02432ca24ea0507bb14a34f21e66">TipoMensagem::ERRO</a>) {</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        icone = t.<a class="code hl_variable" href="structTema.html#a972e09df65c7f3440711471fa76693f5">symErro</a> + <span class="stringliteral">&quot; &quot;</span>;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        cor = t.<a class="code hl_variable" href="structTema.html#aece131658a954be57ee08d880ccc38d7">erro</a>;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    }</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordflow">return</span> text(<span class="stringliteral">&quot; &quot;</span> + icone + texto) | color(cor) | bold;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>}</div>
+</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="foldopen" id="foldopen00213" data-start="{" data-end="}">
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno"><a class="line" href="componentes_8h.html#a8c8618b3b8dea2e2a7c34285881db167">  213</a></span><span class="keyword">inline</span> ftxui::Element <a class="code hl_function" href="componentes_8h.html#a8c8618b3b8dea2e2a7c34285881db167">renderRodape</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; atalhos, <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; t) {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keyword">using namespace </span>ftxui;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordflow">return</span> text(<span class="stringliteral">&quot; &quot;</span> + atalhos) | color(t.<a class="code hl_variable" href="structTema.html#a353c3801c7315175d9e4d95d4a804146">textoSuave</a>);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>}</div>
+</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="foldopen" id="foldopen00225" data-start="{" data-end="}">
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno"><a class="line" href="componentes_8h.html#a9ab5c6684649b6ba42b8292392407247">  225</a></span><span class="keyword">inline</span> ftxui::Element <a class="code hl_function" href="componentes_8h.html#a9ab5c6684649b6ba42b8292392407247">renderBarraWip</a>(<span class="keywordtype">int</span> wip, <span class="keywordtype">int</span> limite, <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; t) {</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <span class="keyword">using namespace </span>ftxui;</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keywordtype">string</span> barra;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordtype">int</span> totalBlocos = (limite &gt; 0 &amp;&amp; limite &lt;= 10) ? limite : 5;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="keywordtype">int</span> cheios = 0;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    <span class="keywordflow">if</span> (limite &gt; 0) {</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        cheios = (wip * totalBlocos + limite - 1) / limite;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="keywordflow">if</span> (cheios &gt; totalBlocos) cheios = totalBlocos;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        <span class="keywordflow">if</span> (wip == 0) cheios = 0;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; totalBlocos; ++i) {</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        barra += (i &lt; cheios) ? t.<a class="code hl_variable" href="structTema.html#a3926c9f054fad12512a2ac26f08b3545">symWipCheio</a> : t.<a class="code hl_variable" href="structTema.html#a22228e6532c7685cb8bf91486ca2c79e">symWipVazio</a>;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    }</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordtype">string</span> rotulo = <span class="stringliteral">&quot;WIP &quot;</span> + barra + <span class="stringliteral">&quot; &quot;</span> + to_string(wip) + <span class="stringliteral">&quot;/&quot;</span> + to_string(limite);</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    Color cor = (wip &gt;= limite) ? t.<a class="code hl_variable" href="structTema.html#a146379881c7da7bbe4ec104e065e8c2f">aviso</a> : t.<a class="code hl_variable" href="structTema.html#a353c3801c7315175d9e4d95d4a804146">textoSuave</a>;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keywordflow">return</span> text(rotulo) | color(cor);</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>}</div>
+</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
+<div class="foldopen" id="foldopen00248" data-start="{" data-end="}">
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno"><a class="line" href="componentes_8h.html#a905040e85668729cf8b1429b31beca1e">  248</a></span><span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="componentes_8h.html#a905040e85668729cf8b1429b31beca1e">badgeTamanho</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; tamanho) {</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keywordflow">if</span> (tamanho == <span class="stringliteral">&quot;GRANDE&quot;</span>) <span class="keywordflow">return</span> <span class="stringliteral">&quot;[G]&quot;</span>;</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keywordflow">if</span> (tamanho == <span class="stringliteral">&quot;MEDIO&quot;</span>) <span class="keywordflow">return</span> <span class="stringliteral">&quot;[M]&quot;</span>;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;[P]&quot;</span>;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>}</div>
+</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span> </div>
+<div class="foldopen" id="foldopen00266" data-start="{" data-end="}">
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno"><a class="line" href="componentes_8h.html#a300c5bc76c1bd828049469e47d4dc3b8">  266</a></span><span class="keyword">inline</span> ftxui::Element <a class="code hl_function" href="componentes_8h.html#a300c5bc76c1bd828049469e47d4dc3b8">renderCartao</a>(<span class="keyword">const</span> <a class="code hl_class" href="classCartaoDeAtividade.html">CartaoDeAtividade</a>&amp; cartao,</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>                                   <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; emailDev,</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>                                   <span class="keywordtype">bool</span> selecionado,</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>                                   <span class="keywordtype">bool</span> colFocada,</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>                                   <span class="keywordtype">double</span> cicloMin,</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>                                   <span class="keywordtype">bool</span> temCiclo,</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>                                   <span class="keywordtype">bool</span> compacto,</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>                                   <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; t) {</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keyword">using namespace </span>ftxui;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    <span class="keywordtype">string</span> prio = cartao.<a class="code hl_function" href="classCartaoDeAtividade.html#a7f96f33a72b5e354277574d1b873b268">getPrioridade</a>().<a class="code hl_function" href="classPrioridade.html#ade0ac92c3d4cbda5906602546f6c3500">getPrioridade</a>();</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    <span class="keywordtype">string</span> symPrio = t.<a class="code hl_variable" href="structTema.html#a70df93265d13114b37f5d95663e1ff98">symPrioBaixa</a>;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    Color corPrio = t.<a class="code hl_variable" href="structTema.html#aaa952c172864b64716202009bca05b97">prioBaixa</a>;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keywordflow">if</span> (prio == <span class="stringliteral">&quot;ALTA&quot;</span>) {</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        symPrio = t.<a class="code hl_variable" href="structTema.html#a198815834fa982fd58a1bd0e6c61fa23">symPrioAlta</a>;</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        corPrio = t.<a class="code hl_variable" href="structTema.html#a817283f8eb7776e45c052848e0769e90">prioAlta</a>;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (prio == <span class="stringliteral">&quot;MEDIA&quot;</span>) {</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        symPrio = t.<a class="code hl_variable" href="structTema.html#a3bbe79fb0bb66fe0a58ead222a62980a">symPrioMedia</a>;</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        corPrio = t.<a class="code hl_variable" href="structTema.html#a6f381b2ef295bb1668027926e0775adf">prioMedia</a>;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    }</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> </div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keywordtype">string</span> tam = <a class="code hl_function" href="componentes_8h.html#a905040e85668729cf8b1429b31beca1e">badgeTamanho</a>(cartao.<a class="code hl_function" href="classCartaoDeAtividade.html#ac1f9ee308f794368e5e117db9e9713cd">getTamanho</a>().<a class="code hl_function" href="classTamanho.html#a73badc7bf0b7876e2647900351bc5262">getTamanho</a>());</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keywordtype">string</span> prefixo = (selecionado &amp;&amp; colFocada) ? (t.<a class="code hl_variable" href="structTema.html#a998703f603592714ac18a006a0007941">symSel</a> + <span class="stringliteral">&quot; &quot;</span>) : <span class="stringliteral">&quot;  &quot;</span>;</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    <span class="keyword">auto</span> linha1 = hbox({</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        text(prefixo + symPrio + <span class="stringliteral">&quot; &quot;</span> + prio) | color(corPrio) | bold,</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        filler(),</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        text(tam + <span class="stringliteral">&quot; &quot;</span>) | color(t.<a class="code hl_variable" href="structTema.html#a353c3801c7315175d9e4d95d4a804146">textoSuave</a>)</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    });</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="keywordtype">string</span> idStr = cartao.<a class="code hl_function" href="classCartaoDeAtividade.html#a14d14074bb8baf2f0b4135b83e38b5b7">getIdentificador</a>().<a class="code hl_function" href="classIdentificador.html#ab28ad5dfba8ce4aa0e380211775ef53a">getValor</a>();</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    <span class="keywordtype">string</span> nomeStr = cartao.<a class="code hl_function" href="classCartaoDeAtividade.html#a161b6825a8df2c32353a7fa911febe1c">getNome</a>().<a class="code hl_function" href="classNome.html#a1c08f5b9827a1e97a2631196ff99fdef">getNome</a>();</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="keywordtype">string</span> titulo = <a class="code hl_function" href="tema_8h.html#ac8b31cba67e97f48dbe6239c3676dfbc">truncarTexto</a>(idStr + <span class="stringliteral">&quot; &quot;</span> + nomeStr, compacto ? 19 : 22, t);</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keyword">auto</span> linha2 = text(<span class="stringliteral">&quot;  &quot;</span> + titulo) | color(t.<a class="code hl_variable" href="structTema.html#ac453c1f5a7665f09ef05b399ccb44847">texto</a>);</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    <span class="keywordflow">if</span> (selecionado &amp;&amp; colFocada) {</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>        linha2 = linha2 | bold;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    }</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span> </div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    Elements linhas = {linha1, linha2};</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <span class="keywordflow">if</span> (!compacto) {</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>        <span class="keywordtype">string</span> devTxt = <a class="code hl_function" href="tema_8h.html#ac8b31cba67e97f48dbe6239c3676dfbc">truncarTexto</a>(<span class="stringliteral">&quot;@&quot;</span> + emailDev, 18, t);</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>        <span class="keywordflow">if</span> (cartao.<a class="code hl_function" href="classCartaoDeAtividade.html#ad9ea29677242940614513351a6bffceb">getEstado</a>().<a class="code hl_function" href="classEstado.html#aedbb6c1d75f1dbe5d5869d147d14fc20">getEstado</a>() == <span class="stringliteral">&quot;FEITO&quot;</span>) {</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>            linhas.push_back(hbox({</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>                text(<span class="stringliteral">&quot;  &quot;</span> + devTxt) | color(t.<a class="code hl_variable" href="structTema.html#a353c3801c7315175d9e4d95d4a804146">textoSuave</a>),</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>                filler(),</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>                text(t.<a class="code hl_variable" href="structTema.html#ab1ad2114ad75278bad4c057f8a3440ba">symOk</a> + <span class="stringliteral">&quot; &quot;</span>) | color(t.<a class="code hl_variable" href="structTema.html#a3c2190103755266f02420070223a9269">sucesso</a>)</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>            }));</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>            linhas.push_back(text(<span class="stringliteral">&quot;  &quot;</span> + devTxt) | color(t.<a class="code hl_variable" href="structTema.html#a353c3801c7315175d9e4d95d4a804146">textoSuave</a>));</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>        }</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    }</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    <span class="keywordflow">if</span> (cartao.<a class="code hl_function" href="classCartaoDeAtividade.html#ad9ea29677242940614513351a6bffceb">getEstado</a>().<a class="code hl_function" href="classEstado.html#aedbb6c1d75f1dbe5d5869d147d14fc20">getEstado</a>() == <span class="stringliteral">&quot;FEITO&quot;</span> &amp;&amp; temCiclo) {</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        <span class="keywordtype">long</span> minArred = <span class="keyword">static_cast&lt;</span><span class="keywordtype">long</span><span class="keyword">&gt;</span>(llround(cicloMin));</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        linhas.push_back(text(<span class="stringliteral">&quot;  &quot;</span> + t.<a class="code hl_variable" href="structTema.html#a5520f14904c8f7c7a831ff27d6254eb7">symTempo</a> + <span class="stringliteral">&quot; ciclo &quot;</span> + to_string(minArred) + <span class="stringliteral">&quot; min&quot;</span>) |</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>                         color(t.<a class="code hl_variable" href="structTema.html#a353c3801c7315175d9e4d95d4a804146">textoSuave</a>));</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    }</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> </div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <span class="keyword">auto</span> conteudo = vbox(std::move(linhas));</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    <span class="keywordflow">if</span> (selecionado &amp;&amp; colFocada) {</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>        conteudo = conteudo | bgcolor(t.<a class="code hl_variable" href="structTema.html#a23e5a295667f3bd5ca06c78578c4b4eb">selecionadoFundo</a>);</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    }</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span> </div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    Color corBorda = (selecionado &amp;&amp; colFocada) ? t.<a class="code hl_variable" href="structTema.html#a4b07c1bd0f48e248ea0dcda86e844d93">foco</a> : corPrio;</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="tema_8h.html#a0f3894c6ee05cbeb5c4b49b8db8a8d11">bordaPadrao</a>(conteudo, t) | color(corBorda);</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>}</div>
+</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
+<div class="foldopen" id="foldopen00343" data-start="{" data-end="}">
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno"><a class="line" href="componentes_8h.html#ac3acf1df393bcb71b0041d85e1e163fd">  343</a></span><span class="keyword">inline</span> ftxui::Element <a class="code hl_function" href="componentes_8h.html#ac3acf1df393bcb71b0041d85e1e163fd">renderCampoForm</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; rotulo,</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>                                      ftxui::Element campo,</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>                                      <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; dica,</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>                                      <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; erroCampo,</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>                                      <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; t) {</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <span class="keyword">using namespace </span>ftxui;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    Elements bloco;</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    bloco.push_back(hbox({</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        text(rotulo) | size(WIDTH, EQUAL, 14) | color(t.<a class="code hl_variable" href="structTema.html#ac453c1f5a7665f09ef05b399ccb44847">texto</a>),</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        campo | flex</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    }));</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    <span class="keywordflow">if</span> (!erroCampo.empty()) {</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        bloco.push_back(text(<span class="stringliteral">&quot;  &quot;</span> + t.<a class="code hl_variable" href="structTema.html#a972e09df65c7f3440711471fa76693f5">symErro</a> + <span class="stringliteral">&quot; &quot;</span> + erroCampo) | color(t.<a class="code hl_variable" href="structTema.html#aece131658a954be57ee08d880ccc38d7">erro</a>));</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (!dica.empty()) {</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        bloco.push_back(text(<span class="stringliteral">&quot;  &quot;</span> + dica) | color(t.<a class="code hl_variable" href="structTema.html#a353c3801c7315175d9e4d95d4a804146">textoSuave</a>));</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    }</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    <span class="keywordflow">return</span> vbox(std::move(bloco));</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>}</div>
+</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span> </div>
+<div class="foldopen" id="foldopen00369" data-start="{" data-end="}">
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno"><a class="line" href="componentes_8h.html#ab8bac3dbde02dda2c179b7457dbfd8b4">  369</a></span><span class="keyword">inline</span> <span class="keywordtype">string</span> <a class="code hl_function" href="componentes_8h.html#ab8bac3dbde02dda2c179b7457dbfd8b4">formatarMinutos</a>(<span class="keywordtype">bool</span> valido, <span class="keywordtype">double</span> minutos, <span class="keyword">const</span> <a class="code hl_struct" href="structTema.html">Tema</a>&amp; t) {</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    <span class="keywordflow">if</span> (!valido) <span class="keywordflow">return</span> t.<a class="code hl_variable" href="structTema.html#ad68f9981a644568aaea0b1343485557c">symTraco</a>;</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    <span class="keywordtype">long</span> m = <span class="keyword">static_cast&lt;</span><span class="keywordtype">long</span><span class="keyword">&gt;</span>(llround(minutos));</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    <span class="keywordflow">return</span> to_string(m) + <span class="stringliteral">&quot; min&quot;</span>;</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>}</div>
+</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span> </div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span><span class="preprocessor">#endif </span><span class="comment">// KANBAN_APRESENTACAO_COMPONENTES_H</span></div>
+<div class="ttc" id="aclassCartaoDeAtividade_html"><div class="ttname"><a href="classCartaoDeAtividade.html">CartaoDeAtividade</a></div><div class="ttdoc">Entidade Cartão de Atividade.</div><div class="ttdef"><b>Definição</b> entidades.h:155</div></div>
+<div class="ttc" id="aclassCartaoDeAtividade_html_a14d14074bb8baf2f0b4135b83e38b5b7"><div class="ttname"><a href="classCartaoDeAtividade.html#a14d14074bb8baf2f0b4135b83e38b5b7">CartaoDeAtividade::getIdentificador</a></div><div class="ttdeci">Identificador getIdentificador() const</div><div class="ttdoc">Obtém o identificador do cartão.</div><div class="ttdef"><b>Definição</b> entidades.cpp:93</div></div>
+<div class="ttc" id="aclassCartaoDeAtividade_html_a161b6825a8df2c32353a7fa911febe1c"><div class="ttname"><a href="classCartaoDeAtividade.html#a161b6825a8df2c32353a7fa911febe1c">CartaoDeAtividade::getNome</a></div><div class="ttdeci">Nome getNome() const</div><div class="ttdoc">Obtém o nome do cartão.</div><div class="ttdef"><b>Definição</b> entidades.cpp:101</div></div>
+<div class="ttc" id="aclassCartaoDeAtividade_html_a7f96f33a72b5e354277574d1b873b268"><div class="ttname"><a href="classCartaoDeAtividade.html#a7f96f33a72b5e354277574d1b873b268">CartaoDeAtividade::getPrioridade</a></div><div class="ttdeci">Prioridade getPrioridade() const</div><div class="ttdoc">Obtém a prioridade do cartão.</div><div class="ttdef"><b>Definição</b> entidades.cpp:117</div></div>
+<div class="ttc" id="aclassCartaoDeAtividade_html_ac1f9ee308f794368e5e117db9e9713cd"><div class="ttname"><a href="classCartaoDeAtividade.html#ac1f9ee308f794368e5e117db9e9713cd">CartaoDeAtividade::getTamanho</a></div><div class="ttdeci">Tamanho getTamanho() const</div><div class="ttdoc">Obtém o tamanho do cartão.</div><div class="ttdef"><b>Definição</b> entidades.cpp:133</div></div>
+<div class="ttc" id="aclassCartaoDeAtividade_html_ad9ea29677242940614513351a6bffceb"><div class="ttname"><a href="classCartaoDeAtividade.html#ad9ea29677242940614513351a6bffceb">CartaoDeAtividade::getEstado</a></div><div class="ttdeci">Estado getEstado() const</div><div class="ttdoc">Obtém o estado do cartão.</div><div class="ttdef"><b>Definição</b> entidades.cpp:125</div></div>
+<div class="ttc" id="aclassEmail_html"><div class="ttname"><a href="classEmail.html">Email</a></div><div class="ttdoc">Domínio Email.</div><div class="ttdef"><b>Definição</b> dominios.h:219</div></div>
+<div class="ttc" id="aclassEmail_html_af212f6983e0b7a58350a047cccfb142f"><div class="ttname"><a href="classEmail.html#af212f6983e0b7a58350a047cccfb142f">Email::setEmail</a></div><div class="ttdeci">void setEmail(const string &amp;email)</div><div class="ttdoc">Define o valor do email.</div><div class="ttdef"><b>Definição</b> dominios.cpp:339</div></div>
+<div class="ttc" id="aclassEstado_html_aedbb6c1d75f1dbe5d5869d147d14fc20"><div class="ttname"><a href="classEstado.html#aedbb6c1d75f1dbe5d5869d147d14fc20">Estado::getEstado</a></div><div class="ttdeci">string getEstado() const</div><div class="ttdoc">Obtém o valor do estado.</div><div class="ttdef"><b>Definição</b> dominios.cpp:254</div></div>
+<div class="ttc" id="aclassIdentificador_html"><div class="ttname"><a href="classIdentificador.html">Identificador</a></div><div class="ttdoc">Domínio Identificador.</div><div class="ttdef"><b>Definição</b> dominios.h:20</div></div>
+<div class="ttc" id="aclassIdentificador_html_a2d63ead0e0d6fa7df57bcada3edbae00"><div class="ttname"><a href="classIdentificador.html#a2d63ead0e0d6fa7df57bcada3edbae00">Identificador::setValor</a></div><div class="ttdeci">void setValor(const string &amp;v)</div><div class="ttdoc">Define o valor do identificador.</div><div class="ttdef"><b>Definição</b> dominios.cpp:33</div></div>
+<div class="ttc" id="aclassIdentificador_html_ab28ad5dfba8ce4aa0e380211775ef53a"><div class="ttname"><a href="classIdentificador.html#ab28ad5dfba8ce4aa0e380211775ef53a">Identificador::getValor</a></div><div class="ttdeci">string getValor() const</div><div class="ttdoc">Obtém o valor do identificador.</div><div class="ttdef"><b>Definição</b> dominios.cpp:38</div></div>
+<div class="ttc" id="aclassLimite_html"><div class="ttname"><a href="classLimite.html">Limite</a></div><div class="ttdoc">Domínio Limite.</div><div class="ttdef"><b>Definição</b> dominios.h:118</div></div>
+<div class="ttc" id="aclassLimite_html_a3e6880dfddcb4b70462da70635b74694"><div class="ttname"><a href="classLimite.html#a3e6880dfddcb4b70462da70635b74694">Limite::setLimite</a></div><div class="ttdeci">void setLimite(int valor)</div><div class="ttdoc">Define o valor do limite.</div><div class="ttdef"><b>Definição</b> dominios.cpp:171</div></div>
+<div class="ttc" id="aclassNome_html"><div class="ttname"><a href="classNome.html">Nome</a></div><div class="ttdoc">Domínio Nome.</div><div class="ttdef"><b>Definição</b> dominios.h:44</div></div>
+<div class="ttc" id="aclassNome_html_a1c08f5b9827a1e97a2631196ff99fdef"><div class="ttname"><a href="classNome.html#a1c08f5b9827a1e97a2631196ff99fdef">Nome::getNome</a></div><div class="ttdeci">string getNome() const</div><div class="ttdoc">Obtém o valor do nome.</div><div class="ttdef"><b>Definição</b> dominios.cpp:210</div></div>
+<div class="ttc" id="aclassNome_html_a8f977942aba7072d114d086849260251"><div class="ttname"><a href="classNome.html#a8f977942aba7072d114d086849260251">Nome::setNome</a></div><div class="ttdeci">void setNome(const string &amp;nome)</div><div class="ttdoc">Define o valor do nome.</div><div class="ttdef"><b>Definição</b> dominios.cpp:205</div></div>
+<div class="ttc" id="aclassPrioridade_html_ade0ac92c3d4cbda5906602546f6c3500"><div class="ttname"><a href="classPrioridade.html#ade0ac92c3d4cbda5906602546f6c3500">Prioridade::getPrioridade</a></div><div class="ttdeci">string getPrioridade() const</div><div class="ttdoc">Obtém o valor da prioridade.</div><div class="ttdef"><b>Definição</b> dominios.cpp:232</div></div>
+<div class="ttc" id="aclassSenha_html"><div class="ttname"><a href="classSenha.html">Senha</a></div><div class="ttdoc">Domínio Senha.</div><div class="ttdef"><b>Definição</b> dominios.h:243</div></div>
+<div class="ttc" id="aclassSenha_html_ab29b4eb94108a0fca7d0da8b385d38fb"><div class="ttname"><a href="classSenha.html#ab29b4eb94108a0fca7d0da8b385d38fb">Senha::setSenha</a></div><div class="ttdeci">void setSenha(const string &amp;senha)</div><div class="ttdoc">Define o valor da senha.</div><div class="ttdef"><b>Definição</b> dominios.cpp:373</div></div>
+<div class="ttc" id="aclassTamanho_html_a73badc7bf0b7876e2647900351bc5262"><div class="ttname"><a href="classTamanho.html#a73badc7bf0b7876e2647900351bc5262">Tamanho::getTamanho</a></div><div class="ttdeci">string getTamanho() const</div><div class="ttdoc">Obtém o tamanho.</div><div class="ttdef"><b>Definição</b> dominios.cpp:276</div></div>
+<div class="ttc" id="aclassTexto_html"><div class="ttname"><a href="classTexto.html">Texto</a></div><div class="ttdoc">Domínio Texto.</div><div class="ttdef"><b>Definição</b> dominios.h:70</div></div>
+<div class="ttc" id="aclassTexto_html_a048804cec769c0d3becc7bc56224cab6"><div class="ttname"><a href="classTexto.html#a048804cec769c0d3becc7bc56224cab6">Texto::setValor</a></div><div class="ttdeci">void setValor(const string &amp;v)</div><div class="ttdoc">Define o valor do texto.</div><div class="ttdef"><b>Definição</b> dominios.cpp:72</div></div>
+<div class="ttc" id="aclassTimestamp_html"><div class="ttname"><a href="classTimestamp.html">Timestamp</a></div><div class="ttdoc">Domínio Timestamp.</div><div class="ttdef"><b>Definição</b> dominios.h:94</div></div>
+<div class="ttc" id="aclassTimestamp_html_ab1f776a4688e3416ea2e54b7bf9f1054"><div class="ttname"><a href="classTimestamp.html#ab1f776a4688e3416ea2e54b7bf9f1054">Timestamp::setValor</a></div><div class="ttdeci">void setValor(const string &amp;v)</div><div class="ttdoc">Define o valor do timestamp.</div><div class="ttdef"><b>Definição</b> dominios.cpp:152</div></div>
+<div class="ttc" id="acomponentes_8h_html_a180a7c5d1fe8e5e3471b203220e751c7"><div class="ttname"><a href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7">TipoMensagem</a></div><div class="ttdeci">TipoMensagem</div><div class="ttdoc">Tipo da mensagem exibida na barra de status inferior.</div><div class="ttdef"><b>Definição</b> componentes.h:27</div></div>
+<div class="ttc" id="acomponentes_8h_html_a180a7c5d1fe8e5e3471b203220e751c7a4c131985d84d7dd5b652ff8e84bfa333"><div class="ttname"><a href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a4c131985d84d7dd5b652ff8e84bfa333">TipoMensagem::SUCESSO</a></div><div class="ttdeci">@ SUCESSO</div><div class="ttdoc">Operacao concluida (auto-oculta em 4s)</div></div>
+<div class="ttc" id="acomponentes_8h_html_a180a7c5d1fe8e5e3471b203220e751c7a575b02432ca24ea0507bb14a34f21e66"><div class="ttname"><a href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a575b02432ca24ea0507bb14a34f21e66">TipoMensagem::ERRO</a></div><div class="ttdeci">@ ERRO</div><div class="ttdoc">Erro (permanece ate a proxima tecla)</div></div>
+<div class="ttc" id="acomponentes_8h_html_a180a7c5d1fe8e5e3471b203220e751c7a5a91965e53cfa26599aa94edccd63a34"><div class="ttname"><a href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7a5a91965e53cfa26599aa94edccd63a34">TipoMensagem::NENHUMA</a></div><div class="ttdeci">@ NENHUMA</div><div class="ttdoc">Nenhuma mensagem ativa.</div></div>
+<div class="ttc" id="acomponentes_8h_html_a180a7c5d1fe8e5e3471b203220e751c7af3a0ef5c251305360eb46cb79f2ff48c"><div class="ttname"><a href="componentes_8h.html#a180a7c5d1fe8e5e3471b203220e751c7af3a0ef5c251305360eb46cb79f2ff48c">TipoMensagem::AVISO</a></div><div class="ttdeci">@ AVISO</div><div class="ttdoc">Aviso ao usuario (auto-oculta em 6s)</div></div>
+<div class="ttc" id="acomponentes_8h_html_a1ff2069e55395fea00d00ac3ea119a86"><div class="ttname"><a href="componentes_8h.html#a1ff2069e55395fea00d00ac3ea119a86">validarTextoCampo</a></div><div class="ttdeci">string validarTextoCampo(const string &amp;valor)</div><div class="ttdoc">Valida um Texto usando o dominio correspondente.</div><div class="ttdef"><b>Definição</b> componentes.h:73</div></div>
+<div class="ttc" id="acomponentes_8h_html_a300c5bc76c1bd828049469e47d4dc3b8"><div class="ttname"><a href="componentes_8h.html#a300c5bc76c1bd828049469e47d4dc3b8">renderCartao</a></div><div class="ttdeci">ftxui::Element renderCartao(const CartaoDeAtividade &amp;cartao, const string &amp;emailDev, bool selecionado, bool colFocada, double cicloMin, bool temCiclo, bool compacto, const Tema &amp;t)</div><div class="ttdoc">Renderiza um cartao individual dentro de uma coluna do quadro Kanban.</div><div class="ttdef"><b>Definição</b> componentes.h:266</div></div>
+<div class="ttc" id="acomponentes_8h_html_a4ebe843ed015e3ea0e7b0c84463bead6"><div class="ttname"><a href="componentes_8h.html#a4ebe843ed015e3ea0e7b0c84463bead6">renderBarraMensagem</a></div><div class="ttdeci">ftxui::Element renderBarraMensagem(TipoMensagem tipo, const string &amp;texto, const Tema &amp;t)</div><div class="ttdoc">Renderiza a barra de mensagem (1 linha acima do rodape)</div><div class="ttdef"><b>Definição</b> componentes.h:185</div></div>
+<div class="ttc" id="acomponentes_8h_html_a5bdafe191719f1e6693fff386e5a633f"><div class="ttname"><a href="componentes_8h.html#a5bdafe191719f1e6693fff386e5a633f">validarEmailCampo</a></div><div class="ttdeci">string validarEmailCampo(const string &amp;valor)</div><div class="ttdoc">Valida um Email usando o dominio correspondente.</div><div class="ttdef"><b>Definição</b> componentes.h:127</div></div>
+<div class="ttc" id="acomponentes_8h_html_a6323dfd66838c26eca12fbd130b38162"><div class="ttname"><a href="componentes_8h.html#a6323dfd66838c26eca12fbd130b38162">validarNomeCampo</a></div><div class="ttdeci">string validarNomeCampo(const string &amp;valor)</div><div class="ttdoc">Valida um Nome usando o dominio correspondente.</div><div class="ttdef"><b>Definição</b> componentes.h:58</div></div>
+<div class="ttc" id="acomponentes_8h_html_a789a8ec3a43850f5f5ff2ea34c54b259"><div class="ttname"><a href="componentes_8h.html#a789a8ec3a43850f5f5ff2ea34c54b259">validarLimiteCampo</a></div><div class="ttdeci">string validarLimiteCampo(const string &amp;valor)</div><div class="ttdoc">Valida um Limite WIP (1 a 25) usando o dominio correspondente.</div><div class="ttdef"><b>Definição</b> componentes.h:103</div></div>
+<div class="ttc" id="acomponentes_8h_html_a7af1d6884b1693c6191e8466a920550a"><div class="ttname"><a href="componentes_8h.html#a7af1d6884b1693c6191e8466a920550a">renderCabecalho</a></div><div class="ttdeci">ftxui::Element renderCabecalho(const string &amp;breadcrumb, const string &amp;email, const string &amp;papel, const Tema &amp;t)</div><div class="ttdoc">Renderiza o cabecalho superior (1 linha) com breadcrumb e usuario logado.</div><div class="ttdef"><b>Definição</b> componentes.h:164</div></div>
+<div class="ttc" id="acomponentes_8h_html_a8c8618b3b8dea2e2a7c34285881db167"><div class="ttname"><a href="componentes_8h.html#a8c8618b3b8dea2e2a7c34285881db167">renderRodape</a></div><div class="ttdeci">ftxui::Element renderRodape(const string &amp;atalhos, const Tema &amp;t)</div><div class="ttdoc">Renderiza o rodape de atalhos (1 linha)</div><div class="ttdef"><b>Definição</b> componentes.h:213</div></div>
+<div class="ttc" id="acomponentes_8h_html_a905040e85668729cf8b1429b31beca1e"><div class="ttname"><a href="componentes_8h.html#a905040e85668729cf8b1429b31beca1e">badgeTamanho</a></div><div class="ttdeci">string badgeTamanho(const string &amp;tamanho)</div><div class="ttdoc">Retorna sigla de tamanho em formato badge ([G], [M], [P])</div><div class="ttdef"><b>Definição</b> componentes.h:248</div></div>
+<div class="ttc" id="acomponentes_8h_html_a9ab5c6684649b6ba42b8292392407247"><div class="ttname"><a href="componentes_8h.html#a9ab5c6684649b6ba42b8292392407247">renderBarraWip</a></div><div class="ttdeci">ftxui::Element renderBarraWip(int wip, int limite, const Tema &amp;t)</div><div class="ttdoc">Renderiza a barra visual de WIP (ex.: &quot;WIP ##- 2/3&quot;)</div><div class="ttdef"><b>Definição</b> componentes.h:225</div></div>
+<div class="ttc" id="acomponentes_8h_html_ab8bac3dbde02dda2c179b7457dbfd8b4"><div class="ttname"><a href="componentes_8h.html#ab8bac3dbde02dda2c179b7457dbfd8b4">formatarMinutos</a></div><div class="ttdeci">string formatarMinutos(bool valido, double minutos, const Tema &amp;t)</div><div class="ttdoc">Formata minutos medios para exibicao nas metricas do quadro.</div><div class="ttdef"><b>Definição</b> componentes.h:369</div></div>
+<div class="ttc" id="acomponentes_8h_html_ac3acf1df393bcb71b0041d85e1e163fd"><div class="ttname"><a href="componentes_8h.html#ac3acf1df393bcb71b0041d85e1e163fd">renderCampoForm</a></div><div class="ttdeci">ftxui::Element renderCampoForm(const string &amp;rotulo, ftxui::Element campo, const string &amp;dica, const string &amp;erroCampo, const Tema &amp;t)</div><div class="ttdoc">Renderiza um campo de formulario com rotulo fixo, dica e erro inline.</div><div class="ttdef"><b>Definição</b> componentes.h:343</div></div>
+<div class="ttc" id="acomponentes_8h_html_ac9d29697f3b8cd34f1a2803a8b255847"><div class="ttname"><a href="componentes_8h.html#ac9d29697f3b8cd34f1a2803a8b255847">validarIdentificadorCampo</a></div><div class="ttdeci">string validarIdentificadorCampo(const string &amp;valor)</div><div class="ttdoc">Valida um Identificador usando o dominio correspondente.</div><div class="ttdef"><b>Definição</b> componentes.h:43</div></div>
+<div class="ttc" id="acomponentes_8h_html_aeb6b826d7fad3c8093dd6dfd24d7af6b"><div class="ttname"><a href="componentes_8h.html#aeb6b826d7fad3c8093dd6dfd24d7af6b">validarTimestampCampo</a></div><div class="ttdeci">string validarTimestampCampo(const string &amp;valor)</div><div class="ttdoc">Valida um Timestamp usando o dominio correspondente.</div><div class="ttdef"><b>Definição</b> componentes.h:88</div></div>
+<div class="ttc" id="acomponentes_8h_html_af56f190a96b35c3da28e0b3996c2152a"><div class="ttname"><a href="componentes_8h.html#af56f190a96b35c3da28e0b3996c2152a">validarSenhaCampo</a></div><div class="ttdeci">string validarSenhaCampo(const string &amp;valor)</div><div class="ttdoc">Valida uma Senha usando o dominio correspondente.</div><div class="ttdef"><b>Definição</b> componentes.h:142</div></div>
+<div class="ttc" id="adominios_8h_html"><div class="ttname"><a href="dominios_8h.html">dominios.h</a></div><div class="ttdoc">Declaração das classes de domínio do sistema Kanban.</div></div>
+<div class="ttc" id="aentidades_8h_html"><div class="ttname"><a href="entidades_8h.html">entidades.h</a></div><div class="ttdoc">Declaração das classes de entidade do sistema Kanban.</div></div>
+<div class="ttc" id="astructTema_html"><div class="ttname"><a href="structTema.html">Tema</a></div><div class="ttdoc">Conjunto de tokens visuais (cores e simbolos) da interface TUI.</div><div class="ttdef"><b>Definição</b> tema.h:22</div></div>
+<div class="ttc" id="astructTema_html_a146379881c7da7bbe4ec104e065e8c2f"><div class="ttname"><a href="structTema.html#a146379881c7da7bbe4ec104e065e8c2f">Tema::aviso</a></div><div class="ttdeci">ftxui::Color aviso</div><div class="ttdoc">Cor para avisos e alerta de WIP.</div><div class="ttdef"><b>Definição</b> tema.h:42</div></div>
+<div class="ttc" id="astructTema_html_a198815834fa982fd58a1bd0e6c61fa23"><div class="ttname"><a href="structTema.html#a198815834fa982fd58a1bd0e6c61fa23">Tema::symPrioAlta</a></div><div class="ttdeci">string symPrioAlta</div><div class="ttdoc">Simbolo de prioridade ALTA.</div><div class="ttdef"><b>Definição</b> tema.h:57</div></div>
+<div class="ttc" id="astructTema_html_a22228e6532c7685cb8bf91486ca2c79e"><div class="ttname"><a href="structTema.html#a22228e6532c7685cb8bf91486ca2c79e">Tema::symWipVazio</a></div><div class="ttdeci">string symWipVazio</div><div class="ttdoc">Bloco vazio da barra WIP.</div><div class="ttdef"><b>Definição</b> tema.h:61</div></div>
+<div class="ttc" id="astructTema_html_a23e5a295667f3bd5ca06c78578c4b4eb"><div class="ttname"><a href="structTema.html#a23e5a295667f3bd5ca06c78578c4b4eb">Tema::selecionadoFundo</a></div><div class="ttdeci">ftxui::Color selecionadoFundo</div><div class="ttdoc">Cor de fundo de item selecionado.</div><div class="ttdef"><b>Definição</b> tema.h:33</div></div>
+<div class="ttc" id="astructTema_html_a3140df30af96c25d6fddc26082c10763"><div class="ttname"><a href="structTema.html#a3140df30af96c25d6fddc26082c10763">Tema::symAviso</a></div><div class="ttdeci">string symAviso</div><div class="ttdoc">Simbolo de aviso.</div><div class="ttdef"><b>Definição</b> tema.h:52</div></div>
+<div class="ttc" id="astructTema_html_a353c3801c7315175d9e4d95d4a804146"><div class="ttname"><a href="structTema.html#a353c3801c7315175d9e4d95d4a804146">Tema::textoSuave</a></div><div class="ttdeci">ftxui::Color textoSuave</div><div class="ttdoc">Cor para dicas e textos secundarios.</div><div class="ttdef"><b>Definição</b> tema.h:30</div></div>
+<div class="ttc" id="astructTema_html_a3926c9f054fad12512a2ac26f08b3545"><div class="ttname"><a href="structTema.html#a3926c9f054fad12512a2ac26f08b3545">Tema::symWipCheio</a></div><div class="ttdeci">string symWipCheio</div><div class="ttdoc">Bloco preenchido da barra WIP.</div><div class="ttdef"><b>Definição</b> tema.h:60</div></div>
+<div class="ttc" id="astructTema_html_a3bbe79fb0bb66fe0a58ead222a62980a"><div class="ttname"><a href="structTema.html#a3bbe79fb0bb66fe0a58ead222a62980a">Tema::symPrioMedia</a></div><div class="ttdeci">string symPrioMedia</div><div class="ttdoc">Simbolo de prioridade MEDIA.</div><div class="ttdef"><b>Definição</b> tema.h:58</div></div>
+<div class="ttc" id="astructTema_html_a3c2190103755266f02420070223a9269"><div class="ttname"><a href="structTema.html#a3c2190103755266f02420070223a9269">Tema::sucesso</a></div><div class="ttdeci">ftxui::Color sucesso</div><div class="ttdoc">Cor para confirmacoes de sucesso.</div><div class="ttdef"><b>Definição</b> tema.h:41</div></div>
+<div class="ttc" id="astructTema_html_a4b07c1bd0f48e248ea0dcda86e844d93"><div class="ttname"><a href="structTema.html#a4b07c1bd0f48e248ea0dcda86e844d93">Tema::foco</a></div><div class="ttdeci">ftxui::Color foco</div><div class="ttdoc">Cor de destaque em foco.</div><div class="ttdef"><b>Definição</b> tema.h:32</div></div>
+<div class="ttc" id="astructTema_html_a5520f14904c8f7c7a831ff27d6254eb7"><div class="ttname"><a href="structTema.html#a5520f14904c8f7c7a831ff27d6254eb7">Tema::symTempo</a></div><div class="ttdeci">string symTempo</div><div class="ttdoc">Simbolo de tempo/ciclo.</div><div class="ttdef"><b>Definição</b> tema.h:54</div></div>
+<div class="ttc" id="astructTema_html_a55d68948220c237c436e88e10e99ab17"><div class="ttname"><a href="structTema.html#a55d68948220c237c436e88e10e99ab17">Tema::symSep</a></div><div class="ttdeci">string symSep</div><div class="ttdoc">Separador de rodape.</div><div class="ttdef"><b>Definição</b> tema.h:62</div></div>
+<div class="ttc" id="astructTema_html_a6f381b2ef295bb1668027926e0775adf"><div class="ttname"><a href="structTema.html#a6f381b2ef295bb1668027926e0775adf">Tema::prioMedia</a></div><div class="ttdeci">ftxui::Color prioMedia</div><div class="ttdoc">Cor para prioridade MEDIA.</div><div class="ttdef"><b>Definição</b> tema.h:37</div></div>
+<div class="ttc" id="astructTema_html_a70df93265d13114b37f5d95663e1ff98"><div class="ttname"><a href="structTema.html#a70df93265d13114b37f5d95663e1ff98">Tema::symPrioBaixa</a></div><div class="ttdeci">string symPrioBaixa</div><div class="ttdoc">Simbolo de prioridade BAIXA.</div><div class="ttdef"><b>Definição</b> tema.h:59</div></div>
+<div class="ttc" id="astructTema_html_a817283f8eb7776e45c052848e0769e90"><div class="ttname"><a href="structTema.html#a817283f8eb7776e45c052848e0769e90">Tema::prioAlta</a></div><div class="ttdeci">ftxui::Color prioAlta</div><div class="ttdoc">Cor para prioridade ALTA.</div><div class="ttdef"><b>Definição</b> tema.h:36</div></div>
+<div class="ttc" id="astructTema_html_a972e09df65c7f3440711471fa76693f5"><div class="ttname"><a href="structTema.html#a972e09df65c7f3440711471fa76693f5">Tema::symErro</a></div><div class="ttdeci">string symErro</div><div class="ttdoc">Simbolo de erro.</div><div class="ttdef"><b>Definição</b> tema.h:51</div></div>
+<div class="ttc" id="astructTema_html_a998703f603592714ac18a006a0007941"><div class="ttname"><a href="structTema.html#a998703f603592714ac18a006a0007941">Tema::symSel</a></div><div class="ttdeci">string symSel</div><div class="ttdoc">Prefixo de item selecionado.</div><div class="ttdef"><b>Definição</b> tema.h:53</div></div>
+<div class="ttc" id="astructTema_html_aaa952c172864b64716202009bca05b97"><div class="ttname"><a href="structTema.html#aaa952c172864b64716202009bca05b97">Tema::prioBaixa</a></div><div class="ttdeci">ftxui::Color prioBaixa</div><div class="ttdoc">Cor para prioridade BAIXA.</div><div class="ttdef"><b>Definição</b> tema.h:38</div></div>
+<div class="ttc" id="astructTema_html_ab1ad2114ad75278bad4c057f8a3440ba"><div class="ttname"><a href="structTema.html#ab1ad2114ad75278bad4c057f8a3440ba">Tema::symOk</a></div><div class="ttdeci">string symOk</div><div class="ttdoc">Simbolo de sucesso/concluido.</div><div class="ttdef"><b>Definição</b> tema.h:50</div></div>
+<div class="ttc" id="astructTema_html_ac453c1f5a7665f09ef05b399ccb44847"><div class="ttname"><a href="structTema.html#ac453c1f5a7665f09ef05b399ccb44847">Tema::texto</a></div><div class="ttdeci">ftxui::Color texto</div><div class="ttdoc">Cor de texto padrao.</div><div class="ttdef"><b>Definição</b> tema.h:29</div></div>
+<div class="ttc" id="astructTema_html_ac6a4bca8d7d021e5862e933125162c2c"><div class="ttname"><a href="structTema.html#ac6a4bca8d7d021e5862e933125162c2c">Tema::fundo</a></div><div class="ttdeci">ftxui::Color fundo</div><div class="ttdoc">Cor de fundo geral.</div><div class="ttdef"><b>Definição</b> tema.h:28</div></div>
+<div class="ttc" id="astructTema_html_ad68f9981a644568aaea0b1343485557c"><div class="ttname"><a href="structTema.html#ad68f9981a644568aaea0b1343485557c">Tema::symTraco</a></div><div class="ttdeci">string symTraco</div><div class="ttdoc">Traco para valores ausentes.</div><div class="ttdef"><b>Definição</b> tema.h:63</div></div>
+<div class="ttc" id="astructTema_html_aece131658a954be57ee08d880ccc38d7"><div class="ttname"><a href="structTema.html#aece131658a954be57ee08d880ccc38d7">Tema::erro</a></div><div class="ttdeci">ftxui::Color erro</div><div class="ttdoc">Cor para mensagens e campos em erro.</div><div class="ttdef"><b>Definição</b> tema.h:40</div></div>
+<div class="ttc" id="atema_8h_html"><div class="ttname"><a href="tema_8h.html">tema.h</a></div><div class="ttdoc">Sistema de design, paleta de cores e simbolos da TUI Kanban.</div></div>
+<div class="ttc" id="atema_8h_html_a0f3894c6ee05cbeb5c4b49b8db8a8d11"><div class="ttname"><a href="tema_8h.html#a0f3894c6ee05cbeb5c4b49b8db8a8d11">bordaPadrao</a></div><div class="ttdeci">ftxui::Element bordaPadrao(ftxui::Element el, const Tema &amp;t)</div><div class="ttdoc">Aplica decorador de borda adequado ao suporte UTF-8 (arredondada ou ASCII)</div><div class="ttdef"><b>Definição</b> tema.h:178</div></div>
+<div class="ttc" id="atema_8h_html_ac8b31cba67e97f48dbe6239c3676dfbc"><div class="ttname"><a href="tema_8h.html#ac8b31cba67e97f48dbe6239c3676dfbc">truncarTexto</a></div><div class="ttdeci">string truncarTexto(const string &amp;texto, size_t maxChars, const Tema &amp;t)</div><div class="ttdoc">Trunca uma string UTF-8/ASCII para caber em largura maxima aproximada.</div><div class="ttdef"><b>Definição</b> tema.h:205</div></div>
+<div class="ttc" id="autilitarios_8h_html"><div class="ttname"><a href="utilitarios_8h.html">utilitarios.h</a></div><div class="ttdoc">Funcoes utilitarias do sistema Kanban.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>
