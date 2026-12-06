@@ -669,6 +669,60 @@ void executarTesteFumaca() {
             subiuLim && moveu2 && falhouReduzir,
             "Atualizar quadro rejeita limite menor que WIP atual");
     }
+
+    // CASO 39 — moverComMotivo rejeita momento anterior ao inicio; metricas de nao-FEITO falham
+    {
+        Estado feito; feito.setEstado("FEITO");
+        Timestamp tAnt; tAnt.setValor("1-FEV-2024-08:00");
+        string motivo;
+        bool falhouData = !svcCartoes.moverComMotivo(idC2, feito, tAnt, &motivo);
+
+        double ciclo = 0.0, lead = 0.0, mc = 0.0, ml = 0.0;
+        bool fCiclo = !svcCartoes.lerTempoCiclo(idC2, ciclo);
+        bool fLead = !svcCartoes.lerLeadTime(idC2, lead);
+        bool fMc = !svcCartoes.lerTempoCicloMedio(idQ2, mc);
+        bool fMl = !svcCartoes.lerLeadTimeMedio(idQ2, ml);
+
+        verificar(39,
+            falhouData && !motivo.empty() && fCiclo && fLead && fMc && fMl,
+            "Momento anterior ao inicio e metricas sem cartao FEITO falham");
+    }
+
+    // CASO 40 — Concluir cartao e verificar lerContagem atualizada
+    {
+        Estado feito; feito.setEstado("FEITO");
+        Timestamp tFim; tFim.setValor("3-FEV-2024-10:00");
+        bool ok = svcCartoes.mover(idC2, feito, tFim);
+        int af = -1, fz = -1, ft = -1;
+        svcCartoes.lerContagem(idQ2, af, fz, ft);
+        verificar(40,
+            ok && af == 0 && fz == 1 && ft == 1,
+            "lerContagem reflete 0 A FAZER, 1 FAZENDO, 1 FEITO");
+    }
+
+    // CASO 41 — Persistencia: salvar e carregar em novos containers
+    const std::filesystem::path dirTemp = std::filesystem::temp_directory_path();
+    const string arqDados = (dirTemp / "kanban_smoke_dados.txt").string();
+    const string arqBak = arqDados + ".bak";
+    const string arqTmp = arqDados + ".tmp";
+    const string arqCorr = arqDados + ".corrompido";
+    std::remove(arqDados.c_str());
+    std::remove(arqBak.c_str());
+    std::remove(arqTmp.c_str());
+    std::remove(arqCorr.c_str());
+
+    {
+        Persistencia pOrig(arqDados, &cntrPessoas, &cntrProjetos, &cntrQuadros, &cntrCartoes);
+        bool salvou = pOrig.salvar();
+
+        ContainerPessoas cp;
+        ContainerProjetos cj;
+        ContainerQuadros cq;
+        ContainerCartoes cc;
+        Persistencia pNovo(arqDados, &cp, &cj, &cq, &cc);
+        Persistencia::Resultado res = pNovo.carregar();
+
+        CntrServicosCartaoDeAtividade svcCNovo(&cc, &cq, &cp);
     // -----------------------------------------------------------------------
     // Resultado final
     // -----------------------------------------------------------------------
