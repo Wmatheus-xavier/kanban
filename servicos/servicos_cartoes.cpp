@@ -271,22 +271,26 @@ bool CntrServicosCartaoDeAtividade::moverComMotivo(const Identificador& cartao,
     if (estadoAtual == "A FAZER" && estadoDestino == "FAZENDO") {
         // Verificar WIP
         Identificador idQuadro;
-        cntrCartoes->pesquisarQuadro(cartao, &idQuadro);
+        if (!cntrCartoes->pesquisarQuadro(cartao, &idQuadro)) {
+            return falhar("Quadro do cartao nao encontrado.");
+        }
         Quadro q;
         q.setIdentificador(idQuadro);
-        cntrQuadros->pesquisar(&q);
+        if (!cntrQuadros->pesquisar(&q)) return falhar("Quadro do cartao nao encontrado.");
 
         int wip = 0;
         list<CartaoDeAtividade> lst = cntrCartoes->listarPorQuadro(idQuadro);
         for (auto& item : lst) {
             if (item.getEstado().getEstado() == "FAZENDO") wip++;
         }
-        if (wip >= q.getLimite().getLimite()) return false;
+        if (wip >= q.getLimite().getLimite()) {
+            return falhar("Limite de cartoes em FAZENDO (WIP) atingido.");
+        }
 
         // momento deve ser >= entrada
-        long minMomento = timestampParaMinutos(momento.getValor());
-        long minEntrada = timestampParaMinutos(c.getEntrada().getValor());
-        if (minMomento < minEntrada) return false;
+        long minEntrada = 0;
+        if (!paraMinutos(c.getEntrada(), &minEntrada)) return falhar("Entrada do cartao invalida.");
+        if (minMomento < minEntrada) return falhar("Momento anterior a entrada do cartao.");
 
         c.setEstado(destino);
         c.setInicio(momento);
