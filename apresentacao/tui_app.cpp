@@ -604,3 +604,104 @@ void TuiApp::submeterProjeto() {
 
     if (projModoEdicao) {
         if (svcProjetos && svcProjetos->atualizar(p)) {
+            modal = Modal::NENHUM;
+            carregarProjetos();
+            definirMensagem(TipoMensagem::SUCESSO, "Projeto atualizado.");
+        } else {
+            projErroGeral = "Nao foi possivel atualizar o projeto. Confira os campos e tente novamente.";
+        }
+    } else {
+        if (svcProjetos && svcProjetos->criar(p, emailLogado)) {
+            modal = Modal::NENHUM;
+            carregarProjetos();
+            definirMensagem(TipoMensagem::SUCESSO, "Projeto criado.");
+            avancarTutorialSeNoPasso(PassoTutorial::CRIAR_PROJETO);
+        } else {
+            projErroGeral = "Ja existe um item com esse ID.";
+        }
+    }
+}
+
+void TuiApp::validarCamposQuadro(bool validarTodos) {
+    int foco = indiceFocadoNoContainer({
+        compQuadro->ChildAt(0), compQuadro->ChildAt(1), compQuadro->ChildAt(2)
+    });
+    if (!qdrModoEdicao && (validarTodos || (qdrFocoAnt == 0 && foco != 0))) {
+        qdrErroId = validarIdentificadorCampo(qdrId);
+    }
+    if (validarTodos || (qdrFocoAnt == 1 && foco != 1)) {
+        qdrErroNome = validarNomeCampo(qdrNome);
+    }
+    if (validarTodos || (qdrFocoAnt == 2 && foco != 2)) {
+        qdrErroLimite = validarLimiteCampo(qdrLimite);
+    }
+    qdrFocoAnt = foco;
+}
+
+void TuiApp::abrirFormQuadro(bool editar) {
+    if (!ehGestor()) return;
+    qdrModoEdicao = editar;
+    qdrErroId.clear();
+    qdrErroNome.clear();
+    qdrErroLimite.clear();
+    qdrErroGeral.clear();
+    qdrFocoAnt = -1;
+
+    if (editar) {
+        if (selQuadro < 0 || selQuadro >= static_cast<int>(quadros.size())) return;
+        const Quadro& q = quadros[selQuadro].quadro;
+        qdrId = q.getIdentificador().getValor();
+        qdrNome = q.getNome().getNome();
+        qdrLimite = to_string(q.getLimite().getLimite());
+    } else {
+        qdrId.clear();
+        qdrNome.clear();
+        qdrLimite = "3";
+    }
+    modal = Modal::FORM_QUADRO;
+    compQuadro->ChildAt(editar ? 1 : 0)->TakeFocus();
+}
+
+void TuiApp::submeterQuadro() {
+    validarCamposQuadro(true);
+    qdrErroGeral.clear();
+    if (!qdrModoEdicao && !qdrErroId.empty()) { compQuadro->ChildAt(0)->TakeFocus(); return; }
+    if (!qdrErroNome.empty()) { compQuadro->ChildAt(1)->TakeFocus(); return; }
+    if (!qdrErroLimite.empty()) { compQuadro->ChildAt(2)->TakeFocus(); return; }
+
+    Quadro q;
+    Identificador id; id.setValor(qdrId);
+    Nome n; n.setNome(qdrNome);
+    Limite l; l.setLimite(stoi(qdrLimite));
+    q.setIdentificador(id);
+    q.setNome(n);
+    q.setLimite(l);
+
+    if (qdrModoEdicao) {
+        int wip = 0;
+        if (svcCartoes) svcCartoes->lerWip(id, wip);
+        if (svcQuadros && svcQuadros->atualizar(q)) {
+            modal = Modal::NENHUM;
+            carregarQuadros();
+            definirMensagem(TipoMensagem::SUCESSO, "Quadro atualizado.");
+        } else {
+            qdrErroLimite = "Limite menor que os cartoes em FAZENDO (" + to_string(wip) + ").";
+        }
+    } else {
+        Identificador idProj;
+        idProj.setValor(projetoAtualId);
+        if (svcQuadros && svcQuadros->criar(q, idProj)) {
+            modal = Modal::NENHUM;
+            carregarQuadros();
+            definirMensagem(TipoMensagem::SUCESSO, "Quadro criado.");
+            avancarTutorialSeNoPasso(PassoTutorial::CRIAR_QUADRO);
+        } else {
+            qdrErroGeral = "Ja existe um item com esse ID.";
+        }
+    }
+}
+
+void TuiApp::validarCamposCartao(bool validarTodos) {
+    if (!ehGestor()) return;
+    int foco = indiceFocadoNoContainer({
+        compCartao->ChildAt(0), compCartao->ChildAt(1), compCartao->ChildAt(2)
