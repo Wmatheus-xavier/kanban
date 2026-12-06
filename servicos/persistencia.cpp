@@ -180,3 +180,63 @@ bool lerArquivo(const string& caminho, Dados* dados, string* erro) {
             }
             auto it = papeis.find(c.dev.getEmail());
             if (it == papeis.end() || it->second != "DESENVOLVEDOR") {
+                throw invalid_argument("cartao com desenvolvedor invalido");
+            }
+        }
+    } catch (const invalid_argument& e) {
+        *erro = "Arquivo " + caminho + " invalido (linha " + to_string(numero) + "): " + e.what();
+        return false;
+    }
+    return true;
+}
+
+}  // namespace
+
+// ---------------------------------------------------------------------------
+// Persistencia
+// ---------------------------------------------------------------------------
+
+Persistencia::Persistencia(const string& caminho, ContainerPessoas* cntrPessoas,
+                           ContainerProjetos* cntrProjetos, ContainerQuadros* cntrQuadros,
+                           ContainerCartoes* cntrCartoes)
+    : caminho(caminho), cntrPessoas(cntrPessoas), cntrProjetos(cntrProjetos),
+      cntrQuadros(cntrQuadros), cntrCartoes(cntrCartoes), carregando(false) {}
+
+string Persistencia::getCaminho() const { return caminho; }
+
+string Persistencia::ultimoErro() const { return erro; }
+
+Persistencia::Resultado Persistencia::carregar() {
+    namespace fs = std::filesystem;
+    erro.clear();
+    error_code ec;
+    const string bak = caminho + ".bak";
+
+    Dados dados;
+    bool aplicado = false;
+    Resultado resultado = Resultado::ARQUIVO_NOVO;
+
+    bool existePrincipal = fs::exists(caminho, ec);
+    if (existePrincipal) {
+        if (lerArquivo(caminho, &dados, &erro)) {
+            aplicado  = true;
+            resultado = Resultado::CARREGADO;
+        } else {
+            // Preserva o arquivo ruim para analise; nao sera sobrescrito
+            fs::rename(caminho, caminho + ".corrompido", ec);
+        }
+    }
+    if (!aplicado && fs::exists(bak, ec)) {
+        Dados dadosBak;
+        string erroBak;
+        if (lerArquivo(bak, &dadosBak, &erroBak)) {
+            dados     = std::move(dadosBak);
+            aplicado  = true;
+            resultado = Resultado::RECUPERADO_BACKUP;
+        } else if (erro.empty()) {
+            erro = erroBak;
+        }
+    }
+    if (!aplicado) {
+        return existePrincipal ? Resultado::CORROMPIDO : Resultado::ARQUIVO_NOVO;
+    }
