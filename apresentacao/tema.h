@@ -107,3 +107,58 @@ inline Tema detectarTema() {
                    contemCaseInsensitive(colorTerm, "24bit"));
 
     t.utf8 = terminalUtf8();
+
+    if (t.semCor) {
+        t.fundo = ftxui::Color::Default;
+        t.texto = ftxui::Color::Default;
+        t.textoSuave = ftxui::Color::Default;
+        t.borda = ftxui::Color::Default;
+        t.foco = ftxui::Color::Default;
+        t.selecionadoFundo = ftxui::Color::Default;
+        t.selecionadoTexto = ftxui::Color::Default;
+        t.prioAlta = ftxui::Color::Default;
+        t.prioMedia = ftxui::Color::Default;
+        t.prioBaixa = ftxui::Color::Default;
+        t.erro = ftxui::Color::Default;
+        t.sucesso = ftxui::Color::Default;
+        t.aviso = ftxui::Color::Default;
+        t.desabilitado = ftxui::Color::Default;
+        t.colAFazer = ftxui::Color::Default;
+        t.colFazendo = ftxui::Color::Default;
+        t.colFeito = ftxui::Color::Default;
+    } else if (t.truecolor) {
+        t.fundo = ftxui::Color::RGB(0x1E, 0x1E, 0x2E);
+        t.texto = ftxui::Color::RGB(0xCD, 0xD6, 0xF4);
+        t.textoSuave = ftxui::Color::RGB(0x7F, 0x84, 0x9C);
+        t.borda = ftxui::Color::RGB(0x58, 0x5B, 0x70);
+        t.foco = ftxui::Color::RGB(0x89, 0xB4, 0xFA);
+        t.selecionadoFundo = ftxui::Color::RGB(0x31, 0x32, 0x44);
+        t.selecionadoTexto = ftxui::Color::RGB(0x89, 0xB4, 0xFA);
+
+        t.prioAlta = ftxui::Color::RGB(0xF3, 0x8B, 0xA8);
+        t.prioMedia = ftxui::Color::RGB(0xF9, 0xE2, 0xAF);
+        t.prioBaixa = ftxui::Color::RGB(0xA6, 0xE3, 0xA1);
+
+        t.erro = ftxui::Color::RGB(0xF3, 0x8B, 0xA8);
+        t.sucesso = ftxui::Color::RGB(0xA6, 0xE3, 0xA1);
+        t.aviso = ftxui::Color::RGB(0xFA, 0xB3, 0x87);
+        t.desabilitado = ftxui::Color::RGB(0x6C, 0x70, 0x86);
+
+        t.colAFazer = ftxui::Color::RGB(0x89, 0xB4, 0xFA);
+        t.colFazendo = ftxui::Color::RGB(0xF9, 0xE2, 0xAF);
+        t.colFeito = ftxui::Color::RGB(0xA6, 0xE3, 0xA1);
+    }
+
+    if (!t.utf8) {
+        t.symOk = "[OK]";
+        t.symErro = "[X]";
+        t.symAviso = "[!]";
+        t.symSel = ">";
+        t.symTempo = "t:";
+        t.symReticencias = "...";
+        t.symSetaDir = ">";
+        t.symPrioAlta = "!";
+        t.symPrioMedia = "=";
+        t.symPrioBaixa = "-";
+        t.symWipCheio = "#";
+        t.symWipVazio = "-";
