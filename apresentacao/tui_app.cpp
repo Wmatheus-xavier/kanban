@@ -705,3 +705,104 @@ void TuiApp::validarCamposCartao(bool validarTodos) {
     if (!ehGestor()) return;
     int foco = indiceFocadoNoContainer({
         compCartao->ChildAt(0), compCartao->ChildAt(1), compCartao->ChildAt(2)
+    });
+    if (crtModoCriacao && (validarTodos || (crtFocoAnt == 0 && foco != 0))) {
+        crtErroId = validarIdentificadorCampo(crtId);
+    }
+    if (validarTodos || (crtFocoAnt == 1 && foco != 1)) {
+        crtErroNome = validarNomeCampo(crtNome);
+    }
+    if (validarTodos || (crtFocoAnt == 2 && foco != 2)) {
+        crtErroDesc = validarTextoCampo(crtDesc);
+    }
+    crtFocoAnt = foco;
+}
+
+void TuiApp::abrirFormCartao(bool criar) {
+    if (criar && !ehGestor()) return;
+    crtModoCriacao = criar;
+    crtErroId.clear();
+    crtErroNome.clear();
+    crtErroDesc.clear();
+    crtErroGeral.clear();
+    crtFocoAnt = -1;
+
+    if (criar) {
+        crtDevs.clear();
+        list<Email> emails;
+        if (svcPessoas && svcPessoas->listar(&emails)) {
+            for (const auto& e : emails) {
+                Pessoa p;
+                p.setEmail(e);
+                if (svcPessoas->ler(&p) && p.getPapel().getPapel() == "DESENVOLVEDOR") {
+                    crtDevs.push_back(e.getEmail());
+                }
+            }
+        }
+        if (crtDevs.empty()) {
+            definirMensagem(TipoMensagem::AVISO, "Cadastre um desenvolvedor antes de criar cartoes.");
+            return;
+        }
+        crtId.clear();
+        crtNome.clear();
+        crtDesc.clear();
+        crtPrioIdx = 1;
+        crtTamIdx = 1;
+        crtDevIdx = 0;
+        crtEstado = "A FAZER";
+        crtEntrada.clear();
+        crtInicio.clear();
+        crtTermino.clear();
+        crtCicloLead = tema.symTraco + " / " + tema.symTraco;
+        modal = Modal::FORM_CARTAO;
+        compCartao->ChildAt(0)->TakeFocus();
+    } else {
+        if (selCol[colAtiva] < 0 || selCol[colAtiva] >= static_cast<int>(colunas[colAtiva].size())) return;
+        const ItemCartao& item = colunas[colAtiva][selCol[colAtiva]];
+        const CartaoDeAtividade& c = item.cartao;
+        crtId = c.getIdentificador().getValor();
+        crtNome = c.getNome().getNome();
+        crtDesc = c.getDescricao().getValor();
+        string prio = c.getPrioridade().getPrioridade();
+        crtPrioIdx = (prio == "BAIXA") ? 0 : (prio == "MEDIA" ? 1 : 2);
+        string tam = c.getTamanho().getTamanho();
+        crtTamIdx = (tam == "PEQUENO") ? 0 : (tam == "MEDIO" ? 1 : 2);
+        crtDevLeitura = item.emailDev;
+        crtEstado = c.getEstado().getEstado();
+        crtEntrada = c.getEntrada().getValor();
+        crtInicio = (crtEstado == "A FAZER") ? tema.symTraco : c.getInicio().getValor();
+        crtTermino = (crtEstado == "FEITO") ? c.getTermino().getValor() : tema.symTraco;
+        crtCicloLead = formatarMinutos(item.temCiclo, item.cicloMin, tema) + " / " +
+                       formatarMinutos(item.temLead, item.leadMin, tema);
+        modal = Modal::FORM_CARTAO;
+        if (ehGestor()) compCartao->ChildAt(1)->TakeFocus();
+        else compCartao->ChildAt(6)->TakeFocus();
+    }
+}
+
+void TuiApp::submeterCartao() {
+    if (!ehGestor()) return;
+    validarCamposCartao(true);
+    crtErroGeral.clear();
+    if (crtModoCriacao && !crtErroId.empty()) { compCartao->ChildAt(0)->TakeFocus(); return; }
+    if (!crtErroNome.empty()) { compCartao->ChildAt(1)->TakeFocus(); return; }
+    if (!crtErroDesc.empty()) { compCartao->ChildAt(2)->TakeFocus(); return; }
+
+    CartaoDeAtividade c;
+    Identificador id; id.setValor(crtId);
+    Nome n; n.setNome(crtNome);
+    Texto d; d.setValor(crtDesc);
+    Prioridade pr; pr.setPrioridade(OPCOES_PRIO[crtPrioIdx]);
+    Tamanho tm; tm.setTamanho(OPCOES_TAM[crtTamIdx]);
+    c.setIdentificador(id);
+    c.setNome(n);
+    c.setDescricao(d);
+    c.setPrioridade(pr);
+    c.setTamanho(tm);
+
+    if (crtModoCriacao) {
+        Estado est; est.setEstado("A FAZER");
+        c.setEstado(est);
+        // Timestamp de entrada fica vazio para o servico carimbar o instante atual
+        Identificador idQ; idQ.setValor(quadroAtualId);
+        Email dev; dev.setEmail(crtDevs[crtDevIdx]);
