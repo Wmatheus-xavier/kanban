@@ -614,6 +614,61 @@ void executarTesteFumaca() {
         // CAR003 (ALTA) deve vir antes de CAR002 (BAIXA)
         bool ordemOk = porQuadro.size() == 2 &&
                        porQuadro.front().getIdentificador().getValor() == "CAR003";
+
+        verificar(35,
+            ok1 && qLido.getValor() == "QDR002" &&
+            ok2 && dLido.getEmail() == eD2.getEmail() &&
+            ok3 && ordemOk &&
+            ok4 && porEstado.size() == 2 &&
+            ok5 && porDev.size() == 2 &&
+            ok6 && af == 2 && fz == 0 && ft == 0,
+            "Consultas e ordenacao de cartoes e lerContagem corretas");
+    }
+
+    // CASO 36 — moverComMotivo falha em transicao invalida (A FAZER -> FEITO)
+    {
+        Estado feito; feito.setEstado("FEITO");
+        Timestamp tMov; tMov.setValor("2-FEV-2024-10:00");
+        string motivo;
+        bool falhou = !svcCartoes.moverComMotivo(idC2, feito, tMov, &motivo);
+        verificar(36,
+            falhou && !motivo.empty(),
+            "moverComMotivo rejeita salto A FAZER->FEITO com motivo");
+    }
+
+    // CASO 37 — moverComMotivo falha por WIP atingido
+    {
+        Estado fazendo; fazendo.setEstado("FAZENDO");
+        Timestamp tMov; tMov.setValor("2-FEV-2024-10:00");
+        string motivo;
+        bool moveu1 = svcCartoes.moverComMotivo(idC2, fazendo, tMov, &motivo);
+        bool falhouWip = !svcCartoes.moverComMotivo(idC3, fazendo, tMov, &motivo);
+
+        verificar(37,
+            moveu1 && falhouWip && !motivo.empty(),
+            "moverComMotivo rejeita movimento quando WIP >= limite");
+    }
+
+    // CASO 38 — Atualizar quadro para limite < WIP falha quando WIP=2
+    {
+        Quadro q2;
+        Nome nq; nq.setNome("Quadro Dois");
+        Limite lim2; lim2.setLimite(2);
+        q2.setIdentificador(idQ2); q2.setNome(nq); q2.setLimite(lim2);
+        bool subiuLim = svcQuadros.atualizar(q2);
+
+        Estado fazendo; fazendo.setEstado("FAZENDO");
+        Timestamp tMov; tMov.setValor("2-FEV-2024-11:00");
+        bool moveu2 = svcCartoes.mover(idC3, fazendo, tMov);
+
+        Limite lim1; lim1.setLimite(1);
+        q2.setLimite(lim1);
+        bool falhouReduzir = !svcQuadros.atualizar(q2);
+
+        verificar(38,
+            subiuLim && moveu2 && falhouReduzir,
+            "Atualizar quadro rejeita limite menor que WIP atual");
+    }
     // -----------------------------------------------------------------------
     // Resultado final
     // -----------------------------------------------------------------------
