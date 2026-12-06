@@ -58,3 +58,64 @@ vector<string> dividir(const string& linha) {
     return campos;
 }
 
+/// Conteudo ja validado do arquivo, pronto para ser aplicado aos containers.
+struct Dados {
+    struct Cartao {
+        CartaoDeAtividade cartao;
+        Identificador     quadro;
+        Email             dev;
+    };
+    vector<Pessoa>                     pessoas;
+    vector<pair<Projeto, Email>>       projetos;
+    vector<pair<Quadro, Identificador>> quadros;
+    vector<Cartao>                     cartoes;
+};
+
+/**
+ * Le e valida o arquivo inteiro. Retorna false (com descricao em *erro) se
+ * qualquer detalhe estiver errado; nada e aplicado nesse caso.
+ */
+bool lerArquivo(const string& caminho, Dados* dados, string* erro) {
+    ifstream in(caminho, ios::binary);
+    if (!in) {
+        *erro = "Nao foi possivel abrir " + caminho;
+        return false;
+    }
+
+    string linha;
+    int numero = 0;
+    bool temFim = false;
+    size_t registros = 0;
+    set<string> chavesP, chavesJ, chavesQ, chavesC;
+
+    try {
+        while (getline(in, linha)) {
+            numero++;
+            if (!linha.empty() && linha.back() == '\r') linha.pop_back();
+            if (temFim) {
+                if (linha.empty()) continue;
+                throw invalid_argument("conteudo apos FIM");
+            }
+            vector<string> f = dividir(linha);
+
+            if (numero == 1) {
+                if (f.size() != 2 || f[0] != CABECALHO || f[1] != VERSAO) {
+                    throw invalid_argument("cabecalho ou versao desconhecidos");
+                }
+                continue;
+            }
+
+            const string& tipo = f[0];
+            if (tipo == "P" && f.size() == 5) {
+                Pessoa p;
+                p.setEmail(mkEmail(f[1]));
+                p.setNome(mkNome(f[2]));
+                p.setSenha(mkSenha(f[3]));
+                p.setPapel(mkPapel(f[4]));
+                if (!chavesP.insert(f[1]).second) throw invalid_argument("pessoa duplicada");
+                dados->pessoas.push_back(p);
+                registros++;
+            } else if (tipo == "J" && f.size() == 7) {
+                Projeto p;
+                p.setIdentificador(mkId(f[1]));
+                p.setNome(mkNome(f[2]));
