@@ -57,3 +57,63 @@ ftxui::Element renderBannerTutorial(const EstadoTutorial& estado,
             text(" " + tema.symSetaDir + " " + tituloPassoTutorial(estado.passo)) | bold | color(tema.foco),
             text("  [F3: opcoes/pular]") | color(tema.textoSuave) | align_right | flex
         }),
+        text("   " + instrucaoPassoTutorial(estado.passo, ehGestor)) | color(tema.texto),
+        separator()
+    });
+}
+
+ftxui::Element renderModalTutorial(const EstadoTutorial& estado,
+                                   ftxui::Component botoes,
+                                   int larguraMax,
+                                   const Tema& tema) {
+    using namespace ftxui;
+    int larg = min(64, max(48, larguraMax - 6));
+
+    Elements corpo;
+    corpo.push_back(text(" Bem-vindo ao Kanban TP1 ") | bold | color(tema.foco) | center);
+    corpo.push_back(separator());
+    if (estado.ativo && estado.passo != PassoTutorial::INATIVO) {
+        corpo.push_back(text(" Tutorial em andamento: " + tituloPassoTutorial(estado.passo)) | bold | color(tema.texto));
+        corpo.push_back(text(" " + instrucaoPassoTutorial(estado.passo, true)) | color(tema.textoSuave));
+    } else {
+        corpo.push_back(text(" Novo por aqui? Escolha como comecar:") | bold | color(tema.texto));
+        corpo.push_back(text(" - Tutorial guiado: cria projeto, quadro, cartao e move.") | color(tema.textoSuave));
+        corpo.push_back(text(" - Projeto demo: carrega exemplos prontos para explorar.") | color(tema.textoSuave));
+    }
+    corpo.push_back(text(""));
+    corpo.push_back(text(" Dica: pressione F1 ou '?' a qualquer momento para ajuda.") | color(tema.textoSuave));
+    corpo.push_back(text(""));
+    corpo.push_back(botoes->Render() | center);
+
+    return bordaModal(vbox(std::move(corpo)) | size(WIDTH, EQUAL, larg), tema) |
+           color(tema.foco) | bgcolor(tema.fundo);
+}
+
+ftxui::Element renderModalAjudaContextual(int telaIdx,
+                                          bool ehGestor,
+                                          bool logado,
+                                          AbaAjuda aba,
+                                          ftxui::Component btnAtalhos,
+                                          ftxui::Component btnGloss,
+                                          ftxui::Component btnFechar,
+                                          int larguraMax,
+                                          const Tema& tema) {
+    using namespace ftxui;
+    auto sec = [&](const string& titulo, const string& corpo, bool destaque) {
+        return hbox({
+            text(titulo) | size(WIDTH, EQUAL, 13) | bold | color(destaque ? tema.foco : tema.texto),
+            text(corpo) | color(destaque ? tema.texto : tema.textoSuave) | flex
+        });
+    };
+
+    Elements linhas;
+    linhas.push_back(hbox({
+        btnAtalhos->Render(),
+        text(" "),
+        btnGloss->Render()
+    }) | center);
+    linhas.push_back(separator());
+
+    if (aba == AbaAjuda::ATALHOS) {
+        // telaIdx: 0=BOAS_VINDAS, 1=PROJETOS, 2=QUADROS, 3=KANBAN, 4=USUARIOS
+        linhas.push_back(sec("NAVEGACAO", "Setas/hjkl mover . Tab proximo . Enter abrir . Esc voltar",
