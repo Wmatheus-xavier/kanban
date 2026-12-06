@@ -17,6 +17,7 @@ bool ContainerPessoas::incluir(const Pessoa& pessoa) {
     string chave = pessoa.getEmail().getEmail();
     if (dados.count(chave)) return false;
     dados[chave] = pessoa;
+    notificar();
     return true;
 }
 
@@ -33,6 +34,7 @@ bool ContainerPessoas::atualizar(const Pessoa& pessoa) {
     auto it = dados.find(chave);
     if (it == dados.end()) return false;
     it->second = pessoa;  // substitui todo o objeto; email (chave) nao muda
+    notificar();
     return true;
 }
 
@@ -40,6 +42,7 @@ bool ContainerPessoas::remover(const Email& email) {
     auto it = dados.find(email.getEmail());
     if (it == dados.end()) return false;
     dados.erase(it);
+    notificar();
     return true;
 }
 
@@ -81,6 +84,13 @@ CntrServicosPessoas::CntrServicosPessoas(ContainerPessoas*  cntrPessoas,
                                           ContainerProjetos* cntrProjetos,
                                           ContainerCartoes*  cntrCartoes)
     : cntrPessoas(cntrPessoas), cntrProjetos(cntrProjetos), cntrCartoes(cntrCartoes) {}
+
+// Uma pessoa so e valida se nome, senha e papel foram preenchidos (os setters dos
+// dominios ja garantem o formato; aqui se evita o valor vazio padrao).
+static bool pessoaCompleta(const Pessoa& p) {
+    return !p.getEmail().getEmail().empty() && !p.getNome().getNome().empty() &&
+           !p.getSenha().getSenha().empty() && !p.getPapel().getPapel().empty();
+}
 
 bool CntrServicosPessoas::criar(const Pessoa& pessoa) {
     return cntrPessoas->incluir(pessoa);
