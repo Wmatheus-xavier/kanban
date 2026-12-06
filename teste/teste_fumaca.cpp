@@ -505,6 +505,61 @@ void executarTesteFumaca() {
         Timestamp tFim; tFim.setValor("20-JAN-2024-18:00");
         p.setIdentificador(idP2); p.setNome(np); p.setDescricao(dp);
         p.setInicio(tIni); p.setTermino(tFim);
+
+        bool falhouDev = !svcProjetos.criar(p, eD2);
+
+        Projeto pInv = p;
+        pInv.setInicio(tFim);
+        pInv.setTermino(tIni);
+        bool falhouData = !svcProjetos.criar(pInv, eG2);
+
+        bool criouOk = svcProjetos.criar(p, eG2);
+        verificar(30,
+            falhouDev && falhouData && criouOk,
+            "Projeto rejeita gestor DEV e termino < inicio; aceita valido");
+    }
+
+    // CASO 31 — Getters de relacao: lerGestor, lerProjeto e listarPorProjeto
+    Identificador idQ2; idQ2.setValor("QDR002");
+    {
+        Quadro q;
+        Nome nq; nq.setNome("Quadro Dois");
+        Limite lim; lim.setLimite(1);
+        q.setIdentificador(idQ2); q.setNome(nq); q.setLimite(lim);
+        bool criouQ = svcQuadros.criar(q, idP2);
+
+        Email gestorLido;
+        bool okGestor = svcProjetos.lerGestor(idP2, &gestorLido);
+
+        Identificador projLido;
+        bool okProj = svcQuadros.lerProjeto(idQ2, &projLido);
+
+        list<Identificador> quadrosProj;
+        bool okLista = svcQuadros.listarPorProjeto(idP2, &quadrosProj);
+
+        verificar(31,
+            criouQ && okGestor && gestorLido.getEmail() == eG2.getEmail() &&
+            okProj && projLido.getValor() == "PRJ002" &&
+            okLista && quadrosProj.size() == 1 && quadrosProj.front().getValor() == "QDR002",
+            "Relacoes lerGestor, lerProjeto e listarPorProjeto corretas");
+    }
+
+    // CASO 32 — Criar cartao com GESTOR como dev falha; criar 2 cartoes validos
+    Identificador idC2; idC2.setValor("CAR002");
+    Identificador idC3; idC3.setValor("CAR003");
+    {
+        CartaoDeAtividade c;
+        Nome nc; nc.setNome("Cartao Dois");
+        Texto dc; dc.setValor("Primeiro cartao.");
+        Prioridade pr; pr.setPrioridade("BAIXA");
+        Tamanho tm; tm.setTamanho("PEQUENO");
+        Estado est; est.setEstado("A FAZER");
+        Timestamp tEnt; tEnt.setValor("1-FEV-2024-09:00");
+        c.setIdentificador(idC2); c.setNome(nc); c.setDescricao(dc);
+        c.setPrioridade(pr); c.setTamanho(tm); c.setEstado(est); c.setEntrada(tEnt);
+
+        bool falhouGestor = !svcCartoes.criar(c, idQ2, eG2);
+        bool okC2 = svcCartoes.criar(c, idQ2, eD2);
     // -----------------------------------------------------------------------
     // Resultado final
     // -----------------------------------------------------------------------
