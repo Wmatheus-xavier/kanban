@@ -1917,3 +1917,104 @@ bool TuiApp::tratarEvento(ftxui::Event ev) {
         abrirTutorial();
         return true;
     }
+
+    // F2 abre Usuarios pos-login
+    if (ev == ftxui::Event::F2 && logado && modal == Modal::NENHUM) {
+        selUsuario = 0;
+        carregarUsuarios();
+        tela = Tela::USUARIOS;
+        return true;
+    }
+
+    // Roteamento para modal ativo
+    if (modal != Modal::NENHUM) {
+        if (ev == ftxui::Event::Escape) {
+            modal = Modal::NENHUM;
+            return true;
+        }
+        if (ehCtrl(ev, '\x13')) {
+            if (modal == Modal::CADASTRO) submeterCadastro();
+            else if (modal == Modal::FORM_PROJETO) submeterProjeto();
+            else if (modal == Modal::FORM_QUADRO) submeterQuadro();
+            else if (modal == Modal::FORM_CARTAO) submeterCartao();
+            return true;
+        }
+        if (modal == Modal::LOGIN) {
+            if (ev == ftxui::Event::Return &&
+                (compLogin->ChildAt(0)->Focused() || compLogin->ChildAt(1)->Focused())) {
+                submeterLogin();
+                return true;
+            }
+            bool res = compLogin->OnEvent(ev);
+            validarCamposLogin(false);
+            return res;
+        }
+        if (modal == Modal::CADASTRO) {
+            bool res = compCadastro->OnEvent(ev);
+            validarCamposCadastro(false);
+            return res;
+        }
+        if (modal == Modal::FORM_PROJETO) {
+            bool res = compProjeto->OnEvent(ev);
+            validarCamposProjeto(false);
+            return res;
+        }
+        if (modal == Modal::FORM_QUADRO) {
+            bool res = compQuadro->OnEvent(ev);
+            validarCamposQuadro(false);
+            return res;
+        }
+        if (modal == Modal::FORM_CARTAO) {
+            bool res = compCartao->OnEvent(ev);
+            validarCamposCartao(false);
+            return res;
+        }
+        if (modal == Modal::CONFIRMAR) {
+            return compConfirmar->OnEvent(ev);
+        }
+        if (modal == Modal::AJUDA) {
+            return compAjuda->OnEvent(ev);
+        }
+        if (modal == Modal::TUTORIAL) {
+            return compTutorial->OnEvent(ev);
+        }
+        return compBotaoFecharModal->OnEvent(ev);
+    }
+
+    // Roteamento para tela ativa
+    switch (tela) {
+        case Tela::BOAS_VINDAS: return tratarEventoBoasVindas(ev);
+        case Tela::PROJETOS:    return tratarEventoProjetos(ev);
+        case Tela::QUADROS:     return tratarEventoQuadros(ev);
+        case Tela::KANBAN:      return tratarEventoKanban(ev);
+        case Tela::USUARIOS:    return tratarEventoUsuarios(ev);
+    }
+    return false;
+}
+
+int TuiApp::executar() {
+    using namespace ftxui;
+
+    // Container oculto que mantem os subcomponentes montados na arvore FTXUI
+    auto subcomponentes = Container::Tab({
+        compLogin,
+        compCadastro,
+        compProjeto,
+        compQuadro,
+        compCartao,
+        compUsuarios,
+        compConfirmar,
+        compAjuda,
+        compTutorial,
+        compBotaoFecharModal
+    }, nullptr);
+
+    auto raiz = Renderer(subcomponentes, [this] {
+        return renderTelaAtual();
+    }) | CatchEvent([this](Event ev) {
+        return tratarEvento(ev);
+    });
+
+    screen.Loop(raiz);
+    return 0;
+}
