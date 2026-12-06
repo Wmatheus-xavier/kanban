@@ -6,6 +6,7 @@
 #include "servicos/servicos_projetos.h"
 #include "servicos/servicos_usuarios.h"
 #include "servicos/servicos_quadros.h"
+#include "utilitarios/utilitarios.h"
 
 using namespace std;
 
@@ -18,6 +19,7 @@ bool ContainerProjetos::incluir(const Projeto& projeto, const Email& gestor) {
     if (dados.count(chave)) return false;
     dados[chave]   = projeto;
     gestores[chave] = gestor.getEmail();
+    notificar();
     return true;
 }
 
@@ -43,6 +45,7 @@ bool ContainerProjetos::atualizar(const Projeto& projeto) {
     auto it = dados.find(chave);
     if (it == dados.end()) return false;
     it->second = projeto;
+    notificar();
     return true;
 }
 
@@ -52,6 +55,7 @@ bool ContainerProjetos::remover(const Identificador& identificador) {
     if (it == dados.end()) return false;
     dados.erase(it);
     gestores.erase(chave);
+    notificar();
     return true;
 }
 
