@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kanban: Referência do Arquivo apresentacao/tui_app.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Kanban
+   </div>
+   <div id="projectbrief">Sistema de apoio a gestao de projetos com o metodo Kanban</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_78015d4a88d21dcbe8c670230b613833.html">apresentacao</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Componentes</a>  </div>
+  <div class="headertitle"><div class="title">Referência do Arquivo tui_app.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Aplicacao TUI principal do sistema Kanban usando FTXUI.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;chrono&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;ftxui/component/component.hpp&gt;</code><br />
+<code>#include &lt;ftxui/component/screen_interactive.hpp&gt;</code><br />
+<code>#include &lt;ftxui/screen/box.hpp&gt;</code><br />
+<code>#include &quot;<a class="el" href="componentes_8h_source.html">apresentacao/componentes.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="onboarding_8h_source.html">apresentacao/onboarding.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="tema_8h_source.html">apresentacao/tema.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="interfaces_8h_source.html">interfaces/interfaces.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para tui_app.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="tui__app_8h__incl.png" border="0" usemap="#aapresentacao_2tui__app_8h" alt=""/></div>
+<map name="aapresentacao_2tui__app_8h" id="aapresentacao_2tui__app_8h">
+<area shape="rect" title="Aplicacao TUI principal do sistema Kanban usando FTXUI." alt="" coords="1081,5,1256,31"/>
+<area shape="rect" title=" " alt="" coords="607,86,674,111"/>
+<area shape="poly" title=" " alt="" coords="1081,27,901,45,796,60,693,81,682,84,681,79,692,76,795,55,900,40,1081,22"/>
+<area shape="rect" title=" " alt="" coords="531,387,590,412"/>
+<area shape="poly" title=" " alt="" coords="1182,29,1205,54,1230,89,1251,131,1258,154,1260,178,1260,254,1254,287,1236,310,1209,326,1176,341,1127,358,1061,371,897,388,730,397,603,400,603,395,730,392,897,383,1060,366,1126,353,1174,336,1207,321,1232,306,1249,285,1255,254,1255,178,1253,155,1247,133,1226,92,1201,57,1178,33"/>
+<area shape="rect" title=" " alt="" coords="1296,86,1358,111"/>
+<area shape="poly" title=" " alt="" coords="1193,28,1293,78,1290,82,1190,33"/>
+<area shape="rect" title=" " alt="" coords="936,167,1169,192"/>
+<area shape="poly" title=" " alt="" coords="1162,32,1071,157,1067,154,1158,29"/>
+<area shape="rect" title=" " alt="" coords="1382,79,1557,119"/>
+<area shape="poly" title=" " alt="" coords="1213,28,1385,73,1383,78,1211,33"/>
+<area shape="rect" title=" " alt="" coords="1582,86,1736,111"/>
+<area shape="poly" title=" " alt="" coords="1256,28,1403,49,1570,76,1594,81,1593,86,1569,81,1402,54,1255,33"/>
+<area shape="rect" href="componentes_8h.html" title="Componentes visuais reutilizaveis e validacao via dominios para a TUI." alt="" coords="477,167,692,192"/>
+<area shape="poly" title=" " alt="" coords="1081,24,1015,30,941,40,863,57,788,81,771,90,759,100,731,121,680,145,632,164,630,160,678,140,728,116,756,95,768,85,786,76,862,52,940,35,1015,25,1081,19"/>
+<area shape="rect" href="tema_8h.html" title="Sistema de design, paleta de cores e simbolos da TUI Kanban." alt="" coords="827,240,987,265"/>
+<area shape="poly" title=" " alt="" coords="1177,30,1189,61,1200,104,1202,151,1196,174,1184,194,1172,204,1155,213,1110,228,1056,239,1001,246,1000,241,1055,233,1108,223,1153,208,1169,200,1180,190,1191,171,1196,150,1195,105,1184,63,1172,32"/>
+<area shape="rect" href="onboarding_8h.html" title="Tutorial interativo, ajuda contextual, glossario e projeto demo." alt="" coords="798,86,997,111"/>
+<area shape="poly" title=" " alt="" coords="1130,33,951,85,949,80,1128,28"/>
+<area shape="rect" href="interfaces_8h.html" title="Declaracao das interfaces que conectam as camadas de servico e apresentacao." alt="" coords="155,167,323,192"/>
+<area shape="poly" title=" " alt="" coords="1081,28,887,47,795,62,731,81,718,90,710,100,701,111,687,121,622,140,531,155,337,174,336,169,530,150,621,135,685,116,697,107,706,97,714,86,729,76,794,57,886,42,1081,22"/>
+<area shape="poly" title=" " alt="" coords="580,194,557,228,526,267,509,281,494,289,481,298,469,314,467,324,467,334,478,351,497,367,519,379,517,384,494,371,474,355,462,335,461,324,465,312,477,295,491,285,506,277,522,263,553,225,575,191"/>
+<area shape="rect" title=" " alt="" coords="588,240,650,265"/>
+<area shape="poly" title=" " alt="" coords="592,191,610,226,605,229,588,194"/>
+<area shape="rect" title=" " alt="" coords="438,240,512,265"/>
+<area shape="poly" title=" " alt="" coords="568,194,506,235,503,230,565,190"/>
+<area shape="rect" title=" " alt="" coords="289,387,376,412"/>
+<area shape="poly" title=" " alt="" coords="528,195,476,213,451,226,427,242,398,273,374,309,343,375,338,372,369,306,394,270,424,238,448,221,474,208,526,190"/>
+<area shape="rect" title=" " alt="" coords="666,313,844,339"/>
+<area shape="poly" title=" " alt="" coords="609,190,646,210,685,238,716,269,741,300,737,304,712,273,681,242,643,215,607,194"/>
+<area shape="poly" title=" " alt="" coords="637,189,842,234,841,240,636,195"/>
+<area shape="rect" href="dominios_8h.html" title="Declaração das classes de domínio do sistema Kanban." alt="" coords="152,313,302,339"/>
+<area shape="poly" title=" " alt="" coords="535,195,462,215,383,242,315,275,258,308,255,304,312,271,381,238,461,209,534,189"/>
+<area shape="rect" href="entidades_8h.html" title="Declaração das classes de entidade do sistema Kanban." alt="" coords="94,240,261,265"/>
+<area shape="poly" title=" " alt="" coords="519,195,257,240,256,235,519,189"/>
+<area shape="rect" href="utilitarios_8h.html" title="Funcoes utilitarias do sistema Kanban." alt="" coords="479,313,642,339"/>
+<area shape="poly" title=" " alt="" coords="610,190,633,204,654,221,667,243,668,255,664,267,641,292,612,310,609,305,638,288,659,264,663,254,662,244,650,225,630,208,607,194"/>
+<area shape="poly" title=" " alt="" coords="988,256,1051,265,1108,280,1129,291,1142,305,1144,321,1133,341,1104,355,1052,366,902,383,735,394,604,399,603,394,734,389,901,378,1051,361,1103,350,1129,337,1139,320,1137,307,1126,295,1106,285,1050,270,987,262"/>
+<area shape="poly" title=" " alt="" coords="884,268,793,310,791,305,881,263"/>
+<area shape="rect" title=" " alt="" coords="868,313,933,339"/>
+<area shape="poly" title=" " alt="" coords="909,266,905,300,900,300,903,265"/>
+<area shape="rect" title=" " alt="" coords="957,313,1118,339"/>
+<area shape="poly" title=" " alt="" coords="929,263,1006,304,1003,309,927,268"/>
+<area shape="poly" title=" " alt="" coords="281,336,518,386,517,392,280,341"/>
+<area shape="poly" title=" " alt="" coords="245,336,305,377,302,381,242,341"/>
+<area shape="rect" title=" " alt="" coords="199,387,255,412"/>
+<area shape="poly" title=" " alt="" coords="230,339,230,373,224,373,224,339"/>
+<area shape="poly" title=" " alt="" coords="188,264,213,301,209,304,184,267"/>
+<area shape="poly" title=" " alt="" coords="563,339,563,373,558,373,558,339"/>
+<area shape="poly" title=" " alt="" coords="901,111,907,149,915,171,926,190,945,206,973,220,1043,248,1113,277,1140,294,1157,312,1163,327,1157,340,1127,355,1072,367,915,384,740,395,604,400,604,394,740,389,914,379,1071,362,1125,350,1153,337,1157,326,1153,315,1136,298,1110,282,1041,253,970,225,942,210,922,194,910,173,902,150,896,112"/>
+<area shape="poly" title=" " alt="" coords="922,109,1018,158,1016,163,919,114"/>
+<area shape="poly" title=" " alt="" coords="893,113,772,303,768,300,888,110"/>
+<area shape="poly" title=" " alt="" coords="895,112,883,148,880,170,882,191,895,227,890,229,876,193,875,170,878,147,890,111"/>
+<area shape="poly" title=" " alt="" coords="802,114,337,169,336,164,802,109"/>
+<area shape="poly" title=" " alt="" coords="256,190,342,254,460,336,529,378,526,382,458,341,338,258,253,194"/>
+<area shape="poly" title=" " alt="" coords="156,195,72,214,38,227,17,242,9,258,10,271,20,282,36,292,83,307,138,316,138,321,82,312,34,297,16,286,5,273,4,257,13,238,35,222,70,209,155,189"/>
+<area shape="poly" title=" " alt="" coords="231,194,199,231,195,228,227,191"/>
+<area shape="rect" title=" " alt="" coords="27,240,70,265"/>
+<area shape="poly" title=" " alt="" coords="209,195,84,241,82,236,207,190"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><img src="tui__app_8h__dep__incl.png" border="0" usemap="#aapresentacao_2tui__app_8hdep" alt=""/></div>
+<map name="aapresentacao_2tui__app_8hdep" id="aapresentacao_2tui__app_8hdep">
+<area shape="rect" title="Aplicacao TUI principal do sistema Kanban usando FTXUI." alt="" coords="93,5,267,31"/>
+<area shape="rect" href="tui__app_8cpp.html" title="Implementacao da interface TUI principal do sistema Kanban (FTXUI)" alt="" coords="5,79,195,104"/>
+<area shape="poly" title=" " alt="" coords="159,42,115,80,111,76,155,38"/>
+<area shape="rect" href="main_8cpp.html" title="Ponto de entrada do sistema Kanban." alt="" coords="219,79,301,104"/>
+<area shape="poly" title=" " alt="" coords="205,38,249,76,245,80,201,42"/>
+</map>
+</div>
+</div>
+<p><a href="tui__app_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Componentes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTuiApp.html">TuiApp</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controladora principal da interface TUI (FTXUI)  <a href="classTuiApp.html#details">Mais...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Aplicacao TUI principal do sistema Kanban usando FTXUI. </p>
+<p>Orquestra todas as telas (boas-vindas, projetos, quadros, quadro Kanban, usuarios) e modais (login, cadastro, formularios, metricas, ajuda, confirmacoes), comunicando-se exclusivamente com as interfaces IServicos*. </p>
+</div></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>
