@@ -93,6 +93,7 @@ static bool pessoaCompleta(const Pessoa& p) {
 }
 
 bool CntrServicosPessoas::criar(const Pessoa& pessoa) {
+    if (!pessoaCompleta(pessoa)) return false;
     return cntrPessoas->incluir(pessoa);
 }
 
@@ -101,9 +102,35 @@ bool CntrServicosPessoas::ler(Pessoa* pessoa) {
 }
 
 bool CntrServicosPessoas::atualizar(const Pessoa& pessoa) {
-    // Verifica existencia antes de delegar (retorna false se nao existe)
-    if (!cntrPessoas->existe(pessoa.getEmail())) return false;
+    if (!pessoaCompleta(pessoa)) return false;
+    // O papel nao muda por aqui: impede que qualquer usuario se promova a GESTOR
+    // (ou rebaixe quem tem vinculos). Troca de papel: atualizarPapel().
+    Pessoa atual;
+    atual.setEmail(pessoa.getEmail());
+    if (!cntrPessoas->pesquisar(&atual)) return false;
+    if (atual.getPapel().getPapel() != pessoa.getPapel().getPapel()) return false;
     return cntrPessoas->atualizar(pessoa);
+}
+
+bool CntrServicosPessoas::atualizarPapel(const Email& solicitante, const Email& alvo,
+                                         const Papel& papel) {
+    if (papel.getPapel().empty()) return false;
+    Pessoa quem;
+    quem.setEmail(solicitante);
+    if (!cntrPessoas->pesquisar(&quem)) return false;
+    if (quem.getPapel().getPapel() != "GESTOR") return false;
+
+    Pessoa p;
+    p.setEmail(alvo);
+    if (!cntrPessoas->pesquisar(&p)) return false;
+    if (p.getPapel().getPapel() == papel.getPapel()) return true;
+
+    // Trocar o papel de quem ja tem vinculos deixaria projetos/cartoes inconsistentes
+    if (cntrProjetos->gestorTemProjetos(alvo)) return false;
+    if (cntrCartoes->desenvolvedorTemCartoes(alvo)) return false;
+
+    p.setPapel(papel);
+    return cntrPessoas->atualizar(p);
 }
 
 bool CntrServicosPessoas::excluir(const Email& email) {
