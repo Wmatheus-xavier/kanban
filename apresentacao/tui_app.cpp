@@ -1109,3 +1109,104 @@ ftxui::Element TuiApp::renderQuadros() {
         boxesQuadros.clear();
         string msg = ehGestor()
             ? "Este projeto nao tem quadros. Pressione n para criar."
+            : "Este projeto nao tem quadros.";
+        return text(msg) | color(tema.textoSuave) | center | flex;
+    }
+
+    boxesQuadros.resize(quadros.size());
+    Elements linhas;
+    linhas.push_back(hbox({
+        text("  ID      ") | size(WIDTH, EQUAL, 10),
+        text("Nome              ") | size(WIDTH, EQUAL, 18),
+        text("Limite ") | size(WIDTH, EQUAL, 8),
+        text("Cartoes ") | size(WIDTH, EQUAL, 9),
+        text("FAZENDO") | flex
+    }) | bold | color(tema.textoSuave));
+
+    for (size_t i = 0; i < quadros.size(); ++i) {
+        bool sel = (static_cast<int>(i) == selQuadro);
+        const auto& q = quadros[i];
+        int total = q.aFazer + q.fazendo + q.feito;
+        int lim = q.quadro.getLimite().getLimite();
+        string pref = sel ? (tema.symSel + " ") : "  ";
+
+        auto row = hbox({
+            text(pref + q.quadro.getIdentificador().getValor()) | size(WIDTH, EQUAL, 10),
+            text(truncarTexto(q.quadro.getNome().getNome(), 16, tema)) | size(WIDTH, EQUAL, 18),
+            text(to_string(lim)) | size(WIDTH, EQUAL, 8),
+            text(to_string(total)) | size(WIDTH, EQUAL, 9),
+            renderBarraWip(q.fazendo, lim, tema) | flex
+        }) | reflect(boxesQuadros[i]);
+
+        if (sel) {
+            row = row | bold | color(tema.selecionadoTexto) | bgcolor(tema.selecionadoFundo) | focus;
+        } else {
+            row = row | color(tema.texto);
+        }
+        linhas.push_back(row);
+    }
+
+    return bordaPadrao(vbox(std::move(linhas)) | yframe | flex, tema) | color(tema.foco) | flex;
+}
+
+ftxui::Element TuiApp::renderKanban() {
+    using namespace ftxui;
+    bool compacto = screen.dimx() < 100;
+
+    auto barraMetricas = hbox({
+        text(" "),
+        renderBarraWip(wipAtual, quadroAtualLimite, tema),
+        text("   Ciclo medio: " + formatarMinutos(temCicloMedio, cicloMedio, tema)) | color(tema.textoSuave),
+        text("   Lead medio: " + formatarMinutos(temLeadMedio, leadMedio, tema)) | color(tema.textoSuave),
+        filler()
+    });
+
+    const char* titulos[3] = {"A FAZER", "FAZENDO", "FEITO"};
+    Color coresCol[3] = {tema.colAFazer, tema.colFazendo, tema.colFeito};
+    Elements colsEl;
+
+    for (int c = 0; c < 3; ++c) {
+        bool focada = (colAtiva == c);
+        string titulo = " " + string(titulos[c]) + " (";
+        if (c == 1) titulo += to_string(colunas[c].size()) + "/" + to_string(quadroAtualLimite);
+        else titulo += to_string(colunas[c].size());
+        titulo += ") ";
+
+        Color corTitulo = (c == 1 && wipAtual >= quadroAtualLimite) ? tema.aviso : coresCol[c];
+
+        boxesCartoes[c].resize(colunas[c].size());
+        Elements cards;
+        if (colunas[c].empty()) {
+            cards.push_back(text(" (vazio)") | color(tema.textoSuave) | center);
+        } else {
+            for (size_t i = 0; i < colunas[c].size(); ++i) {
+                bool sel = (selCol[c] == static_cast<int>(i));
+                auto cardEl = renderCartao(
+                    colunas[c][i].cartao,
+                    colunas[c][i].emailDev,
+                    sel,
+                    focada,
+                    colunas[c][i].cicloMin,
+                    colunas[c][i].temCiclo,
+                    compacto,
+                    tema);
+                if (sel && focada) cardEl = cardEl | focus;
+                cards.push_back(cardEl | reflect(boxesCartoes[c][i]));
+            }
+        }
+
+        auto listaScroll = vbox(std::move(cards)) | yframe | flex;
+        auto colBox = window(text(titulo) | bold | color(corTitulo), listaScroll) |
+                      color(focada ? tema.foco : tema.borda) |
+                      reflect(boxesColunas[c]) | flex;
+        colsEl.push_back(colBox);
+    }
+
+    return vbox({barraMetricas, hbox(std::move(colsEl)) | flex}) | flex;
+}
+
+ftxui::Element TuiApp::renderUsuarios() {
+    using namespace ftxui;
+    boxesUsuarios.resize(listaEmails.size());
+    Elements listaEl;
+    for (size_t i = 0; i < listaEmails.size(); ++i) {
