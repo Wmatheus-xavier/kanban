@@ -162,3 +162,57 @@ inline Tema detectarTema() {
         t.symPrioBaixa = "-";
         t.symWipCheio = "#";
         t.symWipVazio = "-";
+        t.symSep = "|";
+        t.symTraco = "--";
+    }
+
+    return t;
+}
+
+/**
+ * @brief Aplica decorador de borda adequado ao suporte UTF-8 (arredondada ou ASCII)
+ * @param el Elemento FTXUI
+ * @param t  Tema ativo
+ * @return Elemento com borda aplicada
+ */
+inline ftxui::Element bordaPadrao(ftxui::Element el, const Tema& t) {
+    if (t.utf8) {
+        return el | ftxui::borderRounded;
+    }
+    return el | ftxui::border;
+}
+
+/**
+ * @brief Aplica decorador de borda de modal (dupla em UTF-8, simples em fallback)
+ * @param el Elemento FTXUI
+ * @param t  Tema ativo
+ * @return Elemento com borda de modal aplicada
+ */
+inline ftxui::Element bordaModal(ftxui::Element el, const Tema& t) {
+    if (t.utf8) {
+        return el | ftxui::borderDouble;
+    }
+    return el | ftxui::border;
+}
+
+/**
+ * @brief Trunca uma string UTF-8/ASCII para caber em largura maxima aproximada
+ * @param texto Texto original
+ * @param maxChars Quantidade maxima de caracteres visiveis
+ * @param t Tema (para reticencias UTF-8 ou ASCII)
+ * @return Texto truncado com reticencias se necessario
+ */
+inline string truncarTexto(const string& texto, size_t maxChars, const Tema& t) {
+    if (maxChars == 0) return "";
+    if (texto.size() <= maxChars) return texto;
+    if (maxChars <= 2) return texto.substr(0, maxChars);
+    size_t corte = maxChars - (t.utf8 ? 1 : 3);
+    if (corte > texto.size()) corte = texto.size();
+    // Evita cortar no meio de um byte de continuacao UTF-8
+    while (corte > 0 && (static_cast<unsigned char>(texto[corte]) & 0xC0) == 0x80) {
+        --corte;
+    }
+    return texto.substr(0, corte) + t.symReticencias;
+}
+
+#endif // KANBAN_APRESENTACAO_TEMA_H
