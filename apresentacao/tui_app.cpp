@@ -1008,3 +1008,104 @@ void TuiApp::avancarTutorialSeNoPasso(PassoTutorial passoEsperado) {
         case PassoTutorial::CRIAR_QUADRO:
             tutorial.passo = PassoTutorial::CRIAR_CARTAO;
             break;
+        case PassoTutorial::CRIAR_CARTAO:
+            tutorial.passo = PassoTutorial::MOVER_CARTAO;
+            break;
+        case PassoTutorial::MOVER_CARTAO:
+            tutorial.passo = PassoTutorial::CONCLUIDO;
+            tutorial.ativo = false;
+            definirMensagem(TipoMensagem::SUCESSO,
+                            "Parabens! Voce concluiu o tutorial criando e movendo seu primeiro cartao.");
+            break;
+        default:
+            break;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Renderizacao das telas e modais
+// ---------------------------------------------------------------------------
+
+ftxui::Element TuiApp::renderBoasVindas() {
+    using namespace ftxui;
+    const vector<string> itens = {"Entrar", "Criar conta", "Carregar projeto demo", "Sair"};
+    Elements linhas;
+    for (int i = 0; i < 4; ++i) {
+        bool sel = (selBoasVindas == i);
+        string pref = sel ? (tema.symSel + "  ") : "   ";
+        auto el = text(pref + itens[i]);
+        if (sel) el = el | bold | color(tema.selecionadoTexto) | bgcolor(tema.selecionadoFundo);
+        else el = el | color(tema.texto);
+        linhas.push_back(el);
+    }
+
+    auto caixa = vbox({
+        text(" KANBAN TP1 ") | bold | color(tema.foco) | center,
+        text(" Gestao de projetos Kanban ") | color(tema.textoSuave) | center,
+        text(""),
+        vbox(std::move(linhas)),
+        text("")
+    }) | size(WIDTH, EQUAL, 32);
+
+    return bordaPadrao(caixa, tema) | color(tema.borda) | center | flex;
+}
+
+ftxui::Element TuiApp::renderProjetos() {
+    using namespace ftxui;
+    if (projetos.empty()) {
+        boxesProjetos.clear();
+        string msg = ehGestor()
+            ? "Nenhum projeto ainda. Pressione n para criar o primeiro."
+            : "Nenhum projeto disponivel. Peca a um gestor para criar.";
+        return text(msg) | color(tema.textoSuave) | center | flex;
+    }
+
+    boxesProjetos.resize(projetos.size());
+    Elements linhas;
+    linhas.push_back(hbox({
+        text("  ID      ") | size(WIDTH, EQUAL, 10),
+        text("Nome             ") | size(WIDTH, EQUAL, 18),
+        text("Inicio             ") | size(WIDTH, EQUAL, 19),
+        text("Termino") | flex
+    }) | bold | color(tema.textoSuave));
+
+    for (size_t i = 0; i < projetos.size(); ++i) {
+        bool sel = (static_cast<int>(i) == selProjeto);
+        const Projeto& p = projetos[i].projeto;
+        string ini = p.getInicio().getValor();
+        string fim = p.getTermino().getValor();
+        if (ini.empty()) ini = tema.symTraco;
+        if (fim.empty()) fim = tema.symTraco;
+
+        string pref = sel ? (tema.symSel + " ") : "  ";
+        auto row = hbox({
+            text(pref + p.getIdentificador().getValor()) | size(WIDTH, EQUAL, 10),
+            text(truncarTexto(p.getNome().getNome(), 16, tema)) | size(WIDTH, EQUAL, 18),
+            text(ini) | size(WIDTH, EQUAL, 19),
+            text(fim) | flex
+        }) | reflect(boxesProjetos[i]);
+
+        if (sel) {
+            row = row | bold | color(tema.selecionadoTexto) | bgcolor(tema.selecionadoFundo) | focus;
+        } else {
+            row = row | color(tema.texto);
+        }
+        linhas.push_back(row);
+    }
+
+    auto tabela = bordaPadrao(vbox(std::move(linhas)) | yframe | flex, tema) | color(tema.foco);
+    const auto& atual = projetos[selProjeto];
+    auto detalhes = vbox({
+        text(" Descricao: " + atual.projeto.getDescricao().getValor()) | color(tema.texto),
+        text(" Gestor: @" + atual.gestor) | color(tema.textoSuave)
+    });
+
+    return vbox({tabela | flex, detalhes}) | flex;
+}
+
+ftxui::Element TuiApp::renderQuadros() {
+    using namespace ftxui;
+    if (quadros.empty()) {
+        boxesQuadros.clear();
+        string msg = ehGestor()
+            ? "Este projeto nao tem quadros. Pressione n para criar."
