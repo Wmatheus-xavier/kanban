@@ -199,7 +199,29 @@ bool CntrServicosCartaoDeAtividade::criar(const CartaoDeAtividade& cartao,
                                            const Email& desenvolvedor) {
     if (!cntrQuadros->existe(quadro)) return false;
     if (cartao.getEstado().getEstado() != "A FAZER") return false;
-    return cntrCartoes->incluir(cartao, quadro, desenvolvedor);
+    if (!dadosCartaoCompletos(cartao)) return false;
+
+    // O desenvolvedor deve existir e ter o papel DESENVOLVEDOR
+    Pessoa dev;
+    dev.setEmail(desenvolvedor);
+    if (!cntrPessoas->pesquisar(&dev)) return false;
+    if (dev.getPapel().getPapel() != "DESENVOLVEDOR") return false;
+
+    // O servico carimba a entrada (quando nao informada) e preenche inicio/termino
+    // com marcadores iguais a entrada, que sao substituidos ao mover.
+    CartaoDeAtividade novo = cartao;
+    try {
+        if (novo.getEntrada().getValor().empty()) {
+            Timestamp agora;
+            agora.setValor(timestampAgora());
+            novo.setEntrada(agora);
+        }
+        if (novo.getInicio().getValor().empty())  novo.setInicio(novo.getEntrada());
+        if (novo.getTermino().getValor().empty()) novo.setTermino(novo.getEntrada());
+    } catch (const invalid_argument&) {
+        return false;  // relogio do sistema fora da faixa aceita pelo dominio
+    }
+    return cntrCartoes->incluir(novo, quadro, desenvolvedor);
 }
 
 bool CntrServicosCartaoDeAtividade::ler(CartaoDeAtividade* cartao) {
@@ -208,6 +230,7 @@ bool CntrServicosCartaoDeAtividade::ler(CartaoDeAtividade* cartao) {
 
 bool CntrServicosCartaoDeAtividade::atualizar(const CartaoDeAtividade& cartao) {
     if (!cntrCartoes->existe(cartao.getIdentificador())) return false;
+    if (!dadosCartaoCompletos(cartao)) return false;
     return cntrCartoes->atualizar(cartao);
 }
 
@@ -223,12 +246,27 @@ bool CntrServicosCartaoDeAtividade::listar(list<Identificador>* lista) {
 bool CntrServicosCartaoDeAtividade::mover(const Identificador& cartao,
                                            const Estado& destino,
                                            const Timestamp& momento) {
+    return moverComMotivo(cartao, destino, momento, nullptr);
+}
+
+bool CntrServicosCartaoDeAtividade::moverComMotivo(const Identificador& cartao,
+                                                    const Estado& destino,
+                                                    const Timestamp& momento,
+                                                    string* motivo) {
+    auto falhar = [motivo](const string& texto) {
+        if (motivo) *motivo = texto;
+        return false;
+    };
+
     CartaoDeAtividade c;
     c.setIdentificador(cartao);
-    if (!cntrCartoes->pesquisar(&c)) return false;
+    if (!cntrCartoes->pesquisar(&c)) return falhar("Cartao nao encontrado.");
 
     string estadoAtual   = c.getEstado().getEstado();
     string estadoDestino = destino.getEstado();
+
+    long minMomento = 0;
+    if (!paraMinutos(momento, &minMomento)) return falhar("Momento invalido.");
 
     if (estadoAtual == "A FAZER" && estadoDestino == "FAZENDO") {
         // Verificar WIP
