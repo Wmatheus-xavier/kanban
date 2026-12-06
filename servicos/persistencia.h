@@ -59,3 +59,64 @@ class Persistencia {
   private:
     string             caminho;
     ContainerPessoas*  cntrPessoas;
+    ContainerProjetos* cntrProjetos;
+    ContainerQuadros*  cntrQuadros;
+    ContainerCartoes*  cntrCartoes;
+    bool               carregando;  ///< Evita salvar enquanto os containers sao preenchidos
+    string             erro;        ///< Descricao da ultima falha de leitura/escrita
+
+  public:
+    /**
+     * @brief Constroi o gerenciador de persistencia
+     * @param caminho      Caminho do arquivo de dados (ex.: "kanban_dados.txt")
+     * @param cntrPessoas  Container de pessoas (nao nulo)
+     * @param cntrProjetos Container de projetos (nao nulo)
+     * @param cntrQuadros  Container de quadros (nao nulo)
+     * @param cntrCartoes  Container de cartoes (nao nulo)
+     */
+    Persistencia(const string& caminho, ContainerPessoas* cntrPessoas,
+                 ContainerProjetos* cntrProjetos, ContainerQuadros* cntrQuadros,
+                 ContainerCartoes* cntrCartoes);
+
+    Persistencia(const Persistencia&) = delete;
+    Persistencia& operator=(const Persistencia&) = delete;
+
+    /**
+     * @brief Carrega o arquivo para os containers (que devem estar vazios)
+     *
+     * Se o arquivo estiver corrompido ele e renomeado para "<arquivo>.corrompido"
+     * (para nao ser sobrescrito) e tenta-se o backup "<arquivo>.bak".
+     * Em caso de falha total os containers permanecem vazios; o sistema segue normalmente.
+     *
+     * @return Resultado da carga
+     */
+    Resultado carregar();
+
+    /**
+     * @brief Grava o estado atual dos containers no arquivo (escrita atomica)
+     * @retval true  Gravado
+     * @retval false Falha de escrita ou dados inconsistentes (ver ultimoErro())
+     */
+    bool salvar();
+
+    /**
+     * @brief Passa a gravar automaticamente apos cada alteracao nos containers
+     *
+     * Registra um observador em cada container. Chame depois de carregar().
+     */
+    void ativarAutoSalvar();
+
+    /**
+     * @brief Informa o caminho do arquivo principal
+     * @return Caminho do arquivo de dados
+     */
+    string getCaminho() const;
+
+    /**
+     * @brief Descricao da ultima falha (vazia se a ultima operacao deu certo)
+     * @return Texto da ultima falha
+     */
+    string ultimoErro() const;
+};
+
+#endif // KANBAN_PERSISTENCIA_H
