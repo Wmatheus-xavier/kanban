@@ -236,3 +236,62 @@ bool carregarProjetoDemo(IServicosPessoas* svcPessoas,
         Nome nq; nq.setNome("Quadro Demo");
         Limite lq; lq.setLimite(3);
         qdr.setNome(nq);
+        qdr.setLimite(lq);
+        if (!svcQuadros->criar(qdr, idProj)) {
+            outMensagem = "Projeto criado, mas falhou ao criar quadro demo.";
+            return false;
+        }
+
+        // 5. Criar 3 cartoes em estados diferentes
+        struct SpecCartao {
+            const char* id;
+            const char* nome;
+            const char* desc;
+            const char* prio;
+            const char* tam;
+            int passosMover; // 0 = A FAZER, 1 = FAZENDO, 2 = FEITO
+        };
+        const vector<SpecCartao> specs = {
+            {"CRT001", "Definir escopo", "Levantar requisitos iniciais.", "ALTA", "MEDIO", 2},
+            {"CRT002", "Criar prototipo", "Montar telas principais.", "MEDIA", "GRANDE", 1},
+            {"CRT003", "Revisar textos", "Conferir textos da interface.", "BAIXA", "PEQUENO", 0}
+        };
+
+        Timestamp agora;
+        agora.setValor(timestampAgora());
+        Estado estAFazer; estAFazer.setEstado("A FAZER");
+        Estado estFazendo; estFazendo.setEstado("FAZENDO");
+        Estado estFeito; estFeito.setEstado("FEITO");
+
+        for (const auto& s : specs) {
+            CartaoDeAtividade c;
+            Identificador cid; cid.setValor(s.id);
+            Nome cn; cn.setNome(s.nome);
+            Texto cd; cd.setValor(s.desc);
+            Prioridade cp; cp.setPrioridade(s.prio);
+            Tamanho ct; ct.setTamanho(s.tam);
+            c.setIdentificador(cid);
+            c.setNome(cn);
+            c.setDescricao(cd);
+            c.setPrioridade(cp);
+            c.setTamanho(ct);
+            c.setEstado(estAFazer);
+            if (svcCartoes->criar(c, idQdr, emailDev)) {
+                if (s.passosMover >= 1) {
+                    svcCartoes->mover(cid, estFazendo, agora);
+                }
+                if (s.passosMover >= 2) {
+                    svcCartoes->mover(cid, estFeito, agora);
+                }
+            }
+        }
+
+        outMensagem = (gestorPreferencial != nullptr)
+            ? "Projeto demo (DEM001) carregado com quadro e 3 cartoes."
+            : "Projeto demo carregado! Entre com gestor@demo.com / demo1.";
+        return true;
+    } catch (const exception&) {
+        outMensagem = "Nao foi possivel carregar o projeto demo.";
+        return false;
+    }
+}
