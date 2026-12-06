@@ -301,3 +301,104 @@ void TuiApp::carregarQuadros() {
         q.setIdentificador(id);
         if (svcQuadros->ler(&q)) {
             int af = 0, fz = 0, ft = 0;
+            if (svcCartoes) svcCartoes->lerContagem(id, af, fz, ft);
+            quadros.push_back({q, af, fz, ft});
+        }
+    }
+    if (quadros.empty()) selQuadro = 0;
+    else if (selQuadro >= static_cast<int>(quadros.size())) {
+        selQuadro = static_cast<int>(quadros.size()) - 1;
+    }
+}
+
+void TuiApp::carregarKanban() {
+    for (int c = 0; c < 3; ++c) colunas[c].clear();
+    wipAtual = 0;
+    temCicloMedio = false;
+    temLeadMedio = false;
+
+    if (!svcCartoes || !svcQuadros || quadroAtualId.empty()) return;
+
+    Identificador idQ;
+    idQ.setValor(quadroAtualId);
+    Quadro q;
+    q.setIdentificador(idQ);
+    if (svcQuadros->ler(&q)) {
+        quadroAtualNome = q.getNome().getNome();
+        quadroAtualLimite = q.getLimite().getLimite();
+    }
+
+    const char* nomesEstados[3] = {"A FAZER", "FAZENDO", "FEITO"};
+    for (int c = 0; c < 3; ++c) {
+        Estado est;
+        est.setEstado(nomesEstados[c]);
+        list<CartaoDeAtividade> lista;
+        if (svcCartoes->listarPorQuadroEEstado(idQ, est, &lista)) {
+            for (const auto& crt : lista) {
+                ItemCartao item;
+                item.cartao = crt;
+                Email dev;
+                if (svcCartoes->lerDesenvolvedor(crt.getIdentificador(), &dev)) {
+                    item.emailDev = dev.getEmail();
+                }
+                if (c == 2) {
+                    item.temCiclo = svcCartoes->lerTempoCiclo(crt.getIdentificador(), item.cicloMin);
+                    item.temLead = svcCartoes->lerLeadTime(crt.getIdentificador(), item.leadMin);
+                }
+                colunas[c].push_back(item);
+            }
+        }
+        if (colunas[c].empty()) selCol[c] = 0;
+        else if (selCol[c] >= static_cast<int>(colunas[c].size())) {
+            selCol[c] = static_cast<int>(colunas[c].size()) - 1;
+        }
+    }
+
+    svcCartoes->lerWip(idQ, wipAtual);
+    temCicloMedio = svcCartoes->lerTempoCicloMedio(idQ, cicloMedio);
+    temLeadMedio = svcCartoes->lerLeadTimeMedio(idQ, leadMedio);
+}
+
+void TuiApp::carregarUsuarios() {
+    listaEmails.clear();
+    list<Email> emails;
+    if (svcPessoas && svcPessoas->listar(&emails)) {
+        for (const auto& e : emails) listaEmails.push_back(e.getEmail());
+    }
+    if (listaEmails.empty()) {
+        selUsuario = 0;
+        temPessoaSelecionada = false;
+        return;
+    }
+    if (selUsuario >= static_cast<int>(listaEmails.size())) {
+        selUsuario = static_cast<int>(listaEmails.size()) - 1;
+    }
+    selecionarPessoaAtual();
+}
+
+void TuiApp::selecionarPessoaAtual() {
+    temPessoaSelecionada = false;
+    if (selUsuario < 0 || selUsuario >= static_cast<int>(listaEmails.size())) return;
+    Email e;
+    e.setEmail(listaEmails[selUsuario]);
+    Pessoa p;
+    p.setEmail(e);
+    if (svcPessoas && svcPessoas->ler(&p)) {
+        pessoaSelecionada = p;
+        temPessoaSelecionada = true;
+        if (p.getEmail().getEmail() == emailLogado.getEmail()) {
+            usuNome = p.getNome().getNome();
+            usuSenha.clear();
+            usuPapelIdx = (p.getPapel().getPapel() == "GESTOR") ? 0 : 1;
+            usuErroNome.clear();
+            usuErroSenha.clear();
+        }
+    }
+}
+
+void TuiApp::deslogar() {
+    logado = false;
+    emailLogado = Email();
+    papelLogado = Papel();
+    projetoAtualId.clear();
+    quadroAtualId.clear();
