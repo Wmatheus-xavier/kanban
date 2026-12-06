@@ -560,6 +560,60 @@ void executarTesteFumaca() {
 
         bool falhouGestor = !svcCartoes.criar(c, idQ2, eG2);
         bool okC2 = svcCartoes.criar(c, idQ2, eD2);
+
+        CartaoDeAtividade c3;
+        Nome nc3; nc3.setNome("Cartao Tres");
+        Texto dc3; dc3.setValor("Cartao prioritario.");
+        Prioridade pr3; pr3.setPrioridade("ALTA");
+        c3.setIdentificador(idC3); c3.setNome(nc3); c3.setDescricao(dc3);
+        c3.setPrioridade(pr3); c3.setTamanho(tm); c3.setEstado(est); c3.setEntrada(tEnt);
+        bool okC3 = svcCartoes.criar(c3, idQ2, eD2);
+
+        verificar(32,
+            falhouGestor && okC2 && okC3,
+            "Cartao rejeita GESTOR como dev e cria cartoes validos");
+    }
+
+    // CASO 33 — Exclusao restritiva: projeto com quadro e quadro com cartoes falham
+    {
+        bool falhouProj = !svcProjetos.excluir(idP2);
+        bool falhouQuadro = !svcQuadros.excluir(idQ2);
+        verificar(33,
+            falhouProj && falhouQuadro,
+            "Exclusao restritiva bloqueia projeto com quadros e quadro com cartoes");
+    }
+
+    // CASO 34 — Exclusao de pessoa com vinculos e atualizarPapel com vinculos falham
+    {
+        Papel pD; pD.setPapel("DESENVOLVEDOR");
+        Papel pG; pG.setPapel("GESTOR");
+        bool exclG = !svcPessoas.excluir(eG2);
+        bool exclD = !svcPessoas.excluir(eD2);
+        bool papelG = !svcPessoas.atualizarPapel(eG2, eG2, pD);
+        bool papelD = !svcPessoas.atualizarPapel(eG2, eD2, pG);
+        verificar(34,
+            exclG && exclD && papelG && papelD,
+            "Pessoa com projeto/cartao nao pode ser excluida nem trocar papel");
+    }
+
+    // CASO 35 — Consultas de cartao: lerQuadro, lerDesenvolvedor, listarPorQuadro/Estado/Dev, lerContagem
+    {
+        Identificador qLido;
+        Email dLido;
+        list<CartaoDeAtividade> porQuadro, porEstado, porDev;
+        int af = -1, fz = -1, ft = -1;
+        Estado estAF; estAF.setEstado("A FAZER");
+
+        bool ok1 = svcCartoes.lerQuadro(idC2, &qLido);
+        bool ok2 = svcCartoes.lerDesenvolvedor(idC2, &dLido);
+        bool ok3 = svcCartoes.listarPorQuadro(idQ2, &porQuadro);
+        bool ok4 = svcCartoes.listarPorQuadroEEstado(idQ2, estAF, &porEstado);
+        bool ok5 = svcCartoes.listarPorDesenvolvedor(eD2, &porDev);
+        bool ok6 = svcCartoes.lerContagem(idQ2, af, fz, ft);
+
+        // CAR003 (ALTA) deve vir antes de CAR002 (BAIXA)
+        bool ordemOk = porQuadro.size() == 2 &&
+                       porQuadro.front().getIdentificador().getValor() == "CAR003";
     // -----------------------------------------------------------------------
     // Resultado final
     // -----------------------------------------------------------------------
