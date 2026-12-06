@@ -307,6 +307,25 @@ class IServicosQuadros {
      * @retval false Falha na listagem
      */
     virtual bool listar(list<Identificador>* lista) = 0;
+
+    /**
+     * @brief Le o identificador do projeto ao qual um quadro pertence
+     * @param[in]  quadro  Identificador do quadro
+     * @param[out] projeto Identificador do projeto
+     * @retval true  Projeto encontrado
+     * @retval false Quadro nao encontrado
+     */
+    virtual bool lerProjeto(const Identificador& quadro, Identificador* projeto) = 0;
+
+    /**
+     * @brief Lista os quadros de um projeto, em ordem de identificador
+     * @param[in]  projeto Identificador do projeto
+     * @param[out] lista   Identificadores dos quadros do projeto (sobrescrita)
+     * @retval true  Listagem realizada (lista pode ficar vazia)
+     * @retval false Projeto nao encontrado
+     */
+    virtual bool listarPorProjeto(const Identificador& projeto,
+                                  list<Identificador>* lista) = 0;
 };
 
 /**
@@ -353,7 +372,11 @@ class IServicosCartaoDeAtividade {
      * @param quadro        Identificador do quadro ao qual o cartao pertence
      * @param desenvolvedor Email do desenvolvedor responsavel
      * @retval true  Cartao criado
-     * @retval false Identificador ja existente, quadro inexistente ou desenvolvedor inexistente
+     * @retval false Identificador ja existente, dados incompletos, quadro inexistente,
+     *               desenvolvedor inexistente ou pessoa sem papel DESENVOLVEDOR
+     *
+     * Se entrada estiver vazia o servico grava o instante atual; se inicio/termino
+     * estiverem vazios recebem o valor de entrada (marcadores ate o cartao ser movido).
      */
     virtual bool criar(const CartaoDeAtividade& cartao, const Identificador& quadro,
                        const Email& desenvolvedor) = 0;
