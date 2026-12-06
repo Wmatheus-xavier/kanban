@@ -1513,3 +1513,104 @@ ftxui::Element TuiApp::renderTelaAtual() {
 
     Elements estrutura;
     estrutura.push_back(renderCabecalho(breadcrumb, logado ? emailLogado.getEmail() : "",
+                                        logado ? papelLogado.getPapel() : "", tema));
+    if (logado && tutorial.ativo) {
+        estrutura.push_back(renderBannerTutorial(tutorial, ehGestor(), tema));
+    }
+    estrutura.push_back(corpo | flex);
+    estrutura.push_back(renderBarraMensagem(msgTipo, msgTexto, tema));
+    estrutura.push_back(separator());
+    estrutura.push_back(renderRodape(rodape, tema));
+
+    auto base = vbox(std::move(estrutura)) | bgcolor(tema.fundo);
+
+    if (modal != Modal::NENHUM) {
+        return dbox({
+            base | dim,
+            renderModalAtual() | clear_under | center
+        });
+    }
+    return base;
+}
+
+// ---------------------------------------------------------------------------
+// Tratamento de eventos
+// ---------------------------------------------------------------------------
+
+bool TuiApp::tratarEventoBoasVindas(ftxui::Event ev) {
+    if (ev == ftxui::Event::ArrowUp || ev == ftxui::Event::Character('k')) {
+        selBoasVindas = (selBoasVindas + 3) % 4;
+        return true;
+    }
+    if (ev == ftxui::Event::ArrowDown || ev == ftxui::Event::Character('j')) {
+        selBoasVindas = (selBoasVindas + 1) % 4;
+        return true;
+    }
+    if (ev == ftxui::Event::Return) {
+        if (selBoasVindas == 0) abrirLogin();
+        else if (selBoasVindas == 1) abrirCadastro();
+        else if (selBoasVindas == 2) acaoCarregarDemo();
+        else {
+            acaoConfirmar = AcaoConfirmar::SAIR_PROGRAMA;
+            confTitulo = "Sair do Kanban?";
+            confSubtitulo = "Encerrar a aplicacao.";
+            confBotaoAcao = " Sair ";
+            modal = Modal::CONFIRMAR;
+        }
+        return true;
+    }
+    if (ev == ftxui::Event::Character('d') || ev == ftxui::Event::Character('D')) {
+        acaoCarregarDemo();
+        return true;
+    }
+    if (ev == ftxui::Event::Character('T') || ev == ftxui::Event::Character('t')) {
+        rodarTesteFumaca();
+        return true;
+    }
+    return false;
+}
+
+bool TuiApp::tratarEventoProjetos(ftxui::Event ev) {
+    if (ev == ftxui::Event::ArrowUp || ev == ftxui::Event::Character('k')) {
+        if (!projetos.empty()) selProjeto = (selProjeto > 0) ? selProjeto - 1 : 0;
+        return true;
+    }
+    if (ev == ftxui::Event::ArrowDown || ev == ftxui::Event::Character('j')) {
+        if (!projetos.empty() && selProjeto + 1 < static_cast<int>(projetos.size())) selProjeto++;
+        return true;
+    }
+    if (ev == ftxui::Event::Return && !projetos.empty()) {
+        projetoAtualId = projetos[selProjeto].projeto.getIdentificador().getValor();
+        projetoAtualNome = projetos[selProjeto].projeto.getNome().getNome();
+        selQuadro = 0;
+        carregarQuadros();
+        tela = Tela::QUADROS;
+        return true;
+    }
+    if (ehMouseClique(ev)) {
+        for (size_t i = 0; i < boxesProjetos.size(); ++i) {
+            if (contemPonto(boxesProjetos[i], ev.mouse().x, ev.mouse().y)) {
+                auto agora = chrono::steady_clock::now();
+                bool duplo = (ultimoCliqueIdx == static_cast<int>(i)) &&
+                             (agora - ultimoCliqueTempo < chrono::milliseconds(400));
+                selProjeto = static_cast<int>(i);
+                ultimoCliqueIdx = selProjeto;
+                ultimoCliqueTempo = agora;
+                if (duplo) {
+                    projetoAtualId = projetos[selProjeto].projeto.getIdentificador().getValor();
+                    projetoAtualNome = projetos[selProjeto].projeto.getNome().getNome();
+                    selQuadro = 0;
+                    carregarQuadros();
+                    tela = Tela::QUADROS;
+                }
+                return true;
+            }
+        }
+    }
+    if (ev == ftxui::Event::Character('r')) {
+        carregarProjetos();
+        definirMensagem(TipoMensagem::SUCESSO, "Projetos atualizados.");
+        return true;
+    }
+    if (ehGestor()) {
+        if (ev == ftxui::Event::Character('n')) { abrirFormProjeto(false); return true; }
