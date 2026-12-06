@@ -169,3 +169,88 @@ g++ -std=c++17 -Wall -Wextra -I. -I/tmp/ftxui/include \
 ```
 
 ### Opção 3 — Code::Blocks (`kanban.cbp`)
+
+1. Abra [`kanban.cbp`](kanban.cbp) no Code::Blocks (MinGW-w64 / GCC >= 9).
+2. Configure os diretórios de *include* (`ftxui/include`) e as bibliotecas estáticas do FTXUI v5.0.0 nas opções de build.
+3. Compile com **F9**.
+
+---
+
+## Como Executar e Usar o Projeto Demo
+
+```bash
+./kanban                # Abre a interface TUI (ou ./build/kanban)
+NO_COLOR=1 ./kanban     # Modo sem cores
+LC_ALL=C ./kanban       # Fallback ASCII para terminais sem UTF-8
+```
+
+- **Projeto Demo rápido:** na tela de **Boas-vindas**, pressione **`d`** (ou selecione **Carregar projeto demo**). O sistema cria automaticamente `DEM001` (`QDR001`, cartões `CRT001`–`CRT003`) com acesso rápido (`gestor@demo.com` / `demo1`).
+- **Terminal mínimo recomendado:** `80×24` (abaixo disso a TUI exibe um aviso amigável de redimensionamento).
+
+---
+
+## Atalhos Principais
+
+| Tecla / Ação | Onde funciona | Ação |
+|---|---|---|
+| `Tab` / `Shift+Tab` / Setas | Todas as telas | Navegar entre colunas, cartões e campos |
+| `Enter` / Duplo clique | Listas e Quadro | Abrir projeto, quadro ou detalhes do cartão |
+| `N` | Projetos, Quadros, Quadro Kanban | Criar novo item (Gestor) |
+| `E` / `Delete` | Listas e Cartão | Editar / Excluir item selecionado (Gestor) |
+| `M` / `→` | Quadro Kanban | Avançar cartão (`A FAZER → FAZENDO → FEITO`) |
+| `U` / `P` | Projetos / Quadro | Gestão de usuários / Minha conta |
+| `F1` ou `?` | Qualquer tela | Ajuda contextual e Glossário |
+| `F3` | Após login | Abrir / retomar Tutorial interativo |
+| `Esc` | Modais e telas | Fechar modal / voltar |
+
+---
+
+## Regras de Validação (11 Domínios)
+
+| Domínio | Regra | Exemplo |
+|---|---|---|
+| `Identificador` | Exatamente 3 letras + 3 dígitos | `PRJ001`, `QDR001` |
+| `Nome` | 1 a 15 letras ASCII e espaços (sem acento) | `Joao Silva` |
+| `Texto` | 1 a 30 caracteres; inicia com maiúscula e termina com `.` | `Criar tela de login.` |
+| `Email` | Letras minúsculas, dígitos, `.` e `-` com `@` e domínio | `nome@dominio.com` |
+| `Senha` | Exatamente 5 caracteres (ao menos 1 letra e 1 dígito) | `abc12` |
+| `Papel` | `GESTOR` ou `DESENVOLVEDOR` | `GESTOR` |
+| `Estado` | `A FAZER`, `FAZENDO` ou `FEITO` | `FAZENDO` |
+| `Prioridade` | `ALTA`, `MEDIA` ou `BAIXA` | `ALTA` |
+| `Tamanho` | `GRANDE`, `MEDIO` ou `PEQUENO` | `MEDIO` |
+| `Timestamp` | `D[D]-MES-AAAA-HH:MM` (ano `2000`–`2099`) | `5-JAN-2026-09:00` |
+| `Limite` | Inteiro de `1` a `25` (limite WIP do quadro) | `3` |
+
+---
+
+## Testes Automatizados e Verificação Manual
+
+Execute a suíte completa de **42 testes de fumaça** sem precisar de terminal interativo:
+
+```bash
+./kanban --teste
+```
+
+Saída esperada:
+```text
+Casos:  42  Passou: 42  Falhou: 0
+RESULTADO: PASSED
+```
+
+- Também é possível rodar pela tela de Boas-vindas pressionando **`T`**.
+- Para validação visual por tela, papel e tamanho de terminal, siga [`ROTEIRO_TESTES_UI.md`](ROTEIRO_TESTES_UI.md).
+
+---
+
+## Documentação Adicional e Doxygen
+
+```bash
+doxygen Doxyfile
+# Abra docs/html/index.html no navegador
+```
+
+- [`README_USUARIO.md`](README_USUARIO.md) — Manual do usuário final com telas em ASCII
+- [`ROTEIRO_TESTES_UI.md`](ROTEIRO_TESTES_UI.md) — Roteiro de testes manuais da TUI
+- [`CHANGELOG.md`](CHANGELOG.md) — Registro de mudanças da versão `2.0.0`
+- [`README.txt`](README.txt) — Documentação técnica complementar
+- [`checklist_compilacao.txt`](checklist_compilacao.txt) — Checklist de compilação Linux/Windows
