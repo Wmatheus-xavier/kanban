@@ -1816,3 +1816,104 @@ bool TuiApp::tratarEventoKanban(ftxui::Event ev) {
             confBotaoAcao = " Excluir ";
             modal = Modal::CONFIRMAR;
             return true;
+        }
+    }
+    if (ev == ftxui::Event::Escape) {
+        tela = Tela::QUADROS;
+        carregarQuadros();
+        return true;
+    }
+    return false;
+}
+
+bool TuiApp::tratarEventoUsuarios(ftxui::Event ev) {
+    if (ehCtrl(ev, '\x13') && temPessoaSelecionada &&
+        pessoaSelecionada.getEmail().getEmail() == emailLogado.getEmail()) {
+        salvarMeuPerfil();
+        return true;
+    }
+    if (ev == ftxui::Event::Escape) {
+        tela = Tela::PROJETOS;
+        carregarProjetos();
+        return true;
+    }
+    if (ehMouseClique(ev)) {
+        for (size_t i = 0; i < boxesUsuarios.size(); ++i) {
+            if (contemPonto(boxesUsuarios[i], ev.mouse().x, ev.mouse().y)) {
+                selUsuario = static_cast<int>(i);
+                selecionarPessoaAtual();
+                return true;
+            }
+        }
+    }
+    if (temPessoaSelecionada &&
+        pessoaSelecionada.getEmail().getEmail() == emailLogado.getEmail()) {
+        if (compUsuarios->OnEvent(ev)) {
+            validarCamposUsuario(false);
+            return true;
+        }
+    }
+    if (ev == ftxui::Event::ArrowUp || ev == ftxui::Event::Character('k')) {
+        if (!listaEmails.empty() && selUsuario > 0) {
+            selUsuario--;
+            selecionarPessoaAtual();
+        }
+        return true;
+    }
+    if (ev == ftxui::Event::ArrowDown || ev == ftxui::Event::Character('j')) {
+        if (!listaEmails.empty() && selUsuario + 1 < static_cast<int>(listaEmails.size())) {
+            selUsuario++;
+            selecionarPessoaAtual();
+        }
+        return true;
+    }
+    return false;
+}
+
+bool TuiApp::tratarEvento(ftxui::Event ev) {
+    // Limpa erro anterior ao pressionar tecla nao-mouse
+    if (!ev.is_mouse() && msgTipo == TipoMensagem::ERRO && !msgRecemDefinida) {
+        msgTipo = TipoMensagem::NENHUMA;
+        msgTexto.clear();
+    }
+    msgRecemDefinida = false;
+
+    // Ctrl+Q: confirmar saida do programa em qualquer tela
+    if (ehCtrl(ev, '\x11')) {
+        if (modal == Modal::CONFIRMAR && acaoConfirmar == AcaoConfirmar::SAIR_PROGRAMA) {
+            screen.Exit();
+            return true;
+        }
+        acaoConfirmar = AcaoConfirmar::SAIR_PROGRAMA;
+        confTitulo = "Sair do Kanban?";
+        confSubtitulo = "Encerrar a aplicacao.";
+        confBotaoAcao = " Sair ";
+        modal = Modal::CONFIRMAR;
+        return true;
+    }
+
+    // Ctrl+L: deslogar quando autenticado
+    if (ehCtrl(ev, '\x0c') && logado && modal == Modal::NENHUM) {
+        acaoConfirmar = AcaoConfirmar::DESLOGAR;
+        confTitulo = "Sair da conta?";
+        confSubtitulo = emailLogado.getEmail();
+        confBotaoAcao = " Deslogar ";
+        modal = Modal::CONFIRMAR;
+        return true;
+    }
+
+    // F1 ou '?' abre Ajuda
+    if (ev == ftxui::Event::F1 ||
+        (ev == ftxui::Event::Character('?') && modal == Modal::NENHUM && tela != Tela::USUARIOS)) {
+        telaAnteriorAjuda = tela;
+        abaAjuda = AbaAjuda::ATALHOS;
+        modal = Modal::AJUDA;
+        compAjuda->ChildAt(0)->TakeFocus();
+        return true;
+    }
+
+    // F3 abre ou controla o Tutorial
+    if (ev == ftxui::Event::F3 && modal == Modal::NENHUM) {
+        abrirTutorial();
+        return true;
+    }
