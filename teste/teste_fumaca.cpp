@@ -723,6 +723,61 @@ void executarTesteFumaca() {
         Persistencia::Resultado res = pNovo.carregar();
 
         CntrServicosCartaoDeAtividade svcCNovo(&cc, &cq, &cp);
+        int af = -1, fz = -1, ft = -1;
+        svcCNovo.lerContagem(idQ2, af, fz, ft);
+
+        verificar(41,
+            salvou && res == Persistencia::Resultado::CARREGADO &&
+            cp.listar().size() == 3 && cj.listar().size() == 1 &&
+            cq.listar().size() == 1 && af == 0 && fz == 1 && ft == 1,
+            "Persistencia salva e carrega containers e relacoes");
+    }
+
+    // CASO 42 — Persistencia: recuperacao de .bak e tratamento de arquivo corrompido
+    {
+        {
+            Persistencia pOrig(arqDados, &cntrPessoas, &cntrProjetos, &cntrQuadros, &cntrCartoes);
+            pOrig.salvar();
+            pOrig.salvar(); // garante arqBak valido
+        }
+        {
+            ofstream out(arqDados, ios::trunc);
+            out << "LIXO_CORROMPIDO\n";
+        }
+
+        ContainerPessoas cp1;
+        ContainerProjetos cj1;
+        ContainerQuadros cq1;
+        ContainerCartoes cc1;
+        Persistencia pRec(arqDados, &cp1, &cj1, &cq1, &cc1);
+        Persistencia::Resultado resBak = pRec.carregar();
+
+        {
+            ofstream out(arqDados, ios::trunc);
+            out << "CORROMPIDO_TOTAL\n";
+        }
+        std::remove(arqBak.c_str());
+
+        ContainerPessoas cp2;
+        ContainerProjetos cj2;
+        ContainerQuadros cq2;
+        ContainerCartoes cc2;
+        Persistencia pCorr(arqDados, &cp2, &cj2, &cq2, &cc2);
+        Persistencia::Resultado resCorr = pCorr.carregar();
+
+        std::remove(arqDados.c_str());
+        std::remove(arqBak.c_str());
+        std::remove(arqTmp.c_str());
+        std::remove(arqCorr.c_str());
+
+        verificar(42,
+            resBak == Persistencia::Resultado::RECUPERADO_BACKUP &&
+            cp1.listar().size() == 3 &&
+            resCorr == Persistencia::Resultado::CORROMPIDO &&
+            cp2.listar().empty(),
+            "Persistencia recupera de .bak e isola arquivo corrompido");
+    }
+
     // -----------------------------------------------------------------------
     // Resultado final
     // -----------------------------------------------------------------------
