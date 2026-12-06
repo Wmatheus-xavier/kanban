@@ -1210,3 +1210,104 @@ ftxui::Element TuiApp::renderUsuarios() {
     boxesUsuarios.resize(listaEmails.size());
     Elements listaEl;
     for (size_t i = 0; i < listaEmails.size(); ++i) {
+        bool sel = (static_cast<int>(i) == selUsuario);
+        string label = listaEmails[i];
+        if (label == emailLogado.getEmail()) label += " (voce)";
+        string pref = sel ? (tema.symSel + " ") : "  ";
+        auto row = text(pref + label) | reflect(boxesUsuarios[i]);
+        if (sel) row = row | bold | color(tema.selecionadoTexto) | bgcolor(tema.selecionadoFundo) | focus;
+        else row = row | color(tema.texto);
+        listaEl.push_back(row);
+    }
+
+    auto painelEsq = window(text(" Pessoas ") | bold | color(tema.foco),
+                            vbox(std::move(listaEl)) | yframe | flex) |
+                     color(tema.borda) | size(WIDTH, EQUAL, 32);
+
+    Element painelDir;
+    if (!temPessoaSelecionada) {
+        painelDir = window(text(" Perfil ") | bold,
+                           text("Selecione uma pessoa.") | color(tema.textoSuave) | center) |
+                    color(tema.borda) | flex;
+    } else if (pessoaSelecionada.getEmail().getEmail() == emailLogado.getEmail()) {
+        Element campoPapel = ehGestor()
+            ? compUsuarios->ChildAt(2)->Render()
+            : text(pessoaSelecionada.getPapel().getPapel()) | color(tema.desabilitado);
+
+        painelDir = window(text(" Meu perfil ") | bold | color(tema.foco),
+            vbox({
+                renderCampoForm("E-mail", text(emailLogado.getEmail() + " (fixo)") | color(tema.textoSuave), "", "", tema),
+                text(""),
+                renderCampoForm("Nome", compUsuarios->ChildAt(0)->Render(), "1-15 letras sem acento", usuErroNome, tema),
+                text(""),
+                renderCampoForm("Senha", compUsuarios->ChildAt(1)->Render(), "5 chars (deixe vazio p/ manter)", usuErroSenha, tema),
+                text(""),
+                renderCampoForm("Papel", campoPapel, "", "", tema),
+                text(""),
+                compUsuarios->ChildAt(3)->Render()
+            })) | color(tema.foco) | flex;
+    } else {
+        painelDir = window(text(" Dados da pessoa ") | bold,
+            vbox({
+                renderCampoForm("E-mail", text(pessoaSelecionada.getEmail().getEmail()) | color(tema.texto), "", "", tema),
+                text(""),
+                renderCampoForm("Nome", text(pessoaSelecionada.getNome().getNome()) | color(tema.texto), "", "", tema),
+                text(""),
+                renderCampoForm("Papel", text(pessoaSelecionada.getPapel().getPapel()) | color(tema.texto), "", "", tema),
+                text(""),
+                text(" Edicao e exclusao permitidas apenas na propria conta.") | color(tema.textoSuave)
+            })) | color(tema.borda) | flex;
+    }
+
+    return hbox({painelEsq, painelDir}) | flex;
+}
+
+ftxui::Element TuiApp::renderModalAjuda() {
+    return renderModalAjudaContextual(static_cast<int>(telaAnteriorAjuda),
+                                      ehGestor(),
+                                      logado,
+                                      abaAjuda,
+                                      compAjuda->ChildAt(0),
+                                      compAjuda->ChildAt(1),
+                                      compAjuda->ChildAt(2),
+                                      screen.dimx(),
+                                      tema);
+}
+
+ftxui::Element TuiApp::renderModalMetricas() {
+    using namespace ftxui;
+    string vazioInfo = tema.symTraco + " (nenhum cartao concluido)";
+    string txtCiclo = temCicloMedio ? formatarMinutos(true, cicloMedio, tema) : vazioInfo;
+    string txtLead = temLeadMedio ? formatarMinutos(true, leadMedio, tema) : vazioInfo;
+
+    return bordaModal(vbox({
+        text(" Metricas do Quadro ") | bold | color(tema.foco) | center,
+        separator(),
+        renderCampoForm("Quadro", text(quadroAtualId + " " + quadroAtualNome) | color(tema.texto), "", "", tema),
+        text(""),
+        renderCampoForm("WIP atual", renderBarraWip(wipAtual, quadroAtualLimite, tema), "", "", tema),
+        text(""),
+        renderCampoForm("Ciclo medio", text(txtCiclo) | color(tema.texto), "", "", tema),
+        text(""),
+        renderCampoForm("Lead medio", text(txtLead) | color(tema.texto), "", "", tema),
+        text(""),
+        compBotaoFecharModal->Render() | center
+    }) | size(WIDTH, EQUAL, 54), tema) | color(tema.foco) | bgcolor(tema.fundo);
+}
+
+ftxui::Element TuiApp::renderModalTesteFumaca() {
+    using namespace ftxui;
+    Elements linhas;
+    istringstream iss(smokeSaida);
+    string l;
+    while (getline(iss, l)) {
+        Color c = tema.texto;
+        if (l.find("[OK]") != string::npos) c = tema.sucesso;
+        else if (l.find("[FALHA]") != string::npos) c = tema.erro;
+        linhas.push_back(text(l) | color(c));
+    }
+    return bordaModal(vbox({
+        text(" Teste de Fumaca ") | bold | color(tema.foco) | center,
+        separator(),
+        vbox(std::move(linhas)) | yframe | size(HEIGHT, LESS_THAN, max(10, screen.dimy() - 8)),
+        text(""),
