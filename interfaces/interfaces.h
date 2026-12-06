@@ -393,7 +393,7 @@ class IServicosCartaoDeAtividade {
      * @brief Atualiza nome, descricao, prioridade e tamanho do cartao
      * @param cartao Cartao com identificador existente e novos dados
      * @retval true  Atualizado com sucesso
-     * @retval false Cartao nao encontrado ou dados invalidos
+     * @retval false Cartao nao encontrado ou dados incompletos
      */
     virtual bool atualizar(const CartaoDeAtividade& cartao) = 0;
 
@@ -472,6 +472,92 @@ class IServicosCartaoDeAtividade {
      * @retval false Quadro nao encontrado
      */
     virtual bool lerWip(const Identificador& quadro, int& wip) = 0;
+
+    /**
+     * @brief Move um cartao informando o motivo quando a movimentacao falha
+     *
+     * Mesma regra de mover(); util para a interface exibir mensagem clara.
+     *
+     * @param[in]  cartao  Identificador do cartao
+     * @param[in]  destino Estado de destino
+     * @param[in]  momento Instante da movimentacao
+     * @param[out] motivo  Texto em portugues com a causa da falha (pode ser nullptr)
+     * @retval true  Cartao movido
+     * @retval false Falha (ver motivo)
+     */
+    virtual bool moverComMotivo(const Identificador& cartao, const Estado& destino,
+                                const Timestamp& momento, string* motivo) = 0;
+
+    /**
+     * @brief Le o quadro ao qual um cartao pertence
+     * @param[in]  cartao Identificador do cartao
+     * @param[out] quadro Identificador do quadro
+     * @retval true  Encontrado
+     * @retval false Cartao nao encontrado
+     */
+    virtual bool lerQuadro(const Identificador& cartao, Identificador* quadro) = 0;
+
+    /**
+     * @brief Le o email do desenvolvedor responsavel por um cartao
+     * @param[in]  cartao        Identificador do cartao
+     * @param[out] desenvolvedor Email do desenvolvedor
+     * @retval true  Encontrado
+     * @retval false Cartao nao encontrado
+     */
+    virtual bool lerDesenvolvedor(const Identificador& cartao, Email* desenvolvedor) = 0;
+
+    /**
+     * @brief Lista os cartoes completos de um quadro, ordenados
+     *
+     * Ordem: prioridade (ALTA, MEDIA, BAIXA), depois entrada (mais antiga primeiro),
+     * depois identificador.
+     *
+     * @param[in]  quadro Identificador do quadro
+     * @param[out] lista  Cartoes do quadro (sobrescrita)
+     * @retval true  Listagem realizada (lista pode ficar vazia)
+     * @retval false Quadro nao encontrado
+     */
+    virtual bool listarPorQuadro(const Identificador& quadro,
+                                 list<CartaoDeAtividade>* lista) = 0;
+
+    /**
+     * @brief Lista os cartoes de um quadro em um estado (coluna), ordenados
+     *
+     * Mesma ordem de listarPorQuadro().
+     *
+     * @param[in]  quadro Identificador do quadro
+     * @param[in]  estado Estado (coluna) a filtrar
+     * @param[out] lista  Cartoes filtrados (sobrescrita)
+     * @retval true  Listagem realizada (lista pode ficar vazia)
+     * @retval false Quadro nao encontrado
+     */
+    virtual bool listarPorQuadroEEstado(const Identificador& quadro, const Estado& estado,
+                                        list<CartaoDeAtividade>* lista) = 0;
+
+    /**
+     * @brief Lista os cartoes de um desenvolvedor (todos os quadros), ordenados
+     *
+     * Mesma ordem de listarPorQuadro().
+     *
+     * @param[in]  desenvolvedor Email do desenvolvedor
+     * @param[out] lista         Cartoes do desenvolvedor (sobrescrita)
+     * @retval true  Listagem realizada (lista pode ficar vazia)
+     * @retval false Desenvolvedor nao encontrado
+     */
+    virtual bool listarPorDesenvolvedor(const Email& desenvolvedor,
+                                        list<CartaoDeAtividade>* lista) = 0;
+
+    /**
+     * @brief Conta os cartoes de um quadro em cada coluna
+     * @param[in]  quadro  Identificador do quadro
+     * @param[out] aFazer  Cartoes em A FAZER
+     * @param[out] fazendo Cartoes em FAZENDO (= WIP)
+     * @param[out] feito   Cartoes em FEITO
+     * @retval true  Contagem realizada
+     * @retval false Quadro nao encontrado
+     */
+    virtual bool lerContagem(const Identificador& quadro, int& aFazer, int& fazendo,
+                             int& feito) = 0;
 };
 
 /**
