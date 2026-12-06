@@ -182,7 +182,8 @@ class IServicosProjetos {
      * @param projeto Projeto a ser criado
      * @param gestor  Email do gestor responsavel pelo projeto
      * @retval true  Projeto criado
-     * @retval false Identificador ja existente ou gestor inexistente
+     * @retval false Identificador ja existente, dados incompletos, termino anterior ao
+     *               inicio, gestor inexistente ou pessoa que nao tem papel GESTOR
      */
     virtual bool criar(const Projeto& projeto, const Email& gestor) = 0;
 
@@ -198,7 +199,7 @@ class IServicosProjetos {
      * @brief Atualiza os dados de um projeto
      * @param projeto Projeto com identificador existente e novos dados
      * @retval true  Atualizado com sucesso
-     * @retval false Projeto nao encontrado ou dados invalidos
+     * @retval false Projeto nao encontrado, dados incompletos ou termino anterior ao inicio
      */
     virtual bool atualizar(const Projeto& projeto) = 0;
 
