@@ -85,6 +85,7 @@ bool ContainerCartoes::remover(const Identificador& identificador) {
     dados.erase(it);
     quadros.erase(chave);
     desenvolvedores.erase(chave);
+    notificar();
     return true;
 }
 
@@ -113,6 +114,19 @@ list<CartaoDeAtividade> ContainerCartoes::listarPorQuadro(const Identificador& q
     return resultado;
 }
 
+list<CartaoDeAtividade> ContainerCartoes::listarPorDesenvolvedor(const Email& email) const {
+    list<CartaoDeAtividade> resultado;
+    for (auto& par : desenvolvedores) {
+        if (par.second == email.getEmail()) {
+            auto it = dados.find(par.first);
+            if (it != dados.end()) {
+                resultado.push_back(it->second);
+            }
+        }
+    }
+    return resultado;
+}
+
 bool ContainerCartoes::quadroTemCartoes(const Identificador& quadro) const {
     for (auto& par : quadros) {
         if (par.second == quadro.getValor()) return true;
@@ -131,6 +145,50 @@ bool ContainerCartoes::desenvolvedorTemCartoes(const Email& email) const {
 // CntrServicosCartaoDeAtividade
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Auxiliares internos
+// ---------------------------------------------------------------------------
+
+/// Verifica se os campos editaveis do cartao foram preenchidos (nao vazios).
+static bool dadosCartaoCompletos(const CartaoDeAtividade& c) {
+    return !c.getIdentificador().getValor().empty() && !c.getNome().getNome().empty() &&
+           !c.getDescricao().getValor().empty() &&
+           !c.getPrioridade().getPrioridade().empty() &&
+           !c.getTamanho().getTamanho().empty();
+}
+
+/// Converte um Timestamp em minutos; false se vazio ou malformado.
+static bool paraMinutos(const Timestamp& t, long* minutos) {
+    try {
+        *minutos = timestampParaMinutos(t.getValor());
+        return true;
+    } catch (const invalid_argument&) {
+        return false;
+    }
+}
+
+/// Posicao da prioridade na ordenacao (ALTA primeiro).
+static int ordemPrioridade(const CartaoDeAtividade& c) {
+    const string p = c.getPrioridade().getPrioridade();
+    if (p == "ALTA")  return 0;
+    if (p == "MEDIA") return 1;
+    return 2;
+}
+
+/// Ordena por prioridade, entrada (mais antiga primeiro) e identificador.
+static void ordenarCartoes(list<CartaoDeAtividade>* lista) {
+    lista->sort([](const CartaoDeAtividade& a, const CartaoDeAtividade& b) {
+        int pa = ordemPrioridade(a);
+        int pb = ordemPrioridade(b);
+        if (pa != pb) return pa < pb;
+        long ea = 0, eb = 0;
+        paraMinutos(a.getEntrada(), &ea);
+        paraMinutos(b.getEntrada(), &eb);
+        if (ea != eb) return ea < eb;
+        return a.getIdentificador().getValor() < b.getIdentificador().getValor();
+    });
+}
+
 CntrServicosCartaoDeAtividade::CntrServicosCartaoDeAtividade(ContainerCartoes* cntrCartoes,
                                                               ContainerQuadros* cntrQuadros,
                                                               ContainerPessoas* cntrPessoas)
@@ -140,7 +198,6 @@ bool CntrServicosCartaoDeAtividade::criar(const CartaoDeAtividade& cartao,
                                            const Identificador& quadro,
                                            const Email& desenvolvedor) {
     if (!cntrQuadros->existe(quadro)) return false;
-    if (!cntrPessoas->existe(desenvolvedor)) return false;
     if (cartao.getEstado().getEstado() != "A FAZER") return false;
     return cntrCartoes->incluir(cartao, quadro, desenvolvedor);
 }
