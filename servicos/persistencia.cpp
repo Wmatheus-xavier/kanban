@@ -119,3 +119,64 @@ bool lerArquivo(const string& caminho, Dados* dados, string* erro) {
                 Projeto p;
                 p.setIdentificador(mkId(f[1]));
                 p.setNome(mkNome(f[2]));
+                p.setDescricao(mkTexto(f[3]));
+                p.setInicio(mkTs(f[4]));
+                p.setTermino(mkTs(f[5]));
+                if (!chavesJ.insert(f[1]).second) throw invalid_argument("projeto duplicado");
+                dados->projetos.push_back(make_pair(p, mkEmail(f[6])));
+                registros++;
+            } else if (tipo == "Q" && f.size() == 5) {
+                Quadro q;
+                q.setIdentificador(mkId(f[1]));
+                q.setNome(mkNome(f[2]));
+                q.setLimite(mkLimite(f[3]));
+                if (!chavesQ.insert(f[1]).second) throw invalid_argument("quadro duplicado");
+                dados->quadros.push_back(make_pair(q, mkId(f[4])));
+                registros++;
+            } else if (tipo == "C" && f.size() == 12) {
+                Dados::Cartao c;
+                c.cartao.setIdentificador(mkId(f[1]));
+                c.cartao.setNome(mkNome(f[2]));
+                c.cartao.setDescricao(mkTexto(f[3]));
+                c.cartao.setPrioridade(mkPrio(f[4]));
+                c.cartao.setEstado(mkEstado(f[5]));
+                c.cartao.setTamanho(mkTam(f[6]));
+                c.cartao.setEntrada(mkTs(f[7]));
+                c.cartao.setInicio(mkTs(f[8]));
+                c.cartao.setTermino(mkTs(f[9]));
+                c.quadro = mkId(f[10]);
+                c.dev    = mkEmail(f[11]);
+                if (!chavesC.insert(f[1]).second) throw invalid_argument("cartao duplicado");
+                dados->cartoes.push_back(c);
+                registros++;
+            } else if (tipo == "FIM" && f.size() == 2) {
+                if (f[1] != to_string(registros)) throw invalid_argument("contagem de registros");
+                temFim = true;
+            } else {
+                throw invalid_argument("registro desconhecido ou incompleto");
+            }
+        }
+        if (numero == 0 || !temFim) throw invalid_argument("arquivo truncado (sem FIM)");
+
+        // Integridade referencial
+        map<string, string> papeis;
+        for (const Pessoa& p : dados->pessoas) {
+            papeis[p.getEmail().getEmail()] = p.getPapel().getPapel();
+        }
+        for (const auto& par : dados->projetos) {
+            auto it = papeis.find(par.second.getEmail());
+            if (it == papeis.end() || it->second != "GESTOR") {
+                throw invalid_argument("projeto com gestor invalido");
+            }
+        }
+        for (const auto& par : dados->quadros) {
+            if (!chavesJ.count(par.second.getValor())) {
+                throw invalid_argument("quadro com projeto inexistente");
+            }
+        }
+        for (const auto& c : dados->cartoes) {
+            if (!chavesQ.count(c.quadro.getValor())) {
+                throw invalid_argument("cartao com quadro inexistente");
+            }
+            auto it = papeis.find(c.dev.getEmail());
+            if (it == papeis.end() || it->second != "DESENVOLVEDOR") {
