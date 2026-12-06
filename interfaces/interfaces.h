@@ -218,6 +218,15 @@ class IServicosProjetos {
      * @retval false Falha na listagem
      */
     virtual bool listar(list<Identificador>* lista) = 0;
+
+    /**
+     * @brief Le o email do gestor responsavel por um projeto
+     * @param[in]  projeto Identificador do projeto
+     * @param[out] gestor  Email do gestor
+     * @retval true  Gestor encontrado
+     * @retval false Projeto nao encontrado
+     */
+    virtual bool lerGestor(const Identificador& projeto, Email* gestor) = 0;
 };
 
 /**
@@ -263,7 +272,7 @@ class IServicosQuadros {
      * @param quadro  Quadro a ser criado
      * @param projeto Identificador do projeto ao qual o quadro pertence
      * @retval true  Quadro criado
-     * @retval false Identificador ja existente ou projeto inexistente
+     * @retval false Identificador ja existente, dados incompletos ou projeto inexistente
      */
     virtual bool criar(const Quadro& quadro, const Identificador& projeto) = 0;
 
