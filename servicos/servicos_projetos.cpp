@@ -87,9 +87,24 @@ CntrServicosProjetos::CntrServicosProjetos(ContainerProjetos* cntrProjetos,
                                             ContainerQuadros*  cntrQuadros)
     : cntrProjetos(cntrProjetos), cntrPessoas(cntrPessoas), cntrQuadros(cntrQuadros) {}
 
+// Projeto valido: todos os campos preenchidos e termino nao anterior ao inicio.
+static bool projetoValido(const Projeto& p) {
+    if (p.getIdentificador().getValor().empty() || p.getNome().getNome().empty() ||
+        p.getDescricao().getValor().empty() || p.getInicio().getValor().empty() ||
+        p.getTermino().getValor().empty()) {
+        return false;
+    }
+    return timestampParaMinutos(p.getTermino().getValor()) >=
+           timestampParaMinutos(p.getInicio().getValor());
+}
+
 bool CntrServicosProjetos::criar(const Projeto& projeto, const Email& gestor) {
-    // Gestor deve existir
-    if (!cntrPessoas->existe(gestor)) return false;
+    if (!projetoValido(projeto)) return false;
+    // Gestor deve existir e ter papel GESTOR
+    Pessoa g;
+    g.setEmail(gestor);
+    if (!cntrPessoas->pesquisar(&g)) return false;
+    if (g.getPapel().getPapel() != "GESTOR") return false;
     return cntrProjetos->incluir(projeto, gestor);
 }
 
@@ -99,6 +114,7 @@ bool CntrServicosProjetos::ler(Projeto* projeto) {
 
 bool CntrServicosProjetos::atualizar(const Projeto& projeto) {
     if (!cntrProjetos->existe(projeto.getIdentificador())) return false;
+    if (!projetoValido(projeto)) return false;
     return cntrProjetos->atualizar(projeto);
 }
 
@@ -112,4 +128,8 @@ bool CntrServicosProjetos::excluir(const Identificador& identificador) {
 bool CntrServicosProjetos::listar(list<Identificador>* lista) {
     *lista = cntrProjetos->listar();
     return true;
+}
+
+bool CntrServicosProjetos::lerGestor(const Identificador& projeto, Email* gestor) {
+    return cntrProjetos->pesquisarGestor(projeto, gestor);
 }
