@@ -7,6 +7,7 @@
 #define KANBAN_INTERFACES_H
 
 #include <list>
+#include <string>
 #include "dominio/dominios.h"
 #include "entidades/entidades.h"
 
@@ -91,7 +92,11 @@ class IServicosPessoas {
     virtual bool ler(Pessoa* pessoa) = 0;
 
     /**
-     * @brief Atualiza os dados de uma pessoa
+     * @brief Atualiza os dados de uma pessoa (nome e senha)
+     *
+     * O papel NAO pode ser alterado por este metodo (evita escalada de
+     * privilegio); para trocar o papel use atualizarPapel().
+     *
      * @param pessoa Pessoa com email existente e novos dados
      * @retval true  Atualizado com sucesso
      * @retval false Pessoa nao encontrada ou dados invalidos
