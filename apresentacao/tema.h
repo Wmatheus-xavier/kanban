@@ -52,3 +52,58 @@ struct Tema {
     string symAviso = "⚠";                                    ///< Simbolo de aviso
     string symSel = "›";                                      ///< Prefixo de item selecionado
     string symTempo = "⏱";                                    ///< Simbolo de tempo/ciclo
+    string symReticencias = "…";                              ///< Reticencias de truncamento
+    string symSetaDir = "›";                                  ///< Seta de navegacao para direita
+    string symPrioAlta = "▲";                                 ///< Simbolo de prioridade ALTA
+    string symPrioMedia = "●";                                ///< Simbolo de prioridade MEDIA
+    string symPrioBaixa = "▼";                                ///< Simbolo de prioridade BAIXA
+    string symWipCheio = "▰";                                 ///< Bloco preenchido da barra WIP
+    string symWipVazio = "▱";                                 ///< Bloco vazio da barra WIP
+    string symSep = "·";                                      ///< Separador de rodape
+    string symTraco = "—";                                    ///< Traco para valores ausentes
+};
+
+/**
+ * @brief Verifica se uma string contem outra (case-insensitive simples ASCII)
+ * @param texto Texto onde buscar
+ * @param sub   Subtexto esperado em minusculas
+ * @return true se encontrado
+ */
+inline bool contemCaseInsensitive(const char* texto, const string& sub) {
+    if (!texto) return false;
+    string s(texto);
+    for (char& c : s) {
+        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+    }
+    return s.find(sub) != string::npos;
+}
+
+/**
+ * @brief Detecta se o terminal atual suporta codificacao UTF-8
+ * @return true se LC_ALL, LC_CTYPE ou LANG indicar UTF-8
+ */
+inline bool terminalUtf8() {
+    const char* vars[] = {getenv("LC_ALL"), getenv("LC_CTYPE"), getenv("LANG")};
+    for (const char* v : vars) {
+        if (v && v[0] != '\0') {
+            return contemCaseInsensitive(v, "utf-8") || contemCaseInsensitive(v, "utf8");
+        }
+    }
+    return false;
+}
+
+/**
+ * @brief Detecta capacidades do terminal e constroi o Tema correspondente
+ * @return Estrutura Tema configurada para truecolor/16 cores e UTF-8/ASCII
+ */
+inline Tema detectarTema() {
+    Tema t;
+    const char* noColor = getenv("NO_COLOR");
+    t.semCor = (noColor != nullptr && noColor[0] != '\0');
+
+    const char* colorTerm = getenv("COLORTERM");
+    t.truecolor = !t.semCor &&
+                  (contemCaseInsensitive(colorTerm, "truecolor") ||
+                   contemCaseInsensitive(colorTerm, "24bit"));
+
+    t.utf8 = terminalUtf8();
