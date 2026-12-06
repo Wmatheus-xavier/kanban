@@ -6,6 +6,7 @@
 #ifndef KANBAN_SERVICOS_QUADROS_H
 #define KANBAN_SERVICOS_QUADROS_H
 
+#include <functional>
 #include <map>
 #include <list>
 #include "interfaces/interfaces.h"
@@ -27,7 +28,15 @@ class ContainerQuadros {
   private:
     map<string, Quadro>  dados;    ///< identificador.getValor() -> Quadro
     map<string, string>  projetos; ///< identificador do quadro -> identificador do projeto
+    function<void()>     aoAlterar; ///< Observador chamado apos cada alteracao (persistencia)
+    void notificar() const { if (aoAlterar) aoAlterar(); }
   public:
+    /**
+     * @brief Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido
+     * @param observador Funcao sem argumentos (vazia desativa a notificacao)
+     */
+    void setObservador(function<void()> observador) { aoAlterar = observador; }
+
     /**
      * @brief Inclui um quadro associando-o a um projeto
      * @param quadro  Objeto Quadro completamente preenchido
@@ -95,6 +104,13 @@ class ContainerQuadros {
      * @retval false Nao tem quadros
      */
     bool projetoTemQuadros(const Identificador& projeto) const;
+
+    /**
+     * @brief Retorna os identificadores dos quadros de um projeto
+     * @param projeto Identificador do projeto
+     * @return list<Identificador> em ordem alfanumerica (vazia se nao ha quadros)
+     */
+    list<Identificador> listarPorProjeto(const Identificador& projeto) const;
 };
 
 // ===========================================================================
@@ -132,7 +148,7 @@ class CntrServicosQuadros : public IServicosQuadros {
      * @param quadro  Objeto completamente preenchido
      * @param projeto Identificador do projeto (deve existir em ContainerProjetos)
      * @retval true  Criado com sucesso
-     * @retval false Identificador de quadro duplicado ou projeto inexistente
+     * @retval false Identificador de quadro duplicado, dados incompletos ou projeto inexistente
      */
     bool criar(const Quadro& quadro, const Identificador& projeto) override;
 
@@ -152,7 +168,7 @@ class CntrServicosQuadros : public IServicosQuadros {
      *
      * @param quadro Objeto com identificador existente e novos dados
      * @retval true  Atualizado com sucesso
-     * @retval false Nao encontrado ou quadro.getLimite() < WIP atual
+     * @retval false Nao encontrado, dados incompletos ou quadro.getLimite() < WIP atual
      */
     bool atualizar(const Quadro& quadro) override;
 
@@ -171,6 +187,24 @@ class CntrServicosQuadros : public IServicosQuadros {
      * @retval false Nao ocorre nesta implementacao
      */
     bool listar(list<Identificador>* lista) override;
+
+    /**
+     * @brief Le o identificador do projeto ao qual um quadro pertence
+     * @param quadro  Identificador do quadro
+     * @param projeto Saida: identificador do projeto
+     * @retval true  Encontrado
+     * @retval false Quadro nao encontrado
+     */
+    bool lerProjeto(const Identificador& quadro, Identificador* projeto) override;
+
+    /**
+     * @brief Lista os quadros de um projeto
+     * @param projeto Identificador do projeto (deve existir)
+     * @param lista   Saida: identificadores dos quadros (sobrescrita)
+     * @retval true  Listagem realizada
+     * @retval false Projeto nao encontrado
+     */
+    bool listarPorProjeto(const Identificador& projeto, list<Identificador>* lista) override;
 };
 
 #endif // KANBAN_SERVICOS_QUADROS_H
