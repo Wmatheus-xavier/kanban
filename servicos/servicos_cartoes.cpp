@@ -4,6 +4,7 @@
  */
 
 #include "servicos/servicos_cartoes.h"
+#include <stdexcept>
 #include "servicos/servicos_quadros.h"
 #include "servicos/servicos_usuarios.h"
 #include "utilitarios/utilitarios.h"
@@ -21,6 +22,7 @@ bool ContainerCartoes::incluir(const CartaoDeAtividade& cartao, const Identifica
     dados[chave]           = cartao;
     quadros[chave]         = quadro.getValor();
     desenvolvedores[chave] = desenvolvedor.getEmail();
+    notificar();
     return true;
 }
 
@@ -41,6 +43,16 @@ bool ContainerCartoes::pesquisarQuadro(const Identificador& cartao, Identificado
     return true;
 }
 
+bool ContainerCartoes::pesquisarDesenvolvedor(const Identificador& cartao,
+                                              Email* desenvolvedor) const {
+    auto it = desenvolvedores.find(cartao.getValor());
+    if (it == desenvolvedores.end()) return false;
+    Email e;
+    e.setEmail(it->second);
+    *desenvolvedor = e;
+    return true;
+}
+
 bool ContainerCartoes::atualizar(const CartaoDeAtividade& cartao) {
     string chave = cartao.getIdentificador().getValor();
     auto it = dados.find(chave);
@@ -52,6 +64,7 @@ bool ContainerCartoes::atualizar(const CartaoDeAtividade& cartao) {
     preservado.setPrioridade(cartao.getPrioridade());
     preservado.setTamanho(cartao.getTamanho());
     it->second = preservado;
+    notificar();
     return true;
 }
 
@@ -61,6 +74,7 @@ bool ContainerCartoes::atualizarCompleto(const CartaoDeAtividade& cartao) {
     if (it == dados.end()) return false;
     // Substitui o objeto inteiro; as relacoes ficam nos mapas separados e nao sao tocadas
     it->second = cartao;
+    notificar();
     return true;
 }
 
