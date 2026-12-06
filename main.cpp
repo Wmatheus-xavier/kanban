@@ -2,37 +2,34 @@
  * @file main.cpp
  * @brief Ponto de entrada do sistema Kanban
  *
- * Instancia todos os containers e controladoras na pilha, conecta as camadas
- * via ponteiros para interfaces e roda o fluxo principal.
+ * Instancia containers, persistencia local, controladoras de servico e a
+ * interface TUI (FTXUI), conectando as camadas por meio das interfaces.
  *
- * Menu inicial:
- *   1. Criar conta
- *   2. Autenticar (login)
- *   T  Teste de fumaca (opcao oculta)
- *   0. Sair
- *
- * Apos login: menu principal com Pessoas, Projetos, Quadros, Cartoes e Sair.
+ * Modos de execucao:
+ *   ./kanban          Inicia a interface TUI em tela cheia
+ *   ./kanban --teste  Executa o teste de fumaca nao-interativo (ou --smoke)
  */
 
-#include <iostream>
+#include <string>
 #include "servicos/servicos_usuarios.h"
 #include "servicos/servicos_projetos.h"
 #include "servicos/servicos_quadros.h"
 #include "servicos/servicos_cartoes.h"
+#include "servicos/persistencia.h"
 #include "apresentacao/apresentacao_usuarios.h"
 #include "apresentacao/apresentacao_projetos.h"
 #include "apresentacao/apresentacao_quadros.h"
 #include "apresentacao/apresentacao_cartoes.h"
+#include "apresentacao/tui_app.h"
 #include "teste/teste_fumaca.h"
-#include "utilitarios/utilitarios.h"
 
 using namespace std;
+
 /**
- * @brief Função principal do sistema Kanban
- *
- * Instancia as camadas de serviço e de apresentação, conecta uma na outra
- * e inicia a execução do sistema.
- * @return 0 em caso de execução normal
+ * @brief Funcao principal do sistema Kanban
+ * @param argc Quantidade de argumentos de linha de comando
+ * @param argv Vetor de argumentos de linha de comando
+ * @return 0 em caso de execucao normal
  */
 
 int main() {
