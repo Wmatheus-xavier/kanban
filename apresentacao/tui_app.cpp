@@ -503,3 +503,104 @@ void TuiApp::submeterCadastro() {
     if (!cadErroSenha.empty()) { compCadastro->ChildAt(2)->TakeFocus(); return; }
 
     Pessoa p;
+    Email e; e.setEmail(cadEmail);
+    Nome n; n.setNome(cadNome);
+    Senha s; s.setSenha(cadSenha);
+    Papel pa; pa.setPapel(cadPapelIdx == 0 ? "GESTOR" : "DESENVOLVEDOR");
+    p.setEmail(e);
+    p.setNome(n);
+    p.setSenha(s);
+    p.setPapel(pa);
+
+    if (svcPessoas && svcPessoas->criar(p)) {
+        modal = Modal::NENHUM;
+        definirMensagem(TipoMensagem::SUCESSO, "Conta criada. Entre com suas credenciais.");
+        abrirLogin();
+        loginEmail = cadEmail;
+    } else {
+        cadErroGeral = "E-mail ja cadastrado. Use outro ou entre.";
+    }
+}
+
+void TuiApp::validarCamposProjeto(bool validarTodos) {
+    int foco = indiceFocadoNoContainer({
+        compProjeto->ChildAt(0), compProjeto->ChildAt(1),
+        compProjeto->ChildAt(2), compProjeto->ChildAt(3), compProjeto->ChildAt(4)
+    });
+    if (!projModoEdicao && (validarTodos || (projFocoAnt == 0 && foco != 0))) {
+        projErroId = validarIdentificadorCampo(projId);
+    }
+    if (validarTodos || (projFocoAnt == 1 && foco != 1)) {
+        projErroNome = validarNomeCampo(projNome);
+    }
+    if (validarTodos || (projFocoAnt == 2 && foco != 2)) {
+        projErroDesc = validarTextoCampo(projDesc);
+    }
+    if (validarTodos || (projFocoAnt == 3 && foco != 3)) {
+        projErroInicio = validarTimestampCampo(projInicio);
+    }
+    if (validarTodos || (projFocoAnt == 4 && foco != 4)) {
+        projErroTermino = validarTimestampCampo(projTermino);
+    }
+    projFocoAnt = foco;
+}
+
+void TuiApp::abrirFormProjeto(bool editar) {
+    if (!ehGestor()) return;
+    projModoEdicao = editar;
+    projErroId.clear();
+    projErroNome.clear();
+    projErroDesc.clear();
+    projErroInicio.clear();
+    projErroTermino.clear();
+    projErroGeral.clear();
+    projFocoAnt = -1;
+
+    if (editar) {
+        if (selProjeto < 0 || selProjeto >= static_cast<int>(projetos.size())) return;
+        const Projeto& p = projetos[selProjeto].projeto;
+        projId = p.getIdentificador().getValor();
+        projNome = p.getNome().getNome();
+        projDesc = p.getDescricao().getValor();
+        projInicio = p.getInicio().getValor();
+        projTermino = p.getTermino().getValor();
+    } else {
+        projId.clear();
+        projNome.clear();
+        projDesc.clear();
+        projInicio = timestampAgora();
+        projTermino = timestampAgora();
+    }
+    modal = Modal::FORM_PROJETO;
+    compProjeto->ChildAt(editar ? 1 : 0)->TakeFocus();
+}
+
+void TuiApp::submeterProjeto() {
+    validarCamposProjeto(true);
+    projErroGeral.clear();
+    if (!projModoEdicao && !projErroId.empty()) { compProjeto->ChildAt(0)->TakeFocus(); return; }
+    if (!projErroNome.empty()) { compProjeto->ChildAt(1)->TakeFocus(); return; }
+    if (!projErroDesc.empty()) { compProjeto->ChildAt(2)->TakeFocus(); return; }
+    if (!projErroInicio.empty()) { compProjeto->ChildAt(3)->TakeFocus(); return; }
+    if (!projErroTermino.empty()) { compProjeto->ChildAt(4)->TakeFocus(); return; }
+
+    if (timestampParaMinutos(projTermino) < timestampParaMinutos(projInicio)) {
+        projErroTermino = "Termino nao pode ser anterior ao inicio.";
+        compProjeto->ChildAt(4)->TakeFocus();
+        return;
+    }
+
+    Projeto p;
+    Identificador id; id.setValor(projId);
+    Nome n; n.setNome(projNome);
+    Texto d; d.setValor(projDesc);
+    Timestamp ini; ini.setValor(projInicio);
+    Timestamp fim; fim.setValor(projTermino);
+    p.setIdentificador(id);
+    p.setNome(n);
+    p.setDescricao(d);
+    p.setInicio(ini);
+    p.setTermino(fim);
+
+    if (projModoEdicao) {
+        if (svcProjetos && svcProjetos->atualizar(p)) {
