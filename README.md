@@ -1,284 +1,85 @@
-# Sistema Kanban TP1
+# Sistema Kanban TP1 (v2.0.0)
 
-Gerenciador de tarefas no estilo Kanban em **C++17**.  
-Trabalho Pratico de Tecnicas de Programacao 1 — UnB.
+![C++17](https://img.shields.io/badge/C%2B%2B-17-blue)
+![FTXUI](https://img.shields.io/badge/UI-FTXUI%20v5.0.0-brightgreen)
+![Testes](https://img.shields.io/badge/Testes-42%2F42%20PASSED-success)
+![Documentação](https://img.shields.io/badge/Docs-Doxygen%200%20avisos-informational)
+![Plataforma](https://img.shields.io/badge/Plataforma-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey)
 
----
+Gerenciador de projetos e tarefas no estilo **Kanban** em **C++17**, com interface interativa de terminal (**TUI** via **FTXUI v5.0.0**), persistência atômica em arquivo local e suíte automatizada de testes.  
+Desenvolvido como Trabalho Prático de **Técnicas de Programação 1 (TP1)** — Universidade de Brasília (UnB).
 
-## O que e este projeto?
-
-E um sistema de linha de comando (terminal) para gerenciar projetos no estilo Kanban.  
-Voce cria uma conta, faz login e pode criar **projetos**, **quadros** e **cartoes de atividade**, alem de movimentar os cartoes entre os estados **A FAZER**, **FAZENDO** e **FEITO**.
-
-Existem dois tipos de usuario:
-- **Gestor** — pode criar, editar e excluir tudo.
-- **Desenvolvedor** — pode visualizar tudo e mover cartoes.
+> **Guia completo da interface:** consulte [`README_USUARIO.md`](README_USUARIO.md) para tutorial passo a passo, atalhos por tela e glossário.
 
 ---
 
-## Pre-requisitos
+## Visão Geral e Novidades da v2.0.0
 
-Antes de compilar, voce precisa ter instalado:
+- **Quadro Kanban visual de 3 colunas (`A FAZER`, `FAZENDO`, `FEITO`):** cartões coloridos por prioridade (`ALTA`, `MEDIA`, `BAIXA`), barra de progresso de **WIP** (*Work In Progress*), suporte a **teclado e mouse** (clique, duplo clique, roda do mouse e arrastar/mover).
+- **Métricas automáticas:** cálculo de **Cycle Time** (`FAZENDO → FEITO`), **Lead Time** (`entrada → FEITO`) e médias por quadro.
+- **Persistência atômica em arquivo (`kanban_dados.txt`):** salvamento automático via escrita em `.tmp` + `rename`, cópia de segurança `.bak`, isolamento de arquivo inválido em `.corrompido` e permissão `0600`.
+- **Onboarding integrado:** tutorial interativo no 1º acesso (`F3`), ajuda contextual + glossário (`F1` ou `?`) e carregamento de **Projeto Demo** com um clique/tecla (`d` na tela inicial → `DEM001`).
+- **Validação inline e controle de papéis:** validação em tempo real usando os **Domínios** do núcleo e separação estrita entre **`GESTOR`** e **`DESENVOLVEDOR`** tanto na UI quanto nos serviços (`atualizarPapel` restrito a gestor sem vínculos).
+- **Acessibilidade e portabilidade:** suporte a Truecolor, 16 cores, `NO_COLOR=1`, fallback ASCII (`LC_ALL=C`), guarda de tamanho mínimo (`80×24`) e execução não-interativa (`--teste`).
 
-### Linux (Ubuntu / Debian)
-```bash
-sudo apt update
-sudo apt install g++ build-essential
-```
+---
 
-### Windows
-1. Baixe e instale o **Code::Blocks com MinGW** em: https://www.codeblocks.org/downloads/binaries/  
-   Escolha o arquivo com `mingw` no nome (ex.: `codeblocks-20.03mingw-setup.exe`).
-2. Isso instala automaticamente o compilador `g++`.
+## Prévia Visual da Interface
 
-### macOS
-```bash
-xcode-select --install
+```text
++--------------------------------------------------------------------------------+
+| KANBAN  Projeto: Sistema Demo (DEM001) | Quadro: Sprint 1 (QDR001) | Papel: G  |
++------------------------+---------------------------+---------------------------+
+| A FAZER  [1/3]         | FAZENDO  [1/3]            | FEITO  [1]                |
+| [###.......] 33% WIP   | [###.......] 33% WIP      |                           |
+|------------------------+---------------------------+---------------------------|
+| +--------------------+ | +-----------------------+ | +-----------------------+ |
+| | [!] ALTA  #CRT001  | | | [~] MEDIA   #CRT002   | | | [.] BAIXA   #CRT003   | |
+| | Configurar banco.  | | | Criar tela login.     | | | Documentar API.       | |
+| | Dev: dev@demo.com  | | | Dev: dev@demo.com     | | | Ciclo: 120m Lead: 240 | |
+| +--------------------+ | +-----------------------+ | +-----------------------+ |
++------------------------+---------------------------+---------------------------+
+| [N] Novo  [M] Mover  [Enter] Detalhes  [E] Editar  [F1/?] Ajuda  [F3] Tutorial |
++--------------------------------------------------------------------------------+
 ```
 
 ---
 
-## Como compilar
+## Arquitetura em Camadas
 
-### Opcao 1 — Code::Blocks (recomendado para Windows)
-
-1. Abra o **Code::Blocks**
-2. Va em **File > Open** e abra o arquivo `kanban.cbp` desta pasta
-3. Pressione **F9** (ou clique em **Build > Build**)
-4. O executavel sera gerado em `bin/Debug/kanban` (Linux/macOS) ou `bin\Debug\kanban.exe` (Windows)
-
-### Opcao 2 — Terminal (Linux / macOS)
-
-Abra o terminal dentro da pasta do projeto e execute:
-
-```bash
-g++ -std=c++17 -Wall -Wextra -o kanban \
-    dominios.cpp entidades.cpp utilitarios.cpp \
-    servicos_usuarios.cpp servicos_projetos.cpp \
-    servicos_quadros.cpp servicos_cartoes.cpp \
-    apresentacao_usuarios.cpp apresentacao_projetos.cpp \
-    apresentacao_quadros.cpp apresentacao_cartoes.cpp \
-    teste_fumaca.cpp main.cpp
+```text
++------------------------------------------------------------------+
+| Apresentação (apresentacao/)                                     |
+|  TuiApp (FTXUI v5.0.0) · Tema · Componentes · Onboarding (F1/F3) |
++------------------------------------------------------------------+
+                                |  IServicos* (interfaces/interfaces.h)
+                                v
++------------------------------------------------------------------+
+| Serviços (servicos/)                                             |
+|  CntrServicosUsuarios · Projetos · Quadros · Cartões             |
+|  Container* (std::map)  <--->  Persistencia (kanban_dados.txt)   |
++------------------------------------------------------------------+
+                                |
+                                v
++------------------------------------------------------------------+
+| Entidades (entidades/) & Domínios (dominio/)                     |
+|  Pessoa · Projeto · Quadro · CartaoDeAtividade                   |
+|  11 tipos de domínio com invariantes e exceções em pt-BR         |
++------------------------------------------------------------------+
 ```
 
-Isso cria o executavel `kanban` na pasta atual.
+A camada de apresentação comunica-se exclusivamente com os contratos abstratos de `interfaces/interfaces.h` e reutiliza os tipos de `dominio/dominios.h` para validação inline antes do envio ao serviço.
 
 ---
 
-## Como executar
+## Estrutura de Diretórios
 
-### Linux / macOS
-```bash
-./kanban
-```
-
-### Windows (terminal cmd ou PowerShell)
-```
-kanban.exe
-```
-
-### Windows (pelo Code::Blocks)
-Pressione **F10** (Run) apos compilar, ou va em **Build > Run**.
-
----
-
-## Como usar o sistema
-
-Ao iniciar, voce vera o menu:
-
-```
-===========================
-   Sistema Kanban TP1
-===========================
-
-1. Criar conta
-2. Entrar (autenticar)
-0. Sair
-Opcao:
-```
-
-### Passo a passo para comecar
-
-**1. Criar uma conta**
-- Digite `1` e pressione Enter
-- Informe seu email (ex.: `joao@email.com`)
-- Informe seu nome completo (ex.: `Joao Silva`)
-- Informe uma senha (5 caracteres: letras e numeros, ex.: `abc12`)
-- Escolha o papel: `GESTOR` ou `DESENVOLVEDOR`
-
-**2. Fazer login**
-- Digite `2` e pressione Enter
-- Informe o email e a senha cadastrados
-
-**3. Menu principal (apos login)**
-```
-=== MENU PRINCIPAL ===
-1. Pessoas
-2. Projetos
-3. Quadros
-4. Cartoes
-0. Sair (deslogar)
-```
-
-**4. Criar um projeto** (apenas Gestor)
-- Va em `2. Projetos > Criar projeto`
-- Informe identificador (ex.: `PRJ001`), nome, descricao, data de inicio e termino
-
-**5. Criar um quadro** (apenas Gestor)
-- Va em `3. Quadros > Criar quadro`
-- Informe o identificador do projeto ao qual o quadro pertence
-- Informe identificador, nome e limite de WIP (quantos cartoes podem estar em FAZENDO ao mesmo tempo)
-
-**6. Criar um cartao** (apenas Gestor)
-- Va em `4. Cartoes > Criar cartao`
-- Informe o identificador do quadro, o email do desenvolvedor responsavel, e os dados do cartao
-- O cartao e criado automaticamente no estado **A FAZER**
-
-**7. Mover um cartao**
-- Va em `4. Cartoes > Mover cartao`
-- Informe o identificador do cartao e o estado destino (`FAZENDO` ou `FEITO`)
-- Transicoes validas: `A FAZER` → `FAZENDO` → `FEITO`
-
-### Formatos aceitos pelos campos
-
-| Campo | Formato | Exemplo |
-|---|---|---|
-| Identificador | 5 a 10 letras maiusculas ou digitos | `PRJ01`, `QDR001` |
-| Email | padrao email | `nome@dominio.com` |
-| Senha | exatamente 5 caracteres (letras + digitos) | `abc12` |
-| Papel | exatamente `GESTOR` ou `DESENVOLVEDOR` | `GESTOR` |
-| Estado | `A FAZER`, `FAZENDO` ou `FEITO` | `FAZENDO` |
-| Prioridade | `ALTA`, `MEDIA` ou `BAIXA` | `ALTA` |
-| Tamanho | `GRANDE`, `MEDIO` ou `PEQUENO` | `MEDIO` |
-| Timestamp | `D-MES-AAAA-HH:MM` | `5-JAN-2024-09:00` |
-| Limite (WIP) | inteiro de 1 a 10 | `3` |
-
-> Se voce digitar um valor invalido, o sistema pede novamente ate voce acertar o formato.
-
----
-
-## Executar os testes automatizados
-
-O sistema possui **26 testes automatizados** que verificam todas as funcionalidades sem precisar digitar nada.
-
-Para rodar, basta digitar **`T`** no menu inicial (opcao oculta):
-
-```
-Opcao: T
-```
-
-Saida esperada:
-
-```
-========== TESTE DE FUMACA ==========
-  [OK]    1 - Criar gestor
-  [OK]    2 - Criar desenvolvedor
-  [OK]    3 - Criar pessoa duplicada deve falhar
-  ...
-  [OK]    26 - Excluir cartao, quadro, projeto, dev e gestor em cascata
-
-=====================================
-Casos:  26  Passou: 26  Falhou: 0
-RESULTADO: PASSED
-=====================================
-```
-
-Se aparecer `RESULTADO: FAILED`, alguma regra de negocio esta com problema. O numero do caso indica onde.
-
----
-
-## Estrutura de arquivos do projeto
-
-```
+```text
 kanban/
-├── dominios.h / .cpp               Tipos de dado com validacao (Email, Senha, Nome, ...)
-├── entidades.h / .cpp              Pessoa, Projeto, Quadro, CartaoDeAtividade
-├── utilitarios.h / .cpp            Funcoes de timestamp
-├── interfaces.h                    Contratos entre as camadas (10 interfaces)
+├── main.cpp                          # Ponto de entrada: Persistencia, TuiApp e flag --teste
+├── CMakeLists.txt                    # Build CMake (C++17, -Wall -Wextra, FetchContent FTXUI v5.0.0)
+├── kanban.cbp                        # Projeto Code::Blocks (Windows / MinGW)
+├── Doxyfile                          # Configuração Doxygen (0 avisos)
 │
-├── servicos_usuarios.h / .cpp      Logica de negocio de usuarios e autenticacao
-├── servicos_projetos.h / .cpp      Logica de negocio de projetos
-├── servicos_quadros.h / .cpp       Logica de negocio de quadros
-├── servicos_cartoes.h / .cpp       Logica de negocio de cartoes (mover, metricas)
-│
-├── apresentacao_usuarios.h / .cpp  Menus e entrada de dados de usuarios
-├── apresentacao_projetos.h / .cpp  Menus e entrada de dados de projetos
-├── apresentacao_quadros.h / .cpp   Menus e entrada de dados de quadros
-├── apresentacao_cartoes.h / .cpp   Menus e entrada de dados de cartoes
-│
-├── teste_fumaca.h / .cpp           26 testes automatizados
-├── main.cpp                        Ponto de entrada do programa
-│
-├── kanban.cbp                      Projeto Code::Blocks
-├── Doxyfile                        Configuracao da documentacao automatica
-├── doxyfile_changes.txt            Instrucoes para configurar o Doxygen
-└── checklist_compilacao.txt        Lista de verificacao antes de entregar
-```
-
----
-
-## Regras do sistema
-
-| Regra | Detalhe |
-|---|---|
-| Email nao pode ser alterado | E a chave de identificacao da conta |
-| Excluir pessoa falha | Se ela for gestor de algum projeto ou dev de algum cartao |
-| Excluir projeto falha | Se ele tiver quadros |
-| Excluir quadro falha | Se ele tiver cartoes |
-| Criar cartao exige estado A FAZER | Nao e possivel criar ja em FAZENDO ou FEITO |
-| Mover para FAZENDO falha | Se o numero de cartoes em FAZENDO >= limite do quadro (WIP) |
-| Atualizar cartao | Altera apenas nome, descricao, prioridade e tamanho — estado e datas sao preservados |
-
----
-
-## Metricas disponiveis (menu Cartoes)
-
-| Metrica | O que mede |
-|---|---|
-| **Tempo de ciclo** | Quanto tempo o cartao ficou em FAZENDO (termino − inicio, em minutos) |
-| **Lead time** | Quanto tempo total o cartao levou desde a criacao (termino − entrada, em minutos) |
-| **Tempo de ciclo medio** | Media do tempo de ciclo de todos os cartoes FEITO de um quadro |
-| **Lead time medio** | Media do lead time de todos os cartoes FEITO de um quadro |
-| **WIP** | Numero de cartoes atualmente em FAZENDO em um quadro |
-
-> Tempo de ciclo e lead time so estao disponiveis para cartoes no estado **FEITO**.
-
----
-
-## Gerar documentacao (opcional)
-
-```bash
-doxygen Doxyfile
-# abra docs/html/index.html no navegador
-```
-
-Consulte [`doxyfile_changes.txt`](doxyfile_changes.txt) para as configuracoes recomendadas.
-
----
-
-## Arquitetura resumida (para desenvolvedores)
-
-```
-Apresentacao  <--[IServicos*]-->  Servico
-     |                               |
-  CntrIU*                      CntrServicos*
-  (menus,                       (regras de
-   validacao                     negocio)
-   de formato)                       |
-                                 Container*
-                                 (std::map,
-                                  em memoria)
-```
-
-As duas camadas so se conhecem pelas interfaces em `interfaces.h`.  
-Nenhum codigo de apresentacao acessa diretamente os containers ou aplica regras de negocio.
-
----
-
-## Observacoes tecnicas
-
-1. `interfaces.h` foi reescrito para corresponder ao contrato do enunciado (assinaturas originais estavam incompletas).
-2. A classe `Pessoa` foi adicionada a `entidades.h/.cpp` (nao existia na versao original).
-3. `ContainerCartoes::atualizarCompleto()` foi acrescentado para que `mover()` possa gravar estado e timestamps sem violar a semantica de `atualizar()`.
-4. `timestampAgora()` retorna o dia sem zero a esquerda (ex.: `5-JAN-2026-09:00`), compativel com o dominio `Timestamp`.
-5. Dominios `Nome`, `Email` e `Identificador` possuem permissividades conhecidas que nao foram corrigidas — `dominios.*` nao deve ser alterado salvo instrucao explicita.
+├── dominio/
+│   └── dominios.h / .cpp             # 11 tipos de domínio validados
