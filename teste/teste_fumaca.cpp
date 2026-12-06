@@ -451,6 +451,60 @@ void executarTesteFumaca() {
         Nome nG; nG.setNome("Gestor Dois");
         Nome nD; nD.setNome("Dev Dois");
         Nome nD3; nD3.setNome("Dev Tres");
+
+        Pessoa g; g.setEmail(eG2); g.setNome(nG); g.setSenha(sG2); g.setPapel(pG);
+        Pessoa d; d.setEmail(eD2); d.setNome(nD); d.setSenha(sD2); d.setPapel(pD);
+        Pessoa d3; d3.setEmail(eD3); d3.setNome(nD3); d3.setSenha(sD3); d3.setPapel(pD);
+        svcPessoas.criar(g);
+        svcPessoas.criar(d);
+        svcPessoas.criar(d3);
+    }
+
+    // CASO 27 — atualizar() nao permite autopromocao de papel
+    {
+        Pessoa dAlt;
+        Nome nAlt; nAlt.setNome("Dev Malicioso");
+        Papel pG; pG.setPapel("GESTOR");
+        dAlt.setEmail(eD2); dAlt.setNome(nAlt); dAlt.setSenha(sD2); dAlt.setPapel(pG);
+        bool falhou = !svcPessoas.atualizar(dAlt);
+
+        Pessoa check; check.setEmail(eD2);
+        svcPessoas.ler(&check);
+        verificar(27,
+            falhou && check.getPapel().getPapel() == "DESENVOLVEDOR",
+            "atualizar() bloqueia troca direta de papel (anti-autopromocao)");
+    }
+
+    // CASO 28 — atualizarPapel() bloqueado quando solicitante e DESENVOLVEDOR
+    {
+        Papel pG; pG.setPapel("GESTOR");
+        bool falhou = !svcPessoas.atualizarPapel(eD2, eD3, pG);
+        verificar(28, falhou, "atualizarPapel() rejeita solicitante DESENVOLVEDOR");
+    }
+
+    // CASO 29 — atualizarPapel() funciona para GESTOR sem vinculos e volta a DESENVOLVEDOR
+    {
+        Papel pG; pG.setPapel("GESTOR");
+        Papel pD; pD.setPapel("DESENVOLVEDOR");
+        bool promoveu = svcPessoas.atualizarPapel(eG2, eD3, pG);
+        Pessoa check; check.setEmail(eD3);
+        svcPessoas.ler(&check);
+        bool rebaixou = svcPessoas.atualizarPapel(eG2, eD3, pD);
+        verificar(29,
+            promoveu && check.getPapel().getPapel() == "GESTOR" && rebaixou,
+            "atualizarPapel() por GESTOR sem vinculos alterna papel");
+    }
+
+    // CASO 30 — Criar projeto com gestor DESENVOLVEDOR falha; termino < inicio falha
+    Identificador idP2; idP2.setValor("PRJ002");
+    {
+        Projeto p;
+        Nome np; np.setNome("Projeto Dois");
+        Texto dp; dp.setValor("Projeto de teste.");
+        Timestamp tIni; tIni.setValor("10-JAN-2024-08:00");
+        Timestamp tFim; tFim.setValor("20-JAN-2024-18:00");
+        p.setIdentificador(idP2); p.setNome(np); p.setDescricao(dp);
+        p.setInicio(tIni); p.setTermino(tFim);
     // -----------------------------------------------------------------------
     // Resultado final
     // -----------------------------------------------------------------------
