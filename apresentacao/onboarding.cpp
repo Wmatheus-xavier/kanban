@@ -117,3 +117,62 @@ ftxui::Element renderModalAjudaContextual(int telaIdx,
     if (aba == AbaAjuda::ATALHOS) {
         // telaIdx: 0=BOAS_VINDAS, 1=PROJETOS, 2=QUADROS, 3=KANBAN, 4=USUARIOS
         linhas.push_back(sec("NAVEGACAO", "Setas/hjkl mover . Tab proximo . Enter abrir . Esc voltar",
+                             telaIdx == 0 || telaIdx == 1));
+        linhas.push_back(sec("CARTAO", "m ou Espaco avancar coluna . i metricas do quadro",
+                             telaIdx == 3));
+        if (ehGestor || !logado) {
+            linhas.push_back(sec("GESTOR", "n novo . e editar . x ou Del excluir",
+                                 telaIdx == 1 || telaIdx == 2));
+        }
+        linhas.push_back(sec("GERAL", "F1/? ajuda . F2 usuarios . F3 tutorial . r atualizar",
+                             telaIdx == 4));
+        linhas.push_back(sec("SESSAO", "Ctrl+L sair da conta . Ctrl+Q sair do programa", false));
+        linhas.push_back(sec("MOUSE", "clique seleciona . duplo clique abre . arraste move", false));
+        linhas.push_back(text(""));
+        linhas.push_back(sec("FORMATOS", "ID: 3 letras e 3 numeros (ex.: ABC123)", false));
+        linhas.push_back(sec("", "Nome: 1 a 15 letras sem acentos (ex.: Quadro Um)", false));
+        linhas.push_back(sec("", "Texto: 1 a 30 chars, Maiuscula...ponto final.", false));
+        linhas.push_back(sec("", "Data: DD-MES-AAAA-HH:MM (ex.: 05-MAR-2026-08:00)", false));
+        linhas.push_back(sec("", "Limite WIP: 1 a 25 . Senha: 5 chars (letra + numero)", false));
+    } else {
+        linhas.push_back(sec("PROJETO", "Agrupa os quadros de uma iniciativa (inicio e termino).", true));
+        linhas.push_back(sec("QUADRO", "Organiza cartoes em A FAZER, FAZENDO e FEITO.", false));
+        linhas.push_back(sec("CARTAO", "Tarefa com prioridade, tamanho e desenvolvedor.", false));
+        linhas.push_back(sec("WIP", "Limite maximo de cartoes simultaneos em FAZENDO.", true));
+        linhas.push_back(sec("PRIORIDADE", "Urgencia do cartao: BAIXA, MEDIA ou ALTA.", false));
+        linhas.push_back(sec("METRICAS", "Ciclo (FAZENDO->FEITO) e Lead (criacao->FEITO).", false));
+        linhas.push_back(text(""));
+        linhas.push_back(text(" Dica: cartoes so avancam de coluna (A FAZER -> FAZENDO -> FEITO).") |
+                         color(tema.textoSuave));
+    }
+
+    linhas.push_back(text(""));
+    linhas.push_back(btnFechar->Render() | center);
+
+    int larg = min(70, max(54, larguraMax - 6));
+    return bordaModal(vbox({
+        text(" Ajuda e Glossario ") | bold | color(tema.foco) | center,
+        separator(),
+        vbox(std::move(linhas))
+    }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+}
+
+bool carregarProjetoDemo(IServicosPessoas* svcPessoas,
+                         IServicosProjetos* svcProjetos,
+                         IServicosQuadros* svcQuadros,
+                         IServicosCartaoDeAtividade* svcCartoes,
+                         const Email* gestorPreferencial,
+                         string& outMensagem) {
+    if (!svcPessoas || !svcProjetos || !svcQuadros || !svcCartoes) {
+        outMensagem = "Servicos indisponiveis para carregar o projeto demo.";
+        return false;
+    }
+
+    try {
+        Identificador idProj;
+        idProj.setValor("DEM001");
+        Projeto projCheck;
+        projCheck.setIdentificador(idProj);
+        if (svcProjetos->ler(&projCheck)) {
+            outMensagem = "O projeto demo (DEM001) ja esta carregado.";
+            return false;
