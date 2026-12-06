@@ -1,8 +1,16 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.14)
 project(kanban)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)
+FetchContent_Declare(
+        ftxui
+        GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
+        GIT_TAG v5.0.0
+)
+FetchContent_MakeAvailable(ftxui)
 
 add_executable(kanban
         main.cpp
@@ -26,6 +34,8 @@ add_executable(kanban
         servicos/servicos_quadros.h
         servicos/servicos_cartoes.cpp
         servicos/servicos_cartoes.h
+        servicos/persistencia.cpp
+        servicos/persistencia.h
 
         apresentacao/apresentacao_usuarios.cpp
         apresentacao/apresentacao_usuarios.h
