@@ -806,3 +806,104 @@ void TuiApp::submeterCartao() {
         // Timestamp de entrada fica vazio para o servico carimbar o instante atual
         Identificador idQ; idQ.setValor(quadroAtualId);
         Email dev; dev.setEmail(crtDevs[crtDevIdx]);
+        if (svcCartoes && svcCartoes->criar(c, idQ, dev)) {
+            modal = Modal::NENHUM;
+            carregarKanban();
+            definirMensagem(TipoMensagem::SUCESSO, "Cartao criado.");
+            avancarTutorialSeNoPasso(PassoTutorial::CRIAR_CARTAO);
+        } else {
+            crtErroGeral = "Ja existe um item com esse ID.";
+        }
+    } else {
+        if (svcCartoes && svcCartoes->atualizar(c)) {
+            modal = Modal::NENHUM;
+            carregarKanban();
+            definirMensagem(TipoMensagem::SUCESSO, "Cartao atualizado.");
+        } else {
+            crtErroGeral = "Nao foi possivel atualizar o cartao. Confira os campos e tente novamente.";
+        }
+    }
+}
+
+void TuiApp::moverCartaoSelecionado(int colOrigem, int idxOrigem) {
+    if (colOrigem < 0 || colOrigem > 2) return;
+    if (idxOrigem < 0 || idxOrigem >= static_cast<int>(colunas[colOrigem].size())) return;
+    if (colOrigem == 2) {
+        definirMensagem(TipoMensagem::AVISO, "Este cartao ja esta FEITO.");
+        return;
+    }
+
+    const string destinoStr = (colOrigem == 0) ? "FAZENDO" : "FEITO";
+    Estado destino;
+    destino.setEstado(destinoStr);
+    Timestamp agora;
+    agora.setValor(timestampAgora());
+
+    string motivo;
+    if (svcCartoes && svcCartoes->moverComMotivo(
+                          colunas[colOrigem][idxOrigem].cartao.getIdentificador(),
+                          destino, agora, &motivo)) {
+        colAtiva = colOrigem + 1;
+        carregarKanban();
+        definirMensagem(TipoMensagem::SUCESSO, "Cartao movido para " + destinoStr + ".");
+        avancarTutorialSeNoPasso(PassoTutorial::MOVER_CARTAO);
+    } else {
+        definirMensagem(TipoMensagem::ERRO,
+                        motivo.empty()
+                            ? "Nao foi possivel mover o cartao. Verifique o limite WIP ou se ja esta FEITO."
+                            : motivo);
+    }
+}
+
+void TuiApp::validarCamposUsuario(bool validarTodos) {
+    int foco = indiceFocadoNoContainer({compUsuarios->ChildAt(0), compUsuarios->ChildAt(1)});
+    if (validarTodos || (usuFocoAnt == 0 && foco != 0)) {
+        usuErroNome = validarNomeCampo(usuNome);
+    }
+    if (validarTodos || (usuFocoAnt == 1 && foco != 1)) {
+        usuErroSenha = usuSenha.empty() ? "" : validarSenhaCampo(usuSenha);
+    }
+    usuFocoAnt = foco;
+}
+
+void TuiApp::salvarMeuPerfil() {
+    validarCamposUsuario(true);
+    if (!usuErroNome.empty() || !usuErroSenha.empty()) return;
+
+    Pessoa p = pessoaSelecionada;
+    Nome n; n.setNome(usuNome);
+    p.setNome(n);
+    if (!usuSenha.empty()) {
+        Senha s; s.setSenha(usuSenha);
+        p.setSenha(s);
+    }
+
+    if (ehGestor()) {
+        string novoPapelStr = (usuPapelIdx == 0) ? "GESTOR" : "DESENVOLVEDOR";
+        if (novoPapelStr != papelLogado.getPapel()) {
+            Papel novoPapel;
+            novoPapel.setPapel(novoPapelStr);
+            if (!svcPessoas->atualizarPapel(emailLogado, emailLogado, novoPapel)) {
+                definirMensagem(TipoMensagem::ERRO,
+                                "Nao foi possivel trocar o papel: exclua antes os projetos vinculados.");
+                usuPapelIdx = 0;
+                return;
+            }
+            papelLogado = novoPapel;
+            p.setPapel(novoPapel);
+        }
+    }
+
+    if (svcPessoas && svcPessoas->atualizar(p)) {
+        carregarUsuarios();
+        definirMensagem(TipoMensagem::SUCESSO, "Perfil atualizado.");
+    } else {
+        definirMensagem(TipoMensagem::ERRO, "Nao foi possivel atualizar o perfil. Confira nome e senha.");
+    }
+}
+
+void TuiApp::executarConfirmacao() {
+    modal = Modal::NENHUM;
+    switch (acaoConfirmar) {
+        case AcaoConfirmar::SAIR_PROGRAMA:
+            screen.Exit();
