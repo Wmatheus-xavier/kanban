@@ -402,3 +402,104 @@ void TuiApp::deslogar() {
     papelLogado = Papel();
     projetoAtualId.clear();
     quadroAtualId.clear();
+    tela = Tela::BOAS_VINDAS;
+    modal = Modal::NENHUM;
+    selBoasVindas = 0;
+}
+
+// ---------------------------------------------------------------------------
+// Validacao inline e submissoes
+// ---------------------------------------------------------------------------
+
+void TuiApp::validarCamposLogin(bool validarTodos) {
+    int foco = indiceFocadoNoContainer({compLogin->ChildAt(0), compLogin->ChildAt(1)});
+    if (validarTodos || (loginFocoAnt == 0 && foco != 0)) {
+        loginErroEmail = validarEmailCampo(loginEmail);
+    }
+    if (validarTodos || (loginFocoAnt == 1 && foco != 1)) {
+        loginErroSenha = validarSenhaCampo(loginSenha);
+    }
+    loginFocoAnt = foco;
+}
+
+void TuiApp::abrirLogin() {
+    loginEmail.clear();
+    loginSenha.clear();
+    loginErroEmail.clear();
+    loginErroSenha.clear();
+    loginErroGeral.clear();
+    loginFocoAnt = -1;
+    modal = Modal::LOGIN;
+    compLogin->ChildAt(0)->TakeFocus();
+}
+
+void TuiApp::submeterLogin() {
+    validarCamposLogin(true);
+    loginErroGeral.clear();
+    if (!loginErroEmail.empty()) {
+        compLogin->ChildAt(0)->TakeFocus();
+        return;
+    }
+    if (!loginErroSenha.empty()) {
+        compLogin->ChildAt(1)->TakeFocus();
+        return;
+    }
+
+    Email e;
+    Senha s;
+    e.setEmail(loginEmail);
+    s.setSenha(loginSenha);
+    Papel p;
+    if (svcAuth && svcAuth->autenticar(e, s, &p)) {
+        logado = true;
+        emailLogado = e;
+        papelLogado = p;
+        modal = Modal::NENHUM;
+        tela = Tela::PROJETOS;
+        carregarProjetos();
+        definirMensagem(TipoMensagem::SUCESSO, "Bem-vindo(a), " + emailLogado.getEmail() + ".");
+        if (!tutorial.primeiraVezOferecido && projetos.empty() && ehGestor()) {
+            tutorial.primeiraVezOferecido = true;
+            abrirTutorial();
+        }
+    } else {
+        loginErroGeral = "E-mail ou senha incorretos.";
+    }
+}
+
+void TuiApp::validarCamposCadastro(bool validarTodos) {
+    int foco = indiceFocadoNoContainer({compCadastro->ChildAt(0), compCadastro->ChildAt(1), compCadastro->ChildAt(2)});
+    if (validarTodos || (cadFocoAnt == 0 && foco != 0)) {
+        cadErroEmail = validarEmailCampo(cadEmail);
+    }
+    if (validarTodos || (cadFocoAnt == 1 && foco != 1)) {
+        cadErroNome = validarNomeCampo(cadNome);
+    }
+    if (validarTodos || (cadFocoAnt == 2 && foco != 2)) {
+        cadErroSenha = validarSenhaCampo(cadSenha);
+    }
+    cadFocoAnt = foco;
+}
+
+void TuiApp::abrirCadastro() {
+    cadEmail.clear();
+    cadNome.clear();
+    cadSenha.clear();
+    cadPapelIdx = 0;
+    cadErroEmail.clear();
+    cadErroNome.clear();
+    cadErroSenha.clear();
+    cadErroGeral.clear();
+    cadFocoAnt = -1;
+    modal = Modal::CADASTRO;
+    compCadastro->ChildAt(0)->TakeFocus();
+}
+
+void TuiApp::submeterCadastro() {
+    validarCamposCadastro(true);
+    cadErroGeral.clear();
+    if (!cadErroEmail.empty()) { compCadastro->ChildAt(0)->TakeFocus(); return; }
+    if (!cadErroNome.empty()) { compCadastro->ChildAt(1)->TakeFocus(); return; }
+    if (!cadErroSenha.empty()) { compCadastro->ChildAt(2)->TakeFocus(); return; }
+
+    Pessoa p;
