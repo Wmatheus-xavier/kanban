@@ -300,3 +300,64 @@ bool Persistencia::salvar() {
             if (!cntrQuadros->pesquisar(&q) || !cntrQuadros->pesquisarProjeto(id, &projeto)) {
                 erro = "Quadro inconsistente: " + id.getValor();
                 out.close();
+                fs::remove(tmp, ecp);
+                return false;
+            }
+            out << 'Q' << SEP << q.getIdentificador().getValor() << SEP << q.getNome().getNome()
+                << SEP << q.getLimite().getLimite() << SEP << projeto.getValor() << '\n';
+            registros++;
+        }
+        for (const Identificador& id : cntrCartoes->listar()) {
+            CartaoDeAtividade c;
+            c.setIdentificador(id);
+            Identificador quadro;
+            Email dev;
+            if (!cntrCartoes->pesquisar(&c) || !cntrCartoes->pesquisarQuadro(id, &quadro) ||
+                !cntrCartoes->pesquisarDesenvolvedor(id, &dev)) {
+                erro = "Cartao inconsistente: " + id.getValor();
+                out.close();
+                fs::remove(tmp, ecp);
+                return false;
+            }
+            out << 'C' << SEP << c.getIdentificador().getValor() << SEP << c.getNome().getNome()
+                << SEP << c.getDescricao().getValor() << SEP << c.getPrioridade().getPrioridade()
+                << SEP << c.getEstado().getEstado() << SEP << c.getTamanho().getTamanho() << SEP
+                << c.getEntrada().getValor() << SEP << c.getInicio().getValor() << SEP
+                << c.getTermino().getValor() << SEP << quadro.getValor() << SEP
+                << dev.getEmail() << '\n';
+            registros++;
+        }
+        out << "FIM" << SEP << registros << '\n';
+        out.flush();
+        if (!out) {
+            erro = "Falha ao gravar " + tmp;
+            out.close();
+            fs::remove(tmp, ecp);
+            return false;
+        }
+    }
+
+    error_code ec;
+    if (fs::exists(caminho, ec)) {
+        // Guarda a ultima versao boa; falha aqui nao impede o salvamento
+        fs::copy_file(caminho, caminho + ".bak", fs::copy_options::overwrite_existing, ec);
+    }
+    fs::rename(tmp, caminho, ec);
+    if (ec) {
+        erro = "Nao foi possivel atualizar " + caminho + ": " + ec.message();
+        error_code ecr;
+        fs::remove(tmp, ecr);
+        return false;
+    }
+    return true;
+}
+
+void Persistencia::ativarAutoSalvar() {
+    auto observador = [this]() {
+        if (!carregando) salvar();
+    };
+    cntrPessoas->setObservador(observador);
+    cntrProjetos->setObservador(observador);
+    cntrQuadros->setObservador(observador);
+    cntrCartoes->setObservador(observador);
+}
