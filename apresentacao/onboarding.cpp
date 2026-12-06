@@ -176,3 +176,63 @@ bool carregarProjetoDemo(IServicosPessoas* svcPessoas,
         if (svcProjetos->ler(&projCheck)) {
             outMensagem = "O projeto demo (DEM001) ja esta carregado.";
             return false;
+        }
+
+        // 1. Garantir gestor
+        Email emailGestor;
+        if (gestorPreferencial != nullptr) {
+            emailGestor = *gestorPreferencial;
+        } else {
+            emailGestor.setEmail("gestor@demo.com");
+            Pessoa g;
+            g.setEmail(emailGestor);
+            if (!svcPessoas->ler(&g)) {
+                Nome ng; ng.setNome("Gestor Demo");
+                Senha sg; sg.setSenha("demo1");
+                Papel pg; pg.setPapel("GESTOR");
+                g.setNome(ng);
+                g.setSenha(sg);
+                g.setPapel(pg);
+                svcPessoas->criar(g);
+            }
+        }
+
+        // 2. Garantir desenvolvedor demo
+        Email emailDev;
+        emailDev.setEmail("dev@demo.com");
+        Pessoa d;
+        d.setEmail(emailDev);
+        if (!svcPessoas->ler(&d)) {
+            Nome nd; nd.setNome("Dev Demo");
+            Senha sd; sd.setSenha("demo1");
+            Papel pd; pd.setPapel("DESENVOLVEDOR");
+            d.setNome(nd);
+            d.setSenha(sd);
+            d.setPapel(pd);
+            svcPessoas->criar(d);
+        }
+
+        // 3. Criar projeto demo
+        Projeto proj;
+        proj.setIdentificador(idProj);
+        Nome np; np.setNome("Projeto Demo");
+        Texto dp; dp.setValor("Projeto de exemplo inicial.");
+        Timestamp ini; ini.setValor("01-MAR-2026-08:00");
+        Timestamp fim; fim.setValor("30-MAR-2026-18:00");
+        proj.setNome(np);
+        proj.setDescricao(dp);
+        proj.setInicio(ini);
+        proj.setTermino(fim);
+        if (!svcProjetos->criar(proj, emailGestor)) {
+            outMensagem = "Nao foi possivel criar o projeto demo.";
+            return false;
+        }
+
+        // 4. Criar quadro demo
+        Identificador idQdr;
+        idQdr.setValor("QDR001");
+        Quadro qdr;
+        qdr.setIdentificador(idQdr);
+        Nome nq; nq.setNome("Quadro Demo");
+        Limite lq; lq.setLimite(3);
+        qdr.setNome(nq);
