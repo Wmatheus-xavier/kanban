@@ -294,19 +294,19 @@ bool CntrServicosCartaoDeAtividade::moverComMotivo(const Identificador& cartao,
 
         c.setEstado(destino);
         c.setInicio(momento);
-        return cntrCartoes->atualizarCompleto(c);
+        return cntrCartoes->atualizarCompleto(c) ? true : falhar("Falha ao gravar o cartao.");
 
     } else if (estadoAtual == "FAZENDO" && estadoDestino == "FEITO") {
-        long minMomento = timestampParaMinutos(momento.getValor());
-        long minInicio  = timestampParaMinutos(c.getInicio().getValor());
-        if (minMomento < minInicio) return false;
+        long minInicio = 0;
+        if (!paraMinutos(c.getInicio(), &minInicio)) return falhar("Inicio do cartao invalido.");
+        if (minMomento < minInicio) return falhar("Momento anterior ao inicio do cartao.");
 
         c.setEstado(destino);
         c.setTermino(momento);
-        return cntrCartoes->atualizarCompleto(c);
+        return cntrCartoes->atualizarCompleto(c) ? true : falhar("Falha ao gravar o cartao.");
     }
 
-    return false;
+    return falhar("Movimentacao invalida: so e permitido A FAZER -> FAZENDO -> FEITO.");
 }
 
 bool CntrServicosCartaoDeAtividade::lerTempoCiclo(const Identificador& cartao, double& minutos) {
@@ -373,6 +373,58 @@ bool CntrServicosCartaoDeAtividade::lerWip(const Identificador& quadro, int& wip
     list<CartaoDeAtividade> lst = cntrCartoes->listarPorQuadro(quadro);
     for (auto& c : lst) {
         if (c.getEstado().getEstado() == "FAZENDO") wip++;
+    }
+    return true;
+}
+
+bool CntrServicosCartaoDeAtividade::lerQuadro(const Identificador& cartao, Identificador* quadro) {
+    return cntrCartoes->pesquisarQuadro(cartao, quadro);
+}
+
+bool CntrServicosCartaoDeAtividade::lerDesenvolvedor(const Identificador& cartao,
+                                                      Email* desenvolvedor) {
+    return cntrCartoes->pesquisarDesenvolvedor(cartao, desenvolvedor);
+}
+
+bool CntrServicosCartaoDeAtividade::listarPorQuadro(const Identificador& quadro,
+                                                     list<CartaoDeAtividade>* lista) {
+    if (!cntrQuadros->existe(quadro)) return false;
+    *lista = cntrCartoes->listarPorQuadro(quadro);
+    ordenarCartoes(lista);
+    return true;
+}
+
+bool CntrServicosCartaoDeAtividade::listarPorQuadroEEstado(const Identificador& quadro,
+                                                            const Estado& estado,
+                                                            list<CartaoDeAtividade>* lista) {
+    if (!cntrQuadros->existe(quadro)) return false;
+    list<CartaoDeAtividade> todos = cntrCartoes->listarPorQuadro(quadro);
+    lista->clear();
+    for (auto& c : todos) {
+        if (c.getEstado().getEstado() == estado.getEstado()) lista->push_back(c);
+    }
+    ordenarCartoes(lista);
+    return true;
+}
+
+bool CntrServicosCartaoDeAtividade::listarPorDesenvolvedor(const Email& desenvolvedor,
+                                                            list<CartaoDeAtividade>* lista) {
+    if (!cntrPessoas->existe(desenvolvedor)) return false;
+    *lista = cntrCartoes->listarPorDesenvolvedor(desenvolvedor);
+    ordenarCartoes(lista);
+    return true;
+}
+
+bool CntrServicosCartaoDeAtividade::lerContagem(const Identificador& quadro, int& aFazer,
+                                                 int& fazendo, int& feito) {
+    if (!cntrQuadros->existe(quadro)) return false;
+    aFazer = fazendo = feito = 0;
+    list<CartaoDeAtividade> lst = cntrCartoes->listarPorQuadro(quadro);
+    for (auto& c : lst) {
+        const string e = c.getEstado().getEstado();
+        if (e == "A FAZER")      aFazer++;
+        else if (e == "FAZENDO") fazendo++;
+        else if (e == "FEITO")   feito++;
     }
     return true;
 }
