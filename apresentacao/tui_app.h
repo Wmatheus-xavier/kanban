@@ -168,3 +168,173 @@ class TuiApp {
     int arrasteCol = -1;
     int arrasteIdx = -1;
     chrono::steady_clock::time_point ultimoCliqueTempo;
+    int ultimoCliqueCol = -1;
+    int ultimoCliqueIdx = -1;
+
+    // Usuarios
+    vector<string> listaEmails;
+    int selUsuario = 0;
+    Pessoa pessoaSelecionada;
+    bool temPessoaSelecionada = false;
+    vector<ftxui::Box> boxesUsuarios;
+    string usuNome;
+    string usuSenha;
+    int usuPapelIdx = 0;
+    string usuErroNome;
+    string usuErroSenha;
+    int usuFocoAnt = -1;
+
+    // Modal Login
+    string loginEmail;
+    string loginSenha;
+    string loginErroEmail;
+    string loginErroSenha;
+    string loginErroGeral;
+    int loginFocoAnt = -1;
+
+    // Modal Cadastro
+    string cadEmail;
+    string cadNome;
+    string cadSenha;
+    int cadPapelIdx = 0;
+    string cadErroEmail;
+    string cadErroNome;
+    string cadErroSenha;
+    string cadErroGeral;
+    int cadFocoAnt = -1;
+
+    // Modal Projeto
+    bool projModoEdicao = false;
+    string projId;
+    string projNome;
+    string projDesc;
+    string projInicio;
+    string projTermino;
+    string projErroId;
+    string projErroNome;
+    string projErroDesc;
+    string projErroInicio;
+    string projErroTermino;
+    string projErroGeral;
+    int projFocoAnt = -1;
+
+    // Modal Quadro
+    bool qdrModoEdicao = false;
+    string qdrId;
+    string qdrNome;
+    string qdrLimite;
+    string qdrErroId;
+    string qdrErroNome;
+    string qdrErroLimite;
+    string qdrErroGeral;
+    int qdrFocoAnt = -1;
+
+    // Modal Cartao
+    bool crtModoCriacao = false;
+    string crtId;
+    string crtNome;
+    string crtDesc;
+    int crtPrioIdx = 1; // 0=BAIXA, 1=MEDIA, 2=ALTA
+    int crtTamIdx = 1;  // 0=PEQUENO, 1=MEDIO, 2=GRANDE
+    vector<string> crtDevs;
+    int crtDevIdx = 0;
+    string crtDevLeitura;
+    string crtEstado;
+    string crtEntrada;
+    string crtInicio;
+    string crtTermino;
+    string crtCicloLead;
+    string crtErroId;
+    string crtErroNome;
+    string crtErroDesc;
+    string crtErroGeral;
+    int crtFocoAnt = -1;
+
+    // Modal Confirmacao
+    AcaoConfirmar acaoConfirmar = AcaoConfirmar::NENHUMA;
+    string confTitulo;
+    string confSubtitulo;
+    string confBotaoAcao;
+
+    // Modal Teste de Fumaca
+    string smokeSaida;
+
+    // Onboarding, Tutorial e Ajuda contextual
+    EstadoTutorial tutorial;
+    AbaAjuda abaAjuda = AbaAjuda::ATALHOS;
+
+    // Componentes FTXUI
+    ftxui::Component compLogin;
+    ftxui::Component compCadastro;
+    ftxui::Component compProjeto;
+    ftxui::Component compQuadro;
+    ftxui::Component compCartao;
+    ftxui::Component compUsuarios;
+    ftxui::Component compConfirmar;
+    ftxui::Component compAjuda;
+    ftxui::Component compTutorial;
+    ftxui::Component compBotaoFecharModal;
+
+    // Inicializacao de componentes
+    void construirComponentes();
+
+    // Helpers de sessao e dados
+    bool ehGestor() const;
+    void definirMensagem(TipoMensagem tipo, const string& texto);
+    void atualizarExpiracaoMensagem();
+    void carregarProjetos();
+    void carregarQuadros();
+    void carregarKanban();
+    void carregarUsuarios();
+    void selecionarPessoaAtual();
+    void deslogar();
+
+    // Acoes de negocio via IServicos*
+    void abrirLogin();
+    void submeterLogin();
+    void abrirCadastro();
+    void submeterCadastro();
+    void abrirFormProjeto(bool editar);
+    void submeterProjeto();
+    void abrirFormQuadro(bool editar);
+    void submeterQuadro();
+    void abrirFormCartao(bool criar);
+    void submeterCartao();
+    void moverCartaoSelecionado(int colOrigem, int idxOrigem);
+    void salvarMeuPerfil();
+    void executarConfirmacao();
+    void rodarTesteFumaca();
+    void abrirTutorial();
+    void acaoCarregarDemo();
+    void avancarTutorialSeNoPasso(PassoTutorial passoEsperado);
+
+    // Validacao ao sair do campo
+    void validarCamposLogin(bool validarTodos);
+    void validarCamposCadastro(bool validarTodos);
+    void validarCamposProjeto(bool validarTodos);
+    void validarCamposQuadro(bool validarTodos);
+    void validarCamposCartao(bool validarTodos);
+    void validarCamposUsuario(bool validarTodos);
+
+    // Renderizacao
+    ftxui::Element renderTelaAtual();
+    ftxui::Element renderBoasVindas();
+    ftxui::Element renderProjetos();
+    ftxui::Element renderQuadros();
+    ftxui::Element renderKanban();
+    ftxui::Element renderUsuarios();
+    ftxui::Element renderModalAtual();
+    ftxui::Element renderModalAjuda();
+    ftxui::Element renderModalMetricas();
+    ftxui::Element renderModalTesteFumaca();
+
+    // Tratamento de eventos globais e por tela
+    bool tratarEvento(ftxui::Event evento);
+    bool tratarEventoBoasVindas(ftxui::Event evento);
+    bool tratarEventoProjetos(ftxui::Event evento);
+    bool tratarEventoQuadros(ftxui::Event evento);
+    bool tratarEventoKanban(ftxui::Event evento);
+    bool tratarEventoUsuarios(ftxui::Event evento);
+};
+
+#endif // KANBAN_APRESENTACAO_TUI_APP_H
