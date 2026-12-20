@@ -18,7 +18,8 @@
  * Instancia containers e controladoras de servico diretamente (sem cin/cout
  * interativo). Imprime "[OK] N - descricao" ou "[FALHA] N - descricao" para
  * cada caso, seguido do resumo final.
+ * @return true se todos os casos passaram, false se houver alguma falha
  */
-void executarTesteFumaca();
+bool executarTesteFumaca();
 
 #endif // KANBAN_TESTE_FUMACA_H

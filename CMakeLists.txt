@@ -34,6 +34,12 @@ add_executable(kanban
         servicos/servicos_quadros.h
         servicos/servicos_cartoes.cpp
         servicos/servicos_cartoes.h
+        servicos/seguranca.cpp
+        servicos/seguranca.h
+        servicos/json.cpp
+        servicos/json.h
+        servicos/audit_log.cpp
+        servicos/audit_log.h
         servicos/persistencia.cpp
         servicos/persistencia.h
 

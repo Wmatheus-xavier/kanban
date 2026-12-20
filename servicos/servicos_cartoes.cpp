@@ -218,13 +218,24 @@ bool CntrServicosCartaoDeAtividade::criar(const CartaoDeAtividade& cartao,
         }
         if (novo.getInicio().getValor().empty())  novo.setInicio(novo.getEntrada());
         if (novo.getTermino().getValor().empty()) novo.setTermino(novo.getEntrada());
-    } catch (const invalid_argument&) {
+
+        long minEntrada = 0, minInicio = 0, minTermino = 0;
+        if (!paraMinutos(novo.getEntrada(), &minEntrada) ||
+            !paraMinutos(novo.getInicio(), &minInicio) ||
+            !paraMinutos(novo.getTermino(), &minTermino)) {
+            return false;
+        }
+        if (minInicio < minEntrada || minTermino < minInicio) {
+            return false;
+        }
+    } catch (const exception&) {
         return false;  // relogio do sistema fora da faixa aceita pelo dominio
     }
     return cntrCartoes->incluir(novo, quadro, desenvolvedor);
 }
 
 bool CntrServicosCartaoDeAtividade::ler(CartaoDeAtividade* cartao) {
+    if (!cartao) return false;
     return cntrCartoes->pesquisar(cartao);
 }
 
@@ -239,6 +250,7 @@ bool CntrServicosCartaoDeAtividade::excluir(const Identificador& identificador) 
 }
 
 bool CntrServicosCartaoDeAtividade::listar(list<Identificador>* lista) {
+    if (!lista) return false;
     *lista = cntrCartoes->listar();
     return true;
 }
@@ -314,9 +326,11 @@ bool CntrServicosCartaoDeAtividade::lerTempoCiclo(const Identificador& cartao, d
     c.setIdentificador(cartao);
     if (!cntrCartoes->pesquisar(&c)) return false;
     if (c.getEstado().getEstado() != "FEITO") return false;
-    minutos = static_cast<double>(
-        timestampParaMinutos(c.getTermino().getValor()) -
-        timestampParaMinutos(c.getInicio().getValor()));
+    long minIni = 0, minFim = 0;
+    if (!paraMinutos(c.getInicio(), &minIni) || !paraMinutos(c.getTermino(), &minFim)) {
+        return false;
+    }
+    minutos = static_cast<double>(minFim - minIni);
     return true;
 }
 
@@ -327,10 +341,11 @@ bool CntrServicosCartaoDeAtividade::lerTempoCicloMedio(const Identificador& quad
     int    n    = 0;
     for (auto& c : lst) {
         if (c.getEstado().getEstado() == "FEITO") {
-            soma += static_cast<double>(
-                timestampParaMinutos(c.getTermino().getValor()) -
-                timestampParaMinutos(c.getInicio().getValor()));
-            n++;
+            long minIni = 0, minFim = 0;
+            if (paraMinutos(c.getInicio(), &minIni) && paraMinutos(c.getTermino(), &minFim)) {
+                soma += static_cast<double>(minFim - minIni);
+                n++;
+            }
         }
     }
     if (n == 0) return false;
@@ -343,9 +358,11 @@ bool CntrServicosCartaoDeAtividade::lerLeadTime(const Identificador& cartao, dou
     c.setIdentificador(cartao);
     if (!cntrCartoes->pesquisar(&c)) return false;
     if (c.getEstado().getEstado() != "FEITO") return false;
-    minutos = static_cast<double>(
-        timestampParaMinutos(c.getTermino().getValor()) -
-        timestampParaMinutos(c.getEntrada().getValor()));
+    long minEnt = 0, minFim = 0;
+    if (!paraMinutos(c.getEntrada(), &minEnt) || !paraMinutos(c.getTermino(), &minFim)) {
+        return false;
+    }
+    minutos = static_cast<double>(minFim - minEnt);
     return true;
 }
 
@@ -356,10 +373,11 @@ bool CntrServicosCartaoDeAtividade::lerLeadTimeMedio(const Identificador& quadro
     int    n    = 0;
     for (auto& c : lst) {
         if (c.getEstado().getEstado() == "FEITO") {
-            soma += static_cast<double>(
-                timestampParaMinutos(c.getTermino().getValor()) -
-                timestampParaMinutos(c.getEntrada().getValor()));
-            n++;
+            long minEnt = 0, minFim = 0;
+            if (paraMinutos(c.getEntrada(), &minEnt) && paraMinutos(c.getTermino(), &minFim)) {
+                soma += static_cast<double>(minFim - minEnt);
+                n++;
+            }
         }
     }
     if (n == 0) return false;

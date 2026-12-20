@@ -13,6 +13,8 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <utility>
+#include <vector>
 #include <ftxui/dom/elements.hpp>
 #include "apresentacao/tema.h"
 #include "dominio/dominios.h"
@@ -166,13 +168,32 @@ inline ftxui::Element renderCabecalho(const string& breadcrumb,
                                       const string& papel,
                                       const Tema& t) {
     using namespace ftxui;
-    auto esq = text(" " + breadcrumb) | bold | color(t.texto);
-    if (email.empty()) {
-        return hbox({esq, filler()}) | bgcolor(t.fundo);
+    auto marca = text(" " + t.symLogo + " KANBAN ") | bold | color(t.foco) | bgcolor(t.teclaFundo);
+    string trilha = breadcrumb;
+    if (trilha.rfind("Kanban", 0) == 0) {
+        trilha = trilha.substr(6);
     }
-    auto corPapel = (papel == "GESTOR") ? t.foco : t.textoSuave;
-    auto dir = text("@" + email + " " + t.symSep + " " + papel + " ") | color(corPapel);
-    return hbox({esq, filler(), dir}) | bgcolor(t.fundo);
+    auto esq = hbox({
+        marca,
+        text(" " + trilha) | bold | color(t.texto)
+    });
+    if (email.empty()) {
+        return vbox({
+            hbox({esq, filler()}) | bgcolor(t.superficieHeader),
+            separator() | color(t.bordaSuave)
+        });
+    }
+    auto corPapel = (papel == "GESTOR") ? t.foco : t.colFeito;
+    string tagPapel = (papel == "GESTOR") ? " GESTOR " : " DEV ";
+    auto dir = hbox({
+        text("@" + email + " ") | color(t.textoSuave),
+        text(tagPapel) | bold | color(corPapel) | bgcolor(t.teclaFundo),
+        text(" ")
+    });
+    return vbox({
+        hbox({esq, filler(), dir}) | bgcolor(t.superficieHeader),
+        separator() | color(t.bordaSuave)
+    });
 }
 
 /**
@@ -212,7 +233,57 @@ inline ftxui::Element renderBarraMensagem(TipoMensagem tipo,
  */
 inline ftxui::Element renderRodape(const string& atalhos, const Tema& t) {
     using namespace ftxui;
-    return text(" " + atalhos) | color(t.textoSuave);
+    return text(" " + atalhos) | color(t.textoSuave) | bgcolor(t.superficieHeader);
+}
+
+/**
+ * @brief Renderiza o rodape com badges estilo tecla (keycaps)
+ * @param itens Lista de pares {tecla, acao}
+ * @param t     Tema ativo
+ * @return Elemento FTXUI do rodape estilizado
+ */
+inline ftxui::Element renderRodapeAtalhos(const vector<pair<string, string>>& itens,
+                                          const Tema& t) {
+    using namespace ftxui;
+    Elements els;
+    els.push_back(text(" "));
+    for (size_t i = 0; i < itens.size(); ++i) {
+        if (i > 0) {
+            els.push_back(text("  "));
+        }
+        els.push_back(text(" " + itens[i].first + " ") | bold | color(t.foco) | bgcolor(t.teclaFundo));
+        els.push_back(text(" " + itens[i].second) | color(t.textoSuave));
+    }
+    els.push_back(filler());
+    return hbox(std::move(els)) | bgcolor(t.superficieHeader);
+}
+
+/**
+ * @brief Renderiza a barra visual de progresso de conclusao do quadro
+ * @param concluidos Quantidade de cartoes em FEITO
+ * @param total      Total de cartoes no quadro
+ * @param t          Tema ativo
+ * @return Elemento FTXUI da barra de progresso
+ */
+inline ftxui::Element renderBarraProgresso(int concluidos, int total, const Tema& t) {
+    using namespace ftxui;
+    const int largura = 10;
+    int cheios = (total > 0) ? (concluidos * largura) / total : 0;
+    if (cheios > largura) cheios = largura;
+    int pct = (total > 0) ? (concluidos * 100) / total : 0;
+
+    string parteCheia;
+    string parteVazia;
+    for (int i = 0; i < cheios; ++i) parteCheia += t.symProgCheio;
+    for (int i = cheios; i < largura; ++i) parteVazia += t.symProgVazio;
+
+    return hbox({
+        text("Progresso ") | color(t.textoSuave),
+        text(parteCheia) | color(t.colFeito),
+        text(parteVazia) | color(t.borda),
+        text(" " + to_string(concluidos) + "/" + to_string(total) + " (" + to_string(pct) + "%)") |
+            color(pct == 100 && total > 0 ? t.sucesso : t.texto)
+    });
 }
 
 /**
@@ -224,8 +295,9 @@ inline ftxui::Element renderRodape(const string& atalhos, const Tema& t) {
  */
 inline ftxui::Element renderBarraWip(int wip, int limite, const Tema& t) {
     using namespace ftxui;
-    string barra;
-    int totalBlocos = (limite > 0 && limite <= 10) ? limite : 5;
+    string parteCheia;
+    string parteVazia;
+    int totalBlocos = (limite > 0 && limite <= 8) ? limite : 6;
     int cheios = 0;
     if (limite > 0) {
         cheios = (wip * totalBlocos + limite - 1) / limite;
@@ -233,22 +305,29 @@ inline ftxui::Element renderBarraWip(int wip, int limite, const Tema& t) {
         if (wip == 0) cheios = 0;
     }
     for (int i = 0; i < totalBlocos; ++i) {
-        barra += (i < cheios) ? t.symWipCheio : t.symWipVazio;
+        if (i < cheios) parteCheia += t.symWipCheio;
+        else parteVazia += t.symWipVazio;
     }
-    string rotulo = "WIP " + barra + " " + to_string(wip) + "/" + to_string(limite);
-    Color cor = (wip >= limite) ? t.aviso : t.textoSuave;
-    return text(rotulo) | color(cor);
+    bool noLimite = (limite > 0 && wip >= limite);
+    Color corBarra = noLimite ? t.aviso : t.colFazendo;
+    Color corTexto = noLimite ? t.aviso : t.texto;
+    return hbox({
+        text("WIP ") | color(t.textoSuave),
+        text(parteCheia) | color(corBarra),
+        text(parteVazia) | color(t.borda),
+        text(" " + to_string(wip) + "/" + to_string(limite)) | color(corTexto) | bold
+    });
 }
 
 /**
- * @brief Retorna sigla de tamanho em formato badge ([G], [M], [P])
+ * @brief Retorna sigla de tamanho em formato badge (G, M, P)
  * @param tamanho Valor do dominio Tamanho
  * @return Badge curto
  */
 inline string badgeTamanho(const string& tamanho) {
-    if (tamanho == "GRANDE") return "[G]";
-    if (tamanho == "MEDIO") return "[M]";
-    return "[P]";
+    if (tamanho == "GRANDE") return "G";
+    if (tamanho == "MEDIO") return "M";
+    return "P";
 }
 
 /**
@@ -259,7 +338,7 @@ inline string badgeTamanho(const string& tamanho) {
  * @param colFocada   true se a coluna deste cartao esta com o foco
  * @param cicloMin    Tempo de ciclo em minutos (quando FEITO)
  * @param temCiclo    true se cicloMin e valido
- * @param compacto    true para terminal estreito (<100 col), omitindo email
+ * @param compacto    true para terminal estreito (<100 col), omitindo extras
  * @param t           Tema ativo
  * @return Elemento FTXUI do cartao
  */
@@ -284,51 +363,72 @@ inline ftxui::Element renderCartao(const CartaoDeAtividade& cartao,
         corPrio = t.prioMedia;
     }
 
+    bool ativo = selecionado && colFocada;
+    bool feito = (cartao.getEstado().getEstado() == "FEITO");
     string tam = badgeTamanho(cartao.getTamanho().getTamanho());
-    string prefixo = (selecionado && colFocada) ? (t.symSel + " ") : "  ";
-
-    auto linha1 = hbox({
-        text(prefixo + symPrio + " " + prio) | color(corPrio) | bold,
-        filler(),
-        text(tam + " ") | color(t.textoSuave)
-    });
-
     string idStr = cartao.getIdentificador().getValor();
     string nomeStr = cartao.getNome().getNome();
-    string titulo = truncarTexto(idStr + " " + nomeStr, compacto ? 19 : 22, t);
-    auto linha2 = text("  " + titulo) | color(t.texto);
-    if (selecionado && colFocada) {
-        linha2 = linha2 | bold;
+    string descStr = cartao.getDescricao().getValor();
+
+    // Linha 1: ID discreto + prioridade + badge de tamanho
+    auto linhaMeta = hbox({
+        text(idStr) | color(ativo ? t.foco : t.textoSuave) | bold,
+        text(" "),
+        text(symPrio + " " + prio) | color(corPrio) | bold,
+        filler(),
+        text(" " + tam + " ") | color(t.textoSuave) | bgcolor(t.teclaFundo)
+    });
+
+    // Linha 2: Titulo em destaque
+    string titulo = truncarTexto(nomeStr, compacto ? 18 : 26, t);
+    auto linhaTitulo = text(titulo) | bold | color(ativo ? t.selecionadoTexto : t.texto);
+
+    Elements corpoLinhas = {linhaMeta, linhaTitulo};
+
+    // Linha 3 (opcional): preview da descricao em terminais largos
+    if (!compacto && !descStr.empty()) {
+        string prev = truncarTexto(descStr, 28, t);
+        corpoLinhas.push_back(text(prev) | color(t.textoSuave));
     }
 
-    Elements linhas = {linha1, linha2};
-
+    // Linha 4: responsavel + status/tempo de ciclo
     if (!compacto) {
-        string devTxt = truncarTexto("@" + emailDev, 18, t);
-        if (cartao.getEstado().getEstado() == "FEITO") {
-            linhas.push_back(hbox({
-                text("  " + devTxt) | color(t.textoSuave),
+        string devTxt = truncarTexto("@" + emailDev, 16, t);
+        if (feito) {
+            string metaCiclo = t.symOk;
+            if (temCiclo) {
+                long minArred = static_cast<long>(llround(cicloMin));
+                metaCiclo += " " + to_string(minArred) + "m";
+            }
+            corpoLinhas.push_back(hbox({
+                text(devTxt) | color(t.textoSuave),
                 filler(),
-                text(t.symOk + " ") | color(t.sucesso)
+                text(metaCiclo) | color(t.sucesso) | bold
             }));
         } else {
-            linhas.push_back(text("  " + devTxt) | color(t.textoSuave));
+            corpoLinhas.push_back(hbox({
+                text(devTxt) | color(t.textoSuave),
+                filler(),
+                text(ativo ? t.symSel : "") | color(t.foco) | bold
+            }));
         }
-    }
-
-    if (cartao.getEstado().getEstado() == "FEITO" && temCiclo) {
+    } else if (feito && temCiclo) {
         long minArred = static_cast<long>(llround(cicloMin));
-        linhas.push_back(text("  " + t.symTempo + " ciclo " + to_string(minArred) + " min") |
-                         color(t.textoSuave));
+        corpoLinhas.push_back(text(t.symOk + " " + to_string(minArred) + "m") | color(t.sucesso));
     }
 
-    auto conteudo = vbox(std::move(linhas));
-    if (selecionado && colFocada) {
-        conteudo = conteudo | bgcolor(t.selecionadoFundo);
-    }
+    // Faixa lateral vertical na cor da prioridade (estilo cartao Jira/Linear/Trello)
+    Color corFundo = ativo ? t.selecionadoFundo : t.superficieCartao;
+    Color corBorda = ativo ? t.foco : t.bordaSuave;
 
-    Color corBorda = (selecionado && colFocada) ? t.foco : corPrio;
-    return bordaPadrao(conteudo, t) | color(corBorda);
+    auto interior = hbox({
+        text(t.symBarraEsq) | color(corPrio),
+        text(" "),
+        vbox(std::move(corpoLinhas)) | flex,
+        text(" ")
+    }) | bgcolor(corFundo);
+
+    return bordaPadrao(interior, t) | color(corBorda);
 }
 
 /**

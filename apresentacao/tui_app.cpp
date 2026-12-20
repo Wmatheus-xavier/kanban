@@ -179,11 +179,8 @@ void TuiApp::construirComponentes() {
         moverCartaoSelecionado(colAtiva, selCol[colAtiva]);
     }, ButtonOption::Ascii());
     auto btnCrtExcluir = Button(" Excluir ", [this] {
-        acaoConfirmar = AcaoConfirmar::EXCLUIR_CARTAO;
-        confTitulo = "Excluir cartao?";
-        confSubtitulo = crtId + " " + crtNome;
-        confBotaoAcao = " Excluir ";
-        modal = Modal::CONFIRMAR;
+        abrirConfirmacao(AcaoConfirmar::EXCLUIR_CARTAO, "Excluir cartao?",
+                         crtId + " " + crtNome, " Excluir ");
     }, ButtonOption::Ascii());
     auto btnCrtFechar = Button(" Fechar ", [this] { modal = Modal::NENHUM; }, ButtonOption::Ascii());
 
@@ -196,7 +193,7 @@ void TuiApp::construirComponentes() {
         mnCrtDev | Maybe([this] { return crtModoCriacao; }),
         Container::Horizontal({
             btnCrtSalvar | Maybe([this] { return ehGestor(); }),
-            btnCrtMover | Maybe([this] { return !crtModoCriacao; }),
+            btnCrtMover | Maybe([this] { return !crtModoCriacao && crtEstado != "FEITO"; }),
             btnCrtExcluir | Maybe([this] { return !crtModoCriacao && ehGestor(); }),
             btnCrtFechar
         })
@@ -208,11 +205,8 @@ void TuiApp::construirComponentes() {
     auto rbUsuPapel = Radiobox(&OPCOES_PAPEL, &usuPapelIdx);
     auto btnUsuSalvar = Button(" Salvar ", [this] { salvarMeuPerfil(); }, ButtonOption::Ascii());
     auto btnUsuExcluir = Button(" Excluir minha conta ", [this] {
-        acaoConfirmar = AcaoConfirmar::EXCLUIR_CONTA;
-        confTitulo = "Excluir minha conta?";
-        confSubtitulo = emailLogado.getEmail();
-        confBotaoAcao = " Excluir ";
-        modal = Modal::CONFIRMAR;
+        abrirConfirmacao(AcaoConfirmar::EXCLUIR_CONTA, "Excluir minha conta?",
+                         emailLogado.getEmail(), " Excluir ");
     }, ButtonOption::Ascii());
 
     compUsuarios = Container::Vertical({
@@ -517,9 +511,49 @@ void TuiApp::submeterCadastro() {
         definirMensagem(TipoMensagem::SUCESSO, "Conta criada. Entre com suas credenciais.");
         abrirLogin();
         loginEmail = cadEmail;
+        compLogin->ChildAt(1)->TakeFocus();
     } else {
         cadErroGeral = "E-mail ja cadastrado. Use outro ou entre.";
     }
+}
+
+void TuiApp::abrirConfirmacao(AcaoConfirmar acao, const string& titulo,
+                              const string& subtitulo, const string& botao) {
+    resetarArraste();
+    acaoConfirmar = acao;
+    confTitulo = titulo;
+    confSubtitulo = subtitulo;
+    confBotaoAcao = botao;
+    modal = Modal::CONFIRMAR;
+    // Sempre inicia o foco em "Cancelar" para evitar exclusao/saida acidental
+    compConfirmar->ChildAt(0)->TakeFocus();
+}
+
+void TuiApp::resetarArraste() {
+    arrastando = false;
+    arrasteCol = -1;
+    arrasteIdx = -1;
+    arrasteHoverCol = -1;
+}
+
+int TuiApp::indiceTabAtivo() const {
+    if (modal != Modal::NENHUM) {
+        switch (modal) {
+            case Modal::LOGIN:        return 0;
+            case Modal::CADASTRO:     return 1;
+            case Modal::FORM_PROJETO: return 2;
+            case Modal::FORM_QUADRO:  return 3;
+            case Modal::FORM_CARTAO:  return 4;
+            case Modal::CONFIRMAR:    return 6;
+            case Modal::AJUDA:        return 7;
+            case Modal::TUTORIAL:     return 8;
+            case Modal::METRICAS:
+            case Modal::TESTE_FUMACA: return 9;
+            case Modal::NENHUM:       break;
+        }
+    }
+    if (tela == Tela::USUARIOS) return 5;
+    return 0;
 }
 
 void TuiApp::validarCamposProjeto(bool validarTodos) {
@@ -1032,22 +1066,35 @@ ftxui::Element TuiApp::renderBoasVindas() {
     Elements linhas;
     for (int i = 0; i < 4; ++i) {
         bool sel = (selBoasVindas == i);
-        string pref = sel ? (tema.symSel + "  ") : "   ";
-        auto el = text(pref + itens[i]);
+        string pref = sel ? (" " + tema.symSel + "  ") : "    ";
+        auto el = text(pref + itens[i] + " ") | size(WIDTH, GREATER_THAN, 30);
         if (sel) el = el | bold | color(tema.selecionadoTexto) | bgcolor(tema.selecionadoFundo);
         else el = el | color(tema.texto);
         linhas.push_back(el);
     }
 
-    auto caixa = vbox({
-        text(" KANBAN TP1 ") | bold | color(tema.foco) | center,
-        text(" Gestao de projetos Kanban ") | color(tema.textoSuave) | center,
-        text(""),
-        vbox(std::move(linhas)),
-        text("")
-    }) | size(WIDTH, EQUAL, 32);
+    // Mini icone representando 3 colunas de um quadro Kanban
+    auto miniBoard = hbox({
+        text(tema.symProgCheio + tema.symProgCheio + tema.symProgCheio) | color(tema.colAFazer),
+        text(" "),
+        text(tema.symProgCheio + tema.symProgCheio + tema.symProgCheio) | color(tema.colFazendo),
+        text(" "),
+        text(tema.symProgCheio + tema.symProgCheio + tema.symProgCheio) | color(tema.colFeito)
+    }) | center;
 
-    return bordaPadrao(caixa, tema) | color(tema.borda) | center | flex;
+    auto caixa = vbox({
+        text(""),
+        miniBoard,
+        text("  KANBAN TP1  ") | bold | color(tema.foco) | center,
+        text("Gestao visual de fluxo de trabalho") | color(tema.textoSuave) | center,
+        text(""),
+        separator() | color(tema.bordaSuave),
+        text(""),
+        vbox(std::move(linhas)) | center,
+        text("")
+    }) | size(WIDTH, EQUAL, 42) | bgcolor(tema.superficieCartao);
+
+    return bordaPadrao(caixa, tema) | color(tema.foco) | center | flex;
 }
 
 ftxui::Element TuiApp::renderProjetos() {
@@ -1057,17 +1104,23 @@ ftxui::Element TuiApp::renderProjetos() {
         string msg = ehGestor()
             ? "Nenhum projeto ainda. Pressione n para criar o primeiro."
             : "Nenhum projeto disponivel. Peca a um gestor para criar.";
-        return text(msg) | color(tema.textoSuave) | center | flex;
+        return bordaPadrao(
+            vbox({
+                text(tema.symLogo) | bold | color(tema.foco) | center,
+                text(msg) | color(tema.textoSuave) | center
+            }) | bgcolor(tema.superficieColuna) | size(WIDTH, GREATER_THAN, 50),
+            tema) | color(tema.borda) | center | flex;
     }
 
     boxesProjetos.resize(projetos.size());
     Elements linhas;
     linhas.push_back(hbox({
         text("  ID      ") | size(WIDTH, EQUAL, 10),
-        text("Nome             ") | size(WIDTH, EQUAL, 18),
-        text("Inicio             ") | size(WIDTH, EQUAL, 19),
-        text("Termino") | flex
-    }) | bold | color(tema.textoSuave));
+        text("NOME             ") | size(WIDTH, EQUAL, 18),
+        text("INICIO             ") | size(WIDTH, EQUAL, 19),
+        text("TERMINO") | flex
+    }) | bold | color(tema.textoSuave) | bgcolor(tema.superficieHeader));
+    linhas.push_back(separator() | color(tema.bordaSuave));
 
     for (size_t i = 0; i < projetos.size(); ++i) {
         bool sel = (static_cast<int>(i) == selProjeto);
@@ -1079,7 +1132,7 @@ ftxui::Element TuiApp::renderProjetos() {
 
         string pref = sel ? (tema.symSel + " ") : "  ";
         auto row = hbox({
-            text(pref + p.getIdentificador().getValor()) | size(WIDTH, EQUAL, 10),
+            text(pref + p.getIdentificador().getValor()) | size(WIDTH, EQUAL, 10) | color(sel ? tema.foco : tema.textoSuave),
             text(truncarTexto(p.getNome().getNome(), 16, tema)) | size(WIDTH, EQUAL, 18),
             text(ini) | size(WIDTH, EQUAL, 19),
             text(fim) | flex
@@ -1093,12 +1146,24 @@ ftxui::Element TuiApp::renderProjetos() {
         linhas.push_back(row);
     }
 
-    auto tabela = bordaPadrao(vbox(std::move(linhas)) | yframe | flex, tema) | color(tema.foco);
+    auto tabela = bordaPadrao(
+        vbox(std::move(linhas)) | yframe | flex | bgcolor(tema.superficieColuna),
+        tema) | color(tema.foco);
+
     const auto& atual = projetos[selProjeto];
-    auto detalhes = vbox({
-        text(" Descricao: " + atual.projeto.getDescricao().getValor()) | color(tema.texto),
-        text(" Gestor: @" + atual.gestor) | color(tema.textoSuave)
-    });
+    auto detalhes = bordaPadrao(
+        hbox({
+            text(" " + tema.symBarraEsq + " ") | color(tema.foco),
+            vbox({
+                hbox({
+                    text(atual.projeto.getIdentificador().getValor() + " " + atual.projeto.getNome().getNome()) | bold | color(tema.texto),
+                    filler(),
+                    text("Gestor: @" + atual.gestor + " ") | color(tema.textoSuave)
+                }),
+                text(atual.projeto.getDescricao().getValor()) | color(tema.textoSuave)
+            }) | flex
+        }) | bgcolor(tema.superficieCartao),
+        tema) | color(tema.bordaSuave);
 
     return vbox({tabela | flex, detalhes}) | flex;
 }
@@ -1110,31 +1175,38 @@ ftxui::Element TuiApp::renderQuadros() {
         string msg = ehGestor()
             ? "Este projeto nao tem quadros. Pressione n para criar."
             : "Este projeto nao tem quadros.";
-        return text(msg) | color(tema.textoSuave) | center | flex;
+        return bordaPadrao(
+            vbox({
+                text(tema.symLogo) | bold | color(tema.foco) | center,
+                text(msg) | color(tema.textoSuave) | center
+            }) | bgcolor(tema.superficieColuna) | size(WIDTH, GREATER_THAN, 50),
+            tema) | color(tema.borda) | center | flex;
     }
 
     boxesQuadros.resize(quadros.size());
     Elements linhas;
     linhas.push_back(hbox({
         text("  ID      ") | size(WIDTH, EQUAL, 10),
-        text("Nome              ") | size(WIDTH, EQUAL, 18),
-        text("Limite ") | size(WIDTH, EQUAL, 8),
-        text("Cartoes ") | size(WIDTH, EQUAL, 9),
-        text("FAZENDO") | flex
-    }) | bold | color(tema.textoSuave));
+        text("NOME              ") | size(WIDTH, EQUAL, 18),
+        text("A FAZER ") | size(WIDTH, EQUAL, 9) | color(tema.colAFazer),
+        text("FAZENDO ") | size(WIDTH, EQUAL, 9) | color(tema.colFazendo),
+        text("FEITO ") | size(WIDTH, EQUAL, 7) | color(tema.colFeito),
+        text("LIMITE WIP") | flex
+    }) | bold | color(tema.textoSuave) | bgcolor(tema.superficieHeader));
+    linhas.push_back(separator() | color(tema.bordaSuave));
 
     for (size_t i = 0; i < quadros.size(); ++i) {
         bool sel = (static_cast<int>(i) == selQuadro);
         const auto& q = quadros[i];
-        int total = q.aFazer + q.fazendo + q.feito;
         int lim = q.quadro.getLimite().getLimite();
         string pref = sel ? (tema.symSel + " ") : "  ";
 
         auto row = hbox({
-            text(pref + q.quadro.getIdentificador().getValor()) | size(WIDTH, EQUAL, 10),
+            text(pref + q.quadro.getIdentificador().getValor()) | size(WIDTH, EQUAL, 10) | color(sel ? tema.foco : tema.textoSuave),
             text(truncarTexto(q.quadro.getNome().getNome(), 16, tema)) | size(WIDTH, EQUAL, 18),
-            text(to_string(lim)) | size(WIDTH, EQUAL, 8),
-            text(to_string(total)) | size(WIDTH, EQUAL, 9),
+            text(to_string(q.aFazer)) | size(WIDTH, EQUAL, 9) | color(tema.colAFazer),
+            text(to_string(q.fazendo)) | size(WIDTH, EQUAL, 9) | color(tema.colFazendo),
+            text(to_string(q.feito)) | size(WIDTH, EQUAL, 7) | color(tema.colFeito),
             renderBarraWip(q.fazendo, lim, tema) | flex
         }) | reflect(boxesQuadros[i]);
 
@@ -1146,41 +1218,83 @@ ftxui::Element TuiApp::renderQuadros() {
         linhas.push_back(row);
     }
 
-    return bordaPadrao(vbox(std::move(linhas)) | yframe | flex, tema) | color(tema.foco) | flex;
+    return bordaPadrao(
+        vbox(std::move(linhas)) | yframe | flex | bgcolor(tema.superficieColuna),
+        tema) | color(tema.foco) | flex;
 }
 
 ftxui::Element TuiApp::renderKanban() {
     using namespace ftxui;
     bool compacto = screen.dimx() < 100;
 
-    auto barraMetricas = hbox({
-        text(" "),
-        renderBarraWip(wipAtual, quadroAtualLimite, tema),
-        text("   Ciclo medio: " + formatarMinutos(temCicloMedio, cicloMedio, tema)) | color(tema.textoSuave),
-        text("   Lead medio: " + formatarMinutos(temLeadMedio, leadMedio, tema)) | color(tema.textoSuave),
-        filler()
-    });
+    int totalCartoes = static_cast<int>(colunas[0].size() + colunas[1].size() + colunas[2].size());
+    int concluidos = static_cast<int>(colunas[2].size());
+
+    // Barra superior de resumo do quadro (Progresso, WIP, KPIs de fluxo)
+    auto barraMetricas = bordaPadrao(
+        hbox({
+            text(" "),
+            renderBarraProgresso(concluidos, totalCartoes, tema),
+            text("   ") | color(tema.borda),
+            separator() | color(tema.bordaSuave),
+            text("   "),
+            renderBarraWip(wipAtual, quadroAtualLimite, tema),
+            filler(),
+            text("Ciclo ") | color(tema.textoSuave),
+            text(formatarMinutos(temCicloMedio, cicloMedio, tema)) | bold | color(tema.texto),
+            text("  " + tema.symSep + "  ") | color(tema.borda),
+            text("Lead ") | color(tema.textoSuave),
+            text(formatarMinutos(temLeadMedio, leadMedio, tema)) | bold | color(tema.texto),
+            text(" ")
+        }) | bgcolor(tema.superficieHeader),
+        tema) | color(tema.bordaSuave);
 
     const char* titulos[3] = {"A FAZER", "FAZENDO", "FEITO"};
+    string iconesCol[3] = {tema.symColAFazer, tema.symColFazendo, tema.symColFeito};
     Color coresCol[3] = {tema.colAFazer, tema.colFazendo, tema.colFeito};
     Elements colsEl;
 
     for (int c = 0; c < 3; ++c) {
+        if (c > 0) {
+            colsEl.push_back(text(" "));
+        }
         bool focada = (colAtiva == c);
-        string titulo = " " + string(titulos[c]) + " (";
-        if (c == 1) titulo += to_string(colunas[c].size()) + "/" + to_string(quadroAtualLimite);
-        else titulo += to_string(colunas[c].size());
-        titulo += ") ";
+        bool wipCheio = (c == 1 && wipAtual >= quadroAtualLimite);
+        Color corAcento = wipCheio ? tema.aviso : coresCol[c];
 
-        Color corTitulo = (c == 1 && wipAtual >= quadroAtualLimite) ? tema.aviso : coresCol[c];
+        string contagem = (c == 1)
+            ? (to_string(colunas[c].size()) + "/" + to_string(quadroAtualLimite))
+            : to_string(colunas[c].size());
+
+        // Cabecalho estilo raia Kanban (icone + titulo + badge de contagem)
+        auto headerCol = hbox({
+            text(" " + iconesCol[c] + " ") | color(corAcento) | bold,
+            text(titulos[c]) | bold | color(focada ? tema.selecionadoTexto : corAcento),
+            filler(),
+            text(" " + contagem + " ") | bold |
+                color(wipCheio ? tema.aviso : corAcento) |
+                bgcolor(tema.teclaFundo),
+            text(" ")
+        }) | bgcolor(focada ? tema.selecionadoFundo : tema.superficieHeader);
+
+        // Faixa fina colorida abaixo do cabecalho da coluna (largura fluida)
+        auto faixaCor = (tema.utf8 ? separatorHeavy() : separator()) | color(corAcento);
 
         boxesCartoes[c].resize(colunas[c].size());
         Elements cards;
         if (colunas[c].empty()) {
-            cards.push_back(text(" (vazio)") | color(tema.textoSuave) | center);
+            string dicaVazio = (c == 0 && ehGestor())
+                ? "Pressione n para criar"
+                : "Mova um cartao com m";
+            cards.push_back(text(""));
+            cards.push_back(text(iconesCol[c]) | color(tema.borda) | center);
+            cards.push_back(text("Nenhum cartao") | color(tema.textoSuave) | center);
+            cards.push_back(text(dicaVazio) | color(tema.desabilitado) | center);
+            cards.push_back(text(""));
         } else {
             for (size_t i = 0; i < colunas[c].size(); ++i) {
                 bool sel = (selCol[c] == static_cast<int>(i));
+                bool sendoArrastado = (arrastando && arrasteCol == c && arrasteIdx == static_cast<int>(i));
                 auto cardEl = renderCartao(
                     colunas[c][i].cartao,
                     colunas[c][i].emailDev,
@@ -1190,14 +1304,27 @@ ftxui::Element TuiApp::renderKanban() {
                     colunas[c][i].temCiclo,
                     compacto,
                     tema);
+                if (sendoArrastado) {
+                    cardEl = cardEl | color(tema.aviso);
+                }
                 if (sel && focada) cardEl = cardEl | focus;
                 cards.push_back(cardEl | reflect(boxesCartoes[c][i]));
             }
         }
 
         auto listaScroll = vbox(std::move(cards)) | yframe | flex;
-        auto colBox = window(text(titulo) | bold | color(corTitulo), listaScroll) |
-                      color(focada ? tema.foco : tema.borda) |
+        auto corpoCol = vbox({
+            headerCol,
+            faixaCor,
+            listaScroll | flex
+        }) | bgcolor(tema.superficieColuna);
+
+        Color corBordaCol = focada ? tema.foco : tema.borda;
+        if (arrastando && arrasteHoverCol == c) {
+            corBordaCol = (c == arrasteCol + 1) ? tema.sucesso : tema.aviso;
+        }
+        auto colBox = bordaPadrao(corpoCol, tema) |
+                      color(corBordaCol) |
                       reflect(boxesColunas[c]) | flex;
         colsEl.push_back(colBox);
     }
@@ -1215,51 +1342,88 @@ ftxui::Element TuiApp::renderUsuarios() {
         if (label == emailLogado.getEmail()) label += " (voce)";
         string pref = sel ? (tema.symSel + " ") : "  ";
         auto row = text(pref + label) | reflect(boxesUsuarios[i]);
-        if (sel) row = row | bold | color(tema.selecionadoTexto) | bgcolor(tema.selecionadoFundo) | focus;
-        else row = row | color(tema.texto);
+        if (sel) {
+            row = row | bold | color(tema.selecionadoTexto) | bgcolor(tema.selecionadoFundo) | focus;
+        } else {
+            row = row | color(tema.texto);
+        }
         listaEl.push_back(row);
     }
 
-    auto painelEsq = window(text(" Pessoas ") | bold | color(tema.foco),
-                            vbox(std::move(listaEl)) | yframe | flex) |
-                     color(tema.borda) | size(WIDTH, EQUAL, 32);
+    auto headerLista = hbox({
+        text(" " + tema.symColFeito + " ") | color(tema.foco),
+        text("PESSOAS") | bold | color(usuFocoLista ? tema.selecionadoTexto : tema.foco),
+        filler(),
+        text(" " + to_string(listaEmails.size()) + " ") | bold | color(tema.foco) | bgcolor(tema.teclaFundo),
+        text(" ")
+    }) | bgcolor(usuFocoLista ? tema.selecionadoFundo : tema.superficieHeader);
 
-    Element painelDir;
+    auto painelEsq = bordaPadrao(
+        vbox({
+            headerLista,
+            separator() | color(tema.bordaSuave),
+            vbox(std::move(listaEl)) | yframe | flex
+        }) | bgcolor(tema.superficieColuna),
+        tema) | color(usuFocoLista ? tema.foco : tema.borda) |
+        reflect(boxUsuariosLista) | size(WIDTH, EQUAL, 34);
+
+    bool ehProprio = temPessoaSelecionada &&
+                     (pessoaSelecionada.getEmail().getEmail() == emailLogado.getEmail());
+    bool perfilFocado = !usuFocoLista;
+
+    string tituloDir = !temPessoaSelecionada ? "PERFIL"
+                       : (ehProprio ? "MEU PERFIL" : "DADOS DA PESSOA");
+    auto headerDir = hbox({
+        text(" " + tema.symLogo + " ") | color(ehProprio ? tema.colFeito : tema.textoSuave),
+        text(tituloDir) | bold | color(perfilFocado ? tema.selecionadoTexto : tema.texto),
+        filler()
+    }) | bgcolor(perfilFocado ? tema.selecionadoFundo : tema.superficieHeader);
+
+    Element conteudoDir;
     if (!temPessoaSelecionada) {
-        painelDir = window(text(" Perfil ") | bold,
-                           text("Selecione uma pessoa.") | color(tema.textoSuave) | center) |
-                    color(tema.borda) | flex;
-    } else if (pessoaSelecionada.getEmail().getEmail() == emailLogado.getEmail()) {
+        conteudoDir = text("Selecione uma pessoa.") | color(tema.textoSuave) | center | flex;
+    } else if (ehProprio) {
         Element campoPapel = ehGestor()
             ? compUsuarios->ChildAt(2)->Render()
             : text(pessoaSelecionada.getPapel().getPapel()) | color(tema.desabilitado);
 
-        painelDir = window(text(" Meu perfil ") | bold | color(tema.foco),
-            vbox({
-                renderCampoForm("E-mail", text(emailLogado.getEmail() + " (fixo)") | color(tema.textoSuave), "", "", tema),
-                text(""),
-                renderCampoForm("Nome", compUsuarios->ChildAt(0)->Render(), "1-15 letras sem acento", usuErroNome, tema),
-                text(""),
-                renderCampoForm("Senha", compUsuarios->ChildAt(1)->Render(), "5 chars (deixe vazio p/ manter)", usuErroSenha, tema),
-                text(""),
-                renderCampoForm("Papel", campoPapel, "", "", tema),
-                text(""),
-                compUsuarios->ChildAt(3)->Render()
-            })) | color(tema.foco) | flex;
+        conteudoDir = vbox({
+            text(""),
+            renderCampoForm("E-mail", text(emailLogado.getEmail() + " (fixo)") | color(tema.textoSuave), "", "", tema),
+            text(""),
+            renderCampoForm("Nome", compUsuarios->ChildAt(0)->Render(), "1-15 letras sem acento", usuErroNome, tema),
+            text(""),
+            renderCampoForm("Senha", compUsuarios->ChildAt(1)->Render(), "5 chars (deixe vazio p/ manter)", usuErroSenha, tema),
+            text(""),
+            renderCampoForm("Papel", campoPapel, "", "", tema),
+            text(""),
+            compUsuarios->ChildAt(3)->Render(),
+            filler()
+        }) | yframe | flex;
     } else {
-        painelDir = window(text(" Dados da pessoa ") | bold,
-            vbox({
-                renderCampoForm("E-mail", text(pessoaSelecionada.getEmail().getEmail()) | color(tema.texto), "", "", tema),
-                text(""),
-                renderCampoForm("Nome", text(pessoaSelecionada.getNome().getNome()) | color(tema.texto), "", "", tema),
-                text(""),
-                renderCampoForm("Papel", text(pessoaSelecionada.getPapel().getPapel()) | color(tema.texto), "", "", tema),
-                text(""),
-                text(" Edicao e exclusao permitidas apenas na propria conta.") | color(tema.textoSuave)
-            })) | color(tema.borda) | flex;
+        conteudoDir = vbox({
+            text(""),
+            renderCampoForm("E-mail", text(pessoaSelecionada.getEmail().getEmail()) | color(tema.texto), "", "", tema),
+            text(""),
+            renderCampoForm("Nome", text(pessoaSelecionada.getNome().getNome()) | color(tema.texto), "", "", tema),
+            text(""),
+            renderCampoForm("Papel", text(pessoaSelecionada.getPapel().getPapel()) | color(tema.texto), "", "", tema),
+            text(""),
+            text(" Edicao e exclusao permitidas apenas na propria conta.") | color(tema.textoSuave),
+            filler()
+        }) | flex;
     }
 
-    return hbox({painelEsq, painelDir}) | flex;
+    auto painelDir = bordaPadrao(
+        vbox({
+            headerDir,
+            separator() | color(tema.bordaSuave),
+            hbox({text(" "), conteudoDir | flex, text(" ")}) | flex
+        }) | bgcolor(tema.superficieCartao),
+        tema) | color(perfilFocado ? tema.foco : tema.borda) |
+        reflect(boxUsuariosPerfil) | flex;
+
+    return hbox({painelEsq, text(" "), painelDir}) | flex;
 }
 
 ftxui::Element TuiApp::renderModalAjuda() {
@@ -1279,20 +1443,36 @@ ftxui::Element TuiApp::renderModalMetricas() {
     string vazioInfo = tema.symTraco + " (nenhum cartao concluido)";
     string txtCiclo = temCicloMedio ? formatarMinutos(true, cicloMedio, tema) : vazioInfo;
     string txtLead = temLeadMedio ? formatarMinutos(true, leadMedio, tema) : vazioInfo;
+    int nAFazer = static_cast<int>(colunas[0].size());
+    int nFazendo = static_cast<int>(colunas[1].size());
+    int nFeito = static_cast<int>(colunas[2].size());
+    int total = nAFazer + nFazendo + nFeito;
 
+    auto resumoCols = hbox({
+        text(" " + tema.symColAFazer + " A Fazer: " + to_string(nAFazer) + " ") | color(tema.colAFazer) | bold,
+        filler(),
+        text(" " + tema.symColFazendo + " Fazendo: " + to_string(nFazendo) + " ") | color(tema.colFazendo) | bold,
+        filler(),
+        text(" " + tema.symColFeito + " Feito: " + to_string(nFeito) + " ") | color(tema.colFeito) | bold
+    });
+
+    int largMet = min(60, max(44, (screen.dimx() * 90) / 100));
     return bordaModal(vbox({
-        text(" Metricas do Quadro ") | bold | color(tema.foco) | center,
-        separator(),
-        renderCampoForm("Quadro", text(quadroAtualId + " " + quadroAtualNome) | color(tema.texto), "", "", tema),
+        text(" " + tema.symLogo + " Metricas do Quadro ") | bold | color(tema.foco) | center,
+        separator() | color(tema.bordaSuave),
+        renderCampoForm("Quadro", text(quadroAtualId + " " + quadroAtualNome) | bold | color(tema.texto), "", "", tema),
+        text(""),
+        resumoCols,
+        text(""),
+        renderBarraProgresso(nFeito, total, tema),
         text(""),
         renderCampoForm("WIP atual", renderBarraWip(wipAtual, quadroAtualLimite, tema), "", "", tema),
         text(""),
         renderCampoForm("Ciclo medio", text(txtCiclo) | color(tema.texto), "", "", tema),
-        text(""),
         renderCampoForm("Lead medio", text(txtLead) | color(tema.texto), "", "", tema),
         text(""),
         compBotaoFecharModal->Render() | center
-    }) | size(WIDTH, EQUAL, 54), tema) | color(tema.foco) | bgcolor(tema.fundo);
+    }) | size(WIDTH, EQUAL, largMet), tema) | color(tema.foco) | bgcolor(tema.fundoModal);
 }
 
 ftxui::Element TuiApp::renderModalTesteFumaca() {
@@ -1307,13 +1487,13 @@ ftxui::Element TuiApp::renderModalTesteFumaca() {
         linhas.push_back(text(l) | color(c));
     }
     return bordaModal(vbox({
-        text(" Teste de Fumaca ") | bold | color(tema.foco) | center,
-        separator(),
+        text(" " + tema.symLogo + " Teste de Fumaca ") | bold | color(tema.foco) | center,
+        separator() | color(tema.bordaSuave),
         vbox(std::move(linhas)) | yframe | size(HEIGHT, LESS_THAN, max(10, screen.dimy() - 8)),
         text(""),
         compBotaoFecharModal->Render() | center
     }) | size(WIDTH, EQUAL, min(74, max(50, screen.dimx() - 4))), tema) |
-           color(tema.foco) | bgcolor(tema.fundo);
+           color(tema.foco) | bgcolor(tema.fundoModal);
 }
 
 ftxui::Element TuiApp::renderModalAtual() {
@@ -1324,19 +1504,19 @@ ftxui::Element TuiApp::renderModalAtual() {
         case Modal::LOGIN:
             return bordaModal(vbox({
                 text(" Entrar ") | bold | color(tema.foco) | center,
-                separator(),
+                separator() | color(tema.bordaSuave),
                 renderCampoForm("E-mail", compLogin->ChildAt(0)->Render(), "ex.: ana@unb.br", loginErroEmail, tema),
                 text(""),
                 renderCampoForm("Senha", compLogin->ChildAt(1)->Render(), "5 alfanumericos", loginErroSenha, tema),
                 loginErroGeral.empty() ? text("") : text(" " + tema.symErro + " " + loginErroGeral) | color(tema.erro),
                 text(""),
                 compLogin->ChildAt(2)->Render() | center
-            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundoModal);
 
         case Modal::CADASTRO:
             return bordaModal(vbox({
                 text(" Criar conta ") | bold | color(tema.foco) | center,
-                separator(),
+                separator() | color(tema.bordaSuave),
                 renderCampoForm("E-mail", compCadastro->ChildAt(0)->Render(), "minusculas, ponto, hifen", cadErroEmail, tema),
                 renderCampoForm("Nome", compCadastro->ChildAt(1)->Render(), "1-15 letras sem acento", cadErroNome, tema),
                 renderCampoForm("Senha", compCadastro->ChildAt(2)->Render(), "5 chars, letra+numero", cadErroSenha, tema),
@@ -1344,12 +1524,12 @@ ftxui::Element TuiApp::renderModalAtual() {
                 cadErroGeral.empty() ? text("") : text(" " + tema.symErro + " " + cadErroGeral) | color(tema.erro),
                 text(""),
                 compCadastro->ChildAt(4)->Render() | center
-            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundoModal);
 
         case Modal::FORM_PROJETO:
             return bordaModal(vbox({
                 text(projModoEdicao ? " Editar projeto " : " Novo projeto ") | bold | color(tema.foco) | center,
-                separator(),
+                separator() | color(tema.bordaSuave),
                 renderCampoForm("ID",
                     projModoEdicao ? (text(projId + " (fixo)") | color(tema.textoSuave))
                                    : compProjeto->ChildAt(0)->Render(),
@@ -1361,12 +1541,12 @@ ftxui::Element TuiApp::renderModalAtual() {
                 projErroGeral.empty() ? text("") : text(" " + tema.symErro + " " + projErroGeral) | color(tema.erro),
                 text(""),
                 compProjeto->ChildAt(5)->Render() | center
-            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundoModal);
 
         case Modal::FORM_QUADRO:
             return bordaModal(vbox({
                 text(qdrModoEdicao ? " Editar quadro " : " Novo quadro ") | bold | color(tema.foco) | center,
-                separator(),
+                separator() | color(tema.bordaSuave),
                 renderCampoForm("ID",
                     qdrModoEdicao ? (text(qdrId + " (fixo)") | color(tema.textoSuave))
                                   : compQuadro->ChildAt(0)->Render(),
@@ -1376,13 +1556,10 @@ ftxui::Element TuiApp::renderModalAtual() {
                 qdrErroGeral.empty() ? text("") : text(" " + tema.symErro + " " + qdrErroGeral) | color(tema.erro),
                 text(""),
                 compQuadro->ChildAt(3)->Render() | center
-            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+            }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundoModal);
 
         case Modal::FORM_CARTAO: {
             Elements corpo;
-            corpo.push_back(text(crtModoCriacao ? " Novo cartao " : (" Cartao " + crtId + " ")) |
-                            bold | color(tema.foco) | center);
-            corpo.push_back(separator());
 
             if (ehGestor()) {
                 corpo.push_back(renderCampoForm("ID",
@@ -1419,11 +1596,16 @@ ftxui::Element TuiApp::renderModalAtual() {
             if (!crtErroGeral.empty()) {
                 corpo.push_back(text(" " + tema.symErro + " " + crtErroGeral) | color(tema.erro));
             }
-            corpo.push_back(text(""));
-            corpo.push_back(compCartao->ChildAt(6)->Render() | center);
-
-            return bordaModal(vbox(std::move(corpo)) | size(WIDTH, EQUAL, larg), tema) |
-                   color(tema.foco) | bgcolor(tema.fundo);
+            int maxAltCorpo = max(10, screen.dimy() - 8);
+            return bordaModal(vbox({
+                text(crtModoCriacao ? " Novo cartao " : (" Cartao " + crtId + " ")) |
+                    bold | color(tema.foco) | center,
+                separator() | color(tema.bordaSuave),
+                vbox(std::move(corpo)) | yframe | size(HEIGHT, LESS_THAN, maxAltCorpo),
+                text(""),
+                compCartao->ChildAt(6)->Render() | center
+            }) | size(WIDTH, EQUAL, larg), tema) |
+                   color(tema.foco) | bgcolor(tema.fundoModal);
         }
 
         case Modal::METRICAS:
@@ -1431,18 +1613,18 @@ ftxui::Element TuiApp::renderModalAtual() {
         case Modal::AJUDA:
             return renderModalAjuda();
         case Modal::TUTORIAL:
-            return renderModalTutorial(tutorial, compTutorial, screen.dimx(), tema);
+            return renderModalTutorial(tutorial, ehGestor(), compTutorial, screen.dimx(), tema);
         case Modal::TESTE_FUMACA:
             return renderModalTesteFumaca();
         case Modal::CONFIRMAR:
             return bordaModal(vbox({
                 text(" " + confTitulo + " ") | bold | color(tema.aviso) | center,
-                separator(),
+                separator() | color(tema.bordaSuave),
                 text(confSubtitulo) | color(tema.texto) | center,
                 text("Esta acao nao pode ser desfeita.") | color(tema.textoSuave) | center,
                 text(""),
                 compConfirmar->Render() | center
-            }) | size(WIDTH, EQUAL, 44), tema) | color(tema.foco) | bgcolor(tema.fundo);
+            }) | size(WIDTH, EQUAL, 44), tema) | color(tema.foco) | bgcolor(tema.fundoModal);
         case Modal::NENHUM:
             return ftxui::text("");
     }
@@ -1452,62 +1634,83 @@ ftxui::Element TuiApp::renderModalAtual() {
 ftxui::Element TuiApp::renderTelaAtual() {
     using namespace ftxui;
     atualizarExpiracaoMensagem();
+    activeTab = indiceTabAtivo();
 
     if (screen.dimx() < 80 || screen.dimy() < 24) {
         return text("Aumente o terminal (min. 80x24)") | bold | color(tema.aviso) | center;
     }
 
+    bool estreito = screen.dimx() < 96;
     string breadcrumb = "Kanban";
-    string rodape;
+    vector<pair<string, string>> atalhos;
     Element corpo;
 
     switch (tela) {
         case Tela::BOAS_VINDAS:
             corpo = renderBoasVindas();
-            rodape = "Setas escolher . Enter confirmar . d demo . F1 ajuda . Ctrl+Q sair";
+            atalhos = {{"Setas", "escolher"}, {"Enter", "confirmar"}, {"d", "demo"}, {"F1", "ajuda"}, {"Ctrl+Q", "sair"}};
             break;
         case Tela::PROJETOS:
             breadcrumb += " " + tema.symSetaDir + " Projetos";
             corpo = renderProjetos();
-            rodape = ehGestor()
-                ? "Enter abrir . n novo . e editar . x excluir . F3 tutorial . F1 ajuda . Esc sair"
-                : "Enter abrir . F2 usuarios . F1 ajuda . F3 tutorial . Ctrl+L sair da conta";
+            if (ehGestor()) {
+                atalhos = estreito
+                    ? vector<pair<string, string>>{{"Enter", "abrir"}, {"n/e/x", "CRUD"}, {"F1", "ajuda"}, {"Esc", "sair"}}
+                    : vector<pair<string, string>>{{"Enter", "abrir"}, {"n", "novo"}, {"e", "editar"}, {"x", "excluir"}, {"F3", "tutorial"}, {"F1", "ajuda"}, {"Esc", "sair"}};
+            } else {
+                atalhos = {{"Enter", "abrir"}, {"F2", "usuarios"}, {"F3", "tutorial"}, {"F1", "ajuda"}, {"Ctrl+L", "deslogar"}};
+            }
             break;
         case Tela::QUADROS:
             breadcrumb += " " + tema.symSetaDir + " " + projetoAtualId + " " + projetoAtualNome;
             corpo = renderQuadros();
-            rodape = ehGestor()
-                ? "Enter abrir quadro . n novo . e editar . x excluir . F2 usuarios . Esc voltar"
-                : "Enter abrir quadro . F2 usuarios . F1 ajuda . Esc voltar";
+            if (ehGestor()) {
+                atalhos = estreito
+                    ? vector<pair<string, string>>{{"Enter", "abrir"}, {"n/e/x", "CRUD"}, {"F2", "usuarios"}, {"Esc", "voltar"}}
+                    : vector<pair<string, string>>{{"Enter", "abrir"}, {"n", "novo"}, {"e", "editar"}, {"x", "excluir"}, {"F2", "usuarios"}, {"Esc", "voltar"}};
+            } else {
+                atalhos = {{"Enter", "abrir"}, {"F2", "usuarios"}, {"F1", "ajuda"}, {"Esc", "voltar"}};
+            }
             break;
         case Tela::KANBAN:
             breadcrumb += " " + tema.symSetaDir + " " + projetoAtualId + " " +
                           tema.symSetaDir + " " + quadroAtualId + " " + quadroAtualNome;
             corpo = renderKanban();
-            rodape = ehGestor()
-                ? "Setas nav . m mover . Enter abrir . n novo . e editar . x excluir . i metricas . Esc"
-                : "Setas nav . m mover . Enter abrir . i metricas . F1 ajuda . Esc voltar";
+            if (arrastando) {
+                atalhos = {{"Soltar", "mover para proxima coluna"}, {"Esc", "cancelar"}};
+            } else if (ehGestor()) {
+                atalhos = estreito
+                    ? vector<pair<string, string>>{{"Setas", "nav"}, {"m", "mover"}, {"Enter", "abrir"}, {"n/e/x", "CRUD"}, {"i", "metricas"}, {"Esc", "voltar"}}
+                    : vector<pair<string, string>>{{"Setas", "nav"}, {"m", "mover"}, {"Enter", "abrir"}, {"n", "novo"}, {"e", "editar"}, {"x", "excluir"}, {"i", "metricas"}, {"Esc", "voltar"}};
+            } else {
+                atalhos = {{"Setas", "nav"}, {"m", "mover"}, {"Enter", "abrir"}, {"i", "metricas"}, {"F1", "ajuda"}, {"Esc", "voltar"}};
+            }
             break;
         case Tela::USUARIOS:
             breadcrumb += " " + tema.symSetaDir + " Usuarios";
             corpo = renderUsuarios();
-            rodape = "Tab painel . Setas escolher . Ctrl+S salvar perfil . Esc voltar";
+            atalhos = usuFocoLista
+                ? vector<pair<string, string>>{{"Tab", "editar perfil"}, {"Setas", "escolher"}, {"Esc", "voltar"}}
+                : vector<pair<string, string>>{{"Tab", "lista"}, {"Ctrl+S", "salvar perfil"}, {"Esc", "voltar"}};
             break;
     }
 
     if (modal != Modal::NENHUM) {
-        if (modal == Modal::LOGIN) rodape = "Tab campo . Enter entrar . Esc voltar";
-        else if (modal == Modal::CADASTRO || modal == Modal::FORM_PROJETO ||
-                 modal == Modal::FORM_QUADRO || modal == Modal::FORM_CARTAO) {
-            rodape = "Tab campo . Ctrl+S salvar . Esc cancelar";
+        if (modal == Modal::LOGIN) {
+            atalhos = {{"Tab", "campo"}, {"Enter", "entrar"}, {"Esc", "voltar"}};
+        } else if (modal == Modal::FORM_CARTAO && !ehGestor()) {
+            atalhos = {{"Tab", "botao"}, {"Enter", "executar"}, {"Esc", "fechar"}};
+        } else if (modal == Modal::CADASTRO || modal == Modal::FORM_PROJETO ||
+                   modal == Modal::FORM_QUADRO || modal == Modal::FORM_CARTAO) {
+            atalhos = {{"Tab", "campo"}, {"Ctrl+S", "salvar"}, {"Esc", "cancelar"}};
         } else if (modal == Modal::CONFIRMAR) {
-            rodape = "Setas escolher . Enter confirmar . Esc cancelar";
+            atalhos = {{"Setas", "escolher"}, {"Enter", "confirmar"}, {"Esc", "cancelar"}};
         } else if (modal == Modal::AJUDA) {
-            rodape = "Tab alternar aba . Enter selecionar . Esc fechar";
+            atalhos = {{"Tab", "aba"}, {"Enter", "selecionar"}, {"Esc", "fechar"}};
         } else if (modal == Modal::TUTORIAL) {
-            rodape = "Setas escolher . Enter confirmar . Esc pular";
+            atalhos = {{"Setas", "escolher"}, {"Enter", "confirmar"}, {"Esc", "pular"}};
         } else {
-            rodape = "Esc fechar";
+            atalhos = {{"Esc", "fechar"}};
         }
     }
 
@@ -1519,8 +1722,8 @@ ftxui::Element TuiApp::renderTelaAtual() {
     }
     estrutura.push_back(corpo | flex);
     estrutura.push_back(renderBarraMensagem(msgTipo, msgTexto, tema));
-    estrutura.push_back(separator());
-    estrutura.push_back(renderRodape(rodape, tema));
+    estrutura.push_back(separator() | color(tema.bordaSuave));
+    estrutura.push_back(renderRodapeAtalhos(atalhos, tema));
 
     auto base = vbox(std::move(estrutura)) | bgcolor(tema.fundo);
 
@@ -1551,11 +1754,8 @@ bool TuiApp::tratarEventoBoasVindas(ftxui::Event ev) {
         else if (selBoasVindas == 1) abrirCadastro();
         else if (selBoasVindas == 2) acaoCarregarDemo();
         else {
-            acaoConfirmar = AcaoConfirmar::SAIR_PROGRAMA;
-            confTitulo = "Sair do Kanban?";
-            confSubtitulo = "Encerrar a aplicacao.";
-            confBotaoAcao = " Sair ";
-            modal = Modal::CONFIRMAR;
+            abrirConfirmacao(AcaoConfirmar::SAIR_PROGRAMA, "Sair do Kanban?",
+                             "Encerrar a aplicacao.", " Sair ");
         }
         return true;
     }
@@ -1588,12 +1788,14 @@ bool TuiApp::tratarEventoProjetos(ftxui::Event ev) {
         return true;
     }
     if (ehMouseClique(ev)) {
-        for (size_t i = 0; i < boxesProjetos.size(); ++i) {
+        for (size_t i = 0; i < boxesProjetos.size() && i < projetos.size(); ++i) {
             if (contemPonto(boxesProjetos[i], ev.mouse().x, ev.mouse().y)) {
                 auto agora = chrono::steady_clock::now();
-                bool duplo = (ultimoCliqueIdx == static_cast<int>(i)) &&
+                bool duplo = (ultimoCliqueTela == Tela::PROJETOS &&
+                              ultimoCliqueIdx == static_cast<int>(i)) &&
                              (agora - ultimoCliqueTempo < chrono::milliseconds(400));
                 selProjeto = static_cast<int>(i);
+                ultimoCliqueTela = Tela::PROJETOS;
                 ultimoCliqueIdx = selProjeto;
                 ultimoCliqueTempo = agora;
                 if (duplo) {
@@ -1616,21 +1818,16 @@ bool TuiApp::tratarEventoProjetos(ftxui::Event ev) {
         if (ev == ftxui::Event::Character('n')) { abrirFormProjeto(false); return true; }
         if (ev == ftxui::Event::Character('e')) { abrirFormProjeto(true); return true; }
         if ((ev == ftxui::Event::Character('x') || ev == ftxui::Event::Delete) && !projetos.empty()) {
-            acaoConfirmar = AcaoConfirmar::EXCLUIR_PROJETO;
-            confTitulo = "Excluir projeto?";
-            confSubtitulo = projetos[selProjeto].projeto.getIdentificador().getValor() + " " +
-                            projetos[selProjeto].projeto.getNome().getNome();
-            confBotaoAcao = " Excluir ";
-            modal = Modal::CONFIRMAR;
+            abrirConfirmacao(AcaoConfirmar::EXCLUIR_PROJETO, "Excluir projeto?",
+                             projetos[selProjeto].projeto.getIdentificador().getValor() + " " +
+                             projetos[selProjeto].projeto.getNome().getNome(),
+                             " Excluir ");
             return true;
         }
     }
     if (ev == ftxui::Event::Escape) {
-        acaoConfirmar = AcaoConfirmar::DESLOGAR;
-        confTitulo = "Sair da conta?";
-        confSubtitulo = emailLogado.getEmail();
-        confBotaoAcao = " Deslogar ";
-        modal = Modal::CONFIRMAR;
+        abrirConfirmacao(AcaoConfirmar::DESLOGAR, "Sair da conta?",
+                         emailLogado.getEmail(), " Deslogar ");
         return true;
     }
     return false;
@@ -1654,12 +1851,14 @@ bool TuiApp::tratarEventoQuadros(ftxui::Event ev) {
         return true;
     }
     if (ehMouseClique(ev)) {
-        for (size_t i = 0; i < boxesQuadros.size(); ++i) {
+        for (size_t i = 0; i < boxesQuadros.size() && i < quadros.size(); ++i) {
             if (contemPonto(boxesQuadros[i], ev.mouse().x, ev.mouse().y)) {
                 auto agora = chrono::steady_clock::now();
-                bool duplo = (ultimoCliqueIdx == static_cast<int>(i)) &&
+                bool duplo = (ultimoCliqueTela == Tela::QUADROS &&
+                              ultimoCliqueIdx == static_cast<int>(i)) &&
                              (agora - ultimoCliqueTempo < chrono::milliseconds(400));
                 selQuadro = static_cast<int>(i);
+                ultimoCliqueTela = Tela::QUADROS;
                 ultimoCliqueIdx = selQuadro;
                 ultimoCliqueTempo = agora;
                 if (duplo) {
@@ -1682,12 +1881,10 @@ bool TuiApp::tratarEventoQuadros(ftxui::Event ev) {
         if (ev == ftxui::Event::Character('n')) { abrirFormQuadro(false); return true; }
         if (ev == ftxui::Event::Character('e')) { abrirFormQuadro(true); return true; }
         if ((ev == ftxui::Event::Character('x') || ev == ftxui::Event::Delete) && !quadros.empty()) {
-            acaoConfirmar = AcaoConfirmar::EXCLUIR_QUADRO;
-            confTitulo = "Excluir quadro?";
-            confSubtitulo = quadros[selQuadro].quadro.getIdentificador().getValor() + " " +
-                            quadros[selQuadro].quadro.getNome().getNome();
-            confBotaoAcao = " Excluir ";
-            modal = Modal::CONFIRMAR;
+            abrirConfirmacao(AcaoConfirmar::EXCLUIR_QUADRO, "Excluir quadro?",
+                             quadros[selQuadro].quadro.getIdentificador().getValor() + " " +
+                             quadros[selQuadro].quadro.getNome().getNome(),
+                             " Excluir ");
             return true;
         }
     }
@@ -1735,21 +1932,25 @@ bool TuiApp::tratarEventoKanban(ftxui::Event ev) {
         }
         if (ehMouseClique(ev)) {
             for (int c = 0; c < 3; ++c) {
-                for (size_t i = 0; i < boxesCartoes[c].size(); ++i) {
+                for (size_t i = 0; i < boxesCartoes[c].size() && i < colunas[c].size(); ++i) {
                     if (contemPonto(boxesCartoes[c][i], mx, my)) {
                         auto agora = chrono::steady_clock::now();
-                        bool duplo = (ultimoCliqueCol == c && ultimoCliqueIdx == static_cast<int>(i)) &&
+                        bool duplo = (ultimoCliqueTela == Tela::KANBAN &&
+                                      ultimoCliqueCol == c &&
+                                      ultimoCliqueIdx == static_cast<int>(i)) &&
                                      (agora - ultimoCliqueTempo < chrono::milliseconds(400));
                         colAtiva = c;
                         selCol[c] = static_cast<int>(i);
                         arrastando = true;
                         arrasteCol = c;
                         arrasteIdx = static_cast<int>(i);
+                        arrasteHoverCol = c;
+                        ultimoCliqueTela = Tela::KANBAN;
                         ultimoCliqueCol = c;
                         ultimoCliqueIdx = static_cast<int>(i);
                         ultimoCliqueTempo = agora;
                         if (duplo) {
-                            arrastando = false;
+                            resetarArraste();
                             abrirFormCartao(false);
                         }
                         return true;
@@ -1761,6 +1962,13 @@ bool TuiApp::tratarEventoKanban(ftxui::Event ev) {
                 }
             }
         }
+        if (arrastando && ev.mouse().motion == ftxui::Mouse::Pressed) {
+            arrasteHoverCol = -1;
+            for (int c = 0; c < 3; ++c) {
+                if (contemPonto(boxesColunas[c], mx, my)) { arrasteHoverCol = c; break; }
+            }
+            return true;
+        }
         if (ehMouseSolto(ev) && arrastando) {
             int dest = -1;
             for (int c = 0; c < 3; ++c) {
@@ -1768,9 +1976,7 @@ bool TuiApp::tratarEventoKanban(ftxui::Event ev) {
             }
             int orig = arrasteCol;
             int idx = arrasteIdx;
-            arrastando = false;
-            arrasteCol = -1;
-            arrasteIdx = -1;
+            resetarArraste();
             if (dest != -1 && dest != orig) {
                 if (dest == orig + 1) {
                     moverCartaoSelecionado(orig, idx);
@@ -1784,41 +1990,48 @@ bool TuiApp::tratarEventoKanban(ftxui::Event ev) {
     }
 
     if (ev == ftxui::Event::Return && !colunas[colAtiva].empty()) {
+        resetarArraste();
         abrirFormCartao(false);
         return true;
     }
     if (ev == ftxui::Event::Character('m') || ev == ftxui::Event::Character(' ')) {
+        resetarArraste();
         moverCartaoSelecionado(colAtiva, selCol[colAtiva]);
         return true;
     }
     if (ev == ftxui::Event::Character('i')) {
+        resetarArraste();
         modal = Modal::METRICAS;
         compBotaoFecharModal->TakeFocus();
         return true;
     }
     if (ev == ftxui::Event::Character('r')) {
+        resetarArraste();
         carregarKanban();
         definirMensagem(TipoMensagem::SUCESSO, "Quadro atualizado.");
         return true;
     }
     if (ehGestor()) {
-        if (ev == ftxui::Event::Character('n')) { abrirFormCartao(true); return true; }
+        if (ev == ftxui::Event::Character('n')) { resetarArraste(); abrirFormCartao(true); return true; }
         if (ev == ftxui::Event::Character('e') && !colunas[colAtiva].empty()) {
+            resetarArraste();
             abrirFormCartao(false);
             return true;
         }
         if ((ev == ftxui::Event::Character('x') || ev == ftxui::Event::Delete) &&
             !colunas[colAtiva].empty()) {
             const auto& c = colunas[colAtiva][selCol[colAtiva]].cartao;
-            acaoConfirmar = AcaoConfirmar::EXCLUIR_CARTAO;
-            confTitulo = "Excluir cartao?";
-            confSubtitulo = c.getIdentificador().getValor() + " " + c.getNome().getNome();
-            confBotaoAcao = " Excluir ";
-            modal = Modal::CONFIRMAR;
+            abrirConfirmacao(AcaoConfirmar::EXCLUIR_CARTAO, "Excluir cartao?",
+                             c.getIdentificador().getValor() + " " + c.getNome().getNome(),
+                             " Excluir ");
             return true;
         }
     }
     if (ev == ftxui::Event::Escape) {
+        if (arrastando) {
+            resetarArraste();
+            return true;
+        }
         tela = Tela::QUADROS;
         carregarQuadros();
         return true;
@@ -1827,45 +2040,73 @@ bool TuiApp::tratarEventoKanban(ftxui::Event ev) {
 }
 
 bool TuiApp::tratarEventoUsuarios(ftxui::Event ev) {
-    if (ehCtrl(ev, '\x13') && temPessoaSelecionada &&
-        pessoaSelecionada.getEmail().getEmail() == emailLogado.getEmail()) {
+    bool ehProprio = temPessoaSelecionada &&
+                     (pessoaSelecionada.getEmail().getEmail() == emailLogado.getEmail());
+
+    if (ehCtrl(ev, '\x13') && ehProprio) {
         salvarMeuPerfil();
         return true;
     }
     if (ev == ftxui::Event::Escape) {
-        tela = Tela::PROJETOS;
-        carregarProjetos();
+        if (!usuFocoLista) {
+            usuFocoLista = true;
+            return true;
+        }
+        tela = telaAnteriorUsuarios;
+        if (tela == Tela::PROJETOS) carregarProjetos();
+        else if (tela == Tela::QUADROS) carregarQuadros();
+        else if (tela == Tela::KANBAN) carregarKanban();
+        return true;
+    }
+    if (ev == ftxui::Event::Tab && ehProprio) {
+        usuFocoLista = !usuFocoLista;
+        if (!usuFocoLista) {
+            compUsuarios->ChildAt(0)->TakeFocus();
+        }
         return true;
     }
     if (ehMouseClique(ev)) {
-        for (size_t i = 0; i < boxesUsuarios.size(); ++i) {
-            if (contemPonto(boxesUsuarios[i], ev.mouse().x, ev.mouse().y)) {
+        int mx = ev.mouse().x;
+        int my = ev.mouse().y;
+        for (size_t i = 0; i < boxesUsuarios.size() && i < listaEmails.size(); ++i) {
+            if (contemPonto(boxesUsuarios[i], mx, my)) {
                 selUsuario = static_cast<int>(i);
+                usuFocoLista = true;
                 selecionarPessoaAtual();
                 return true;
             }
         }
+        if (ehProprio && contemPonto(boxUsuariosPerfil, mx, my)) {
+            usuFocoLista = false;
+            return compUsuarios->OnEvent(ev);
+        }
     }
-    if (temPessoaSelecionada &&
-        pessoaSelecionada.getEmail().getEmail() == emailLogado.getEmail()) {
+    if (!usuFocoLista && ehProprio) {
         if (compUsuarios->OnEvent(ev)) {
             validarCamposUsuario(false);
             return true;
         }
     }
-    if (ev == ftxui::Event::ArrowUp || ev == ftxui::Event::Character('k')) {
-        if (!listaEmails.empty() && selUsuario > 0) {
-            selUsuario--;
-            selecionarPessoaAtual();
+    if (usuFocoLista) {
+        if (ev == ftxui::Event::ArrowUp || ev == ftxui::Event::Character('k')) {
+            if (!listaEmails.empty() && selUsuario > 0) {
+                selUsuario--;
+                selecionarPessoaAtual();
+            }
+            return true;
         }
-        return true;
-    }
-    if (ev == ftxui::Event::ArrowDown || ev == ftxui::Event::Character('j')) {
-        if (!listaEmails.empty() && selUsuario + 1 < static_cast<int>(listaEmails.size())) {
-            selUsuario++;
-            selecionarPessoaAtual();
+        if (ev == ftxui::Event::ArrowDown || ev == ftxui::Event::Character('j')) {
+            if (!listaEmails.empty() && selUsuario + 1 < static_cast<int>(listaEmails.size())) {
+                selUsuario++;
+                selecionarPessoaAtual();
+            }
+            return true;
         }
-        return true;
+        if (ev == ftxui::Event::Return && ehProprio) {
+            usuFocoLista = false;
+            compUsuarios->ChildAt(0)->TakeFocus();
+            return true;
+        }
     }
     return false;
 }
@@ -1884,28 +2125,24 @@ bool TuiApp::tratarEvento(ftxui::Event ev) {
             screen.Exit();
             return true;
         }
-        acaoConfirmar = AcaoConfirmar::SAIR_PROGRAMA;
-        confTitulo = "Sair do Kanban?";
-        confSubtitulo = "Encerrar a aplicacao.";
-        confBotaoAcao = " Sair ";
-        modal = Modal::CONFIRMAR;
+        abrirConfirmacao(AcaoConfirmar::SAIR_PROGRAMA, "Sair do Kanban?",
+                         "Encerrar a aplicacao.", " Sair ");
         return true;
     }
 
     // Ctrl+L: deslogar quando autenticado
     if (ehCtrl(ev, '\x0c') && logado && modal == Modal::NENHUM) {
-        acaoConfirmar = AcaoConfirmar::DESLOGAR;
-        confTitulo = "Sair da conta?";
-        confSubtitulo = emailLogado.getEmail();
-        confBotaoAcao = " Deslogar ";
-        modal = Modal::CONFIRMAR;
+        abrirConfirmacao(AcaoConfirmar::DESLOGAR, "Sair da conta?",
+                         emailLogado.getEmail(), " Deslogar ");
         return true;
     }
 
-    // F1 ou '?' abre Ajuda
-    if (ev == ftxui::Event::F1 ||
+    // F1 ou '?' abre Ajuda (preserva modal anterior para nao perder formulario)
+    if ((ev == ftxui::Event::F1 && modal != Modal::AJUDA) ||
         (ev == ftxui::Event::Character('?') && modal == Modal::NENHUM && tela != Tela::USUARIOS)) {
+        resetarArraste();
         telaAnteriorAjuda = tela;
+        modalAnteriorAjuda = modal;
         abaAjuda = AbaAjuda::ATALHOS;
         modal = Modal::AJUDA;
         compAjuda->ChildAt(0)->TakeFocus();
@@ -1914,12 +2151,16 @@ bool TuiApp::tratarEvento(ftxui::Event ev) {
 
     // F3 abre ou controla o Tutorial
     if (ev == ftxui::Event::F3 && modal == Modal::NENHUM) {
+        resetarArraste();
         abrirTutorial();
         return true;
     }
 
     // F2 abre Usuarios pos-login
     if (ev == ftxui::Event::F2 && logado && modal == Modal::NENHUM) {
+        resetarArraste();
+        telaAnteriorUsuarios = tela;
+        usuFocoLista = true;
         selUsuario = 0;
         carregarUsuarios();
         tela = Tela::USUARIOS;
@@ -1929,7 +2170,12 @@ bool TuiApp::tratarEvento(ftxui::Event ev) {
     // Roteamento para modal ativo
     if (modal != Modal::NENHUM) {
         if (ev == ftxui::Event::Escape) {
-            modal = Modal::NENHUM;
+            if (modal == Modal::AJUDA && modalAnteriorAjuda != Modal::NENHUM) {
+                modal = modalAnteriorAjuda;
+                modalAnteriorAjuda = Modal::NENHUM;
+            } else {
+                modal = Modal::NENHUM;
+            }
             return true;
         }
         if (ehCtrl(ev, '\x13')) {
@@ -2007,7 +2253,7 @@ int TuiApp::executar() {
         compAjuda,
         compTutorial,
         compBotaoFecharModal
-    }, nullptr);
+    }, &activeTab);
 
     auto raiz = Renderer(subcomponentes, [this] {
         return renderTelaAtual();

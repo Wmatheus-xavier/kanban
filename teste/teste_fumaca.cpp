@@ -19,7 +19,10 @@
 #include "servicos/servicos_projetos.h"
 #include "servicos/servicos_quadros.h"
 #include "servicos/servicos_cartoes.h"
+#include "servicos/audit_log.h"
+#include "servicos/json.h"
 #include "servicos/persistencia.h"
+#include "servicos/seguranca.h"
 #include "utilitarios/utilitarios.h"
 
 using namespace std;
@@ -46,7 +49,7 @@ static void verificar(int num, bool condicao, const string& descricao) {
 // executarTesteFumaca
 // ---------------------------------------------------------------------------
 
-void executarTesteFumaca() {
+bool executarTesteFumaca() {
     // Zera contadores (permite chamada multipla sem acumular)
     sTotal  = 0;
     sFalhas = 0;
@@ -778,6 +781,102 @@ void executarTesteFumaca() {
             "Persistencia recupera de .bak e isola arquivo corrompido");
     }
 
+    // CASO 43 — SHA-256 vetor oficial NIST ("abc")
+    {
+        string esperado = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+        verificar(43,
+            seguranca::sha256Hex("abc") == esperado,
+            "SHA-256 corresponde ao vetor oficial NIST");
+    }
+
+    // CASO 44 — PBKDF2-HMAC-SHA256: salts unicos, verifica certa, rejeita errada
+    {
+        string h1 = seguranca::gerarHashSenha("ab123", 1000);
+        string h2 = seguranca::gerarHashSenha("ab123", 1000);
+        verificar(44,
+            seguranca::ehHashSenha(h1) &&
+            h1 != h2 &&
+            seguranca::verificarHashSenha("ab123", h1) &&
+            !seguranca::verificarHashSenha("ab124", h1) &&
+            !seguranca::compararTempoConstante("abc", "abd") &&
+            seguranca::compararTempoConstante("xyz", "xyz"),
+            "PBKDF2 gera salts unicos, valida senha e compara em tempo constante");
+    }
+
+    // CASO 45 — Persistencia JSON v2: sem senha em texto puro e detecta adulteracao SHA-256
+    {
+        const string arqJson = (dirTemp / "kanban_smoke_v2.json").string();
+        std::remove(arqJson.c_str());
+        std::remove((arqJson + ".bak").c_str());
+        std::remove((arqJson + ".corrompido").c_str());
+
+        ContainerPessoas p1; ContainerProjetos j1; ContainerQuadros q1; ContainerCartoes c1;
+        Pessoa u;
+        Email em; em.setEmail("ana@v2.com");
+        Nome nm; nm.setNome("Ana Silva");
+        Senha sn; sn.setSenha("sec99");
+        Papel pp; pp.setPapel("GESTOR");
+        u.setEmail(em); u.setNome(nm); u.setSenha(sn); u.setPapel(pp);
+        p1.incluir(u);
+
+        Persistencia per1(arqJson, &p1, &j1, &q1, &c1);
+        bool salvouJson = per1.salvar();
+
+        // Verifica que a senha em texto puro NAO esta no arquivo JSON
+        ifstream ifs(arqJson);
+        string conteudoJson((istreambuf_iterator<char>(ifs)), istreambuf_iterator<char>());
+        ifs.close();
+        bool semTextoPuro = (conteudoJson.find("sec99") == string::npos) &&
+                            (conteudoJson.find("$pbkdf2-sha256$") != string::npos);
+
+        // Recarrega e autentica usando PBKDF2
+        ContainerPessoas p2; ContainerProjetos j2; ContainerQuadros q2; ContainerCartoes c2;
+        Persistencia per2(arqJson, &p2, &j2, &q2, &c2);
+        auto resJson = per2.carregar();
+        CntrServicosAutenticacao auth2(&p2);
+        Papel papelOut;
+        Senha snErrada; snErrada.setSenha("err00");
+        bool loginOk = auth2.autenticar(em, sn, &papelOut) && papelOut.getPapel() == "GESTOR";
+        bool loginErrado = !auth2.autenticar(em, snErrada, &papelOut);
+
+        // Adultera o JSON e garante que o checksum SHA-256 rejeita o arquivo
+        size_t posNome = conteudoJson.find("Ana Silva");
+        if (posNome != string::npos) conteudoJson.replace(posNome, 9, "Eva Silva");
+        {
+            ofstream ofs(arqJson, ios::trunc);
+            ofs << conteudoJson;
+        }
+        ContainerPessoas p3; ContainerProjetos j3; ContainerQuadros q3; ContainerCartoes c3;
+        Persistencia per3(arqJson, &p3, &j3, &q3, &c3);
+        auto resAdulterado = per3.carregar();
+
+        std::remove(arqJson.c_str());
+        std::remove((arqJson + ".bak").c_str());
+        std::remove((arqJson + ".corrompido").c_str());
+
+        verificar(45,
+            salvouJson && semTextoPuro &&
+            resJson == Persistencia::Resultado::CARREGADO &&
+            loginOk && loginErrado &&
+            resAdulterado == Persistencia::Resultado::CORROMPIDO,
+            "JSON v2 sem senha plana, auth PBKDF2 e checksum detecta adulteracao");
+    }
+
+    // CASO 46 — AuditLog registra eventos estruturados e respeita limite
+    {
+        AuditLog log;
+        log.registrar("LOGIN_OK", "ana@v2.com", "GESTOR");
+        log.registrar("MOVER_CARTAO", "CRT001", "FAZENDO");
+        log.registrar("SALVAR", "kanban_dados.json");
+        auto ult = log.recentes(2);
+        verificar(46,
+            log.totalEmMemoria() == 3 &&
+            ult.size() == 2 &&
+            ult[0].acao == "MOVER_CARTAO" &&
+            ult[1].acao == "SALVAR",
+            "AuditLog registra eventos e retorna janela recente corretamente");
+    }
+
     // -----------------------------------------------------------------------
     // Resultado final
     // -----------------------------------------------------------------------
@@ -787,4 +886,5 @@ void executarTesteFumaca() {
          << "  Falhou: " << sFalhas << "\n";
     cout << "RESULTADO: " << (sFalhas == 0 ? "PASSED" : "FAILED") << "\n";
     cout << "=====================================\n";
+    return sFalhas == 0;
 }
