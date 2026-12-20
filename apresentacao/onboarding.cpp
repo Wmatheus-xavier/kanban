@@ -55,14 +55,15 @@ ftxui::Element renderBannerTutorial(const EstadoTutorial& estado,
     return vbox({
         hbox({
             text(" " + tema.symSetaDir + " " + tituloPassoTutorial(estado.passo)) | bold | color(tema.foco),
-            text("  [F3: opcoes/pular]") | color(tema.textoSuave) | align_right | flex
+            text("  [F3: opcoes/pular] ") | color(tema.textoSuave) | align_right | flex
         }),
         text("   " + instrucaoPassoTutorial(estado.passo, ehGestor)) | color(tema.texto),
-        separator()
-    });
+        separator() | color(tema.bordaSuave)
+    }) | bgcolor(tema.superficieHeader);
 }
 
 ftxui::Element renderModalTutorial(const EstadoTutorial& estado,
+                                   bool ehGestor,
                                    ftxui::Component botoes,
                                    int larguraMax,
                                    const Tema& tema) {
@@ -70,11 +71,11 @@ ftxui::Element renderModalTutorial(const EstadoTutorial& estado,
     int larg = min(64, max(48, larguraMax - 6));
 
     Elements corpo;
-    corpo.push_back(text(" Bem-vindo ao Kanban TP1 ") | bold | color(tema.foco) | center);
-    corpo.push_back(separator());
+    corpo.push_back(text(" " + tema.symLogo + " Bem-vindo ao Kanban TP1 ") | bold | color(tema.foco) | center);
+    corpo.push_back(separator() | color(tema.bordaSuave));
     if (estado.ativo && estado.passo != PassoTutorial::INATIVO) {
         corpo.push_back(text(" Tutorial em andamento: " + tituloPassoTutorial(estado.passo)) | bold | color(tema.texto));
-        corpo.push_back(text(" " + instrucaoPassoTutorial(estado.passo, true)) | color(tema.textoSuave));
+        corpo.push_back(text(" " + instrucaoPassoTutorial(estado.passo, ehGestor)) | color(tema.textoSuave));
     } else {
         corpo.push_back(text(" Novo por aqui? Escolha como comecar:") | bold | color(tema.texto));
         corpo.push_back(text(" - Tutorial guiado: cria projeto, quadro, cartao e move.") | color(tema.textoSuave));
@@ -86,7 +87,7 @@ ftxui::Element renderModalTutorial(const EstadoTutorial& estado,
     corpo.push_back(botoes->Render() | center);
 
     return bordaModal(vbox(std::move(corpo)) | size(WIDTH, EQUAL, larg), tema) |
-           color(tema.foco) | bgcolor(tema.fundo);
+           color(tema.foco) | bgcolor(tema.fundoModal);
 }
 
 ftxui::Element renderModalAjudaContextual(int telaIdx,
@@ -112,7 +113,7 @@ ftxui::Element renderModalAjudaContextual(int telaIdx,
         text(" "),
         btnGloss->Render()
     }) | center);
-    linhas.push_back(separator());
+    linhas.push_back(separator() | color(tema.bordaSuave));
 
     if (aba == AbaAjuda::ATALHOS) {
         // telaIdx: 0=BOAS_VINDAS, 1=PROJETOS, 2=QUADROS, 3=KANBAN, 4=USUARIOS
@@ -151,10 +152,10 @@ ftxui::Element renderModalAjudaContextual(int telaIdx,
 
     int larg = min(70, max(54, larguraMax - 6));
     return bordaModal(vbox({
-        text(" Ajuda e Glossario ") | bold | color(tema.foco) | center,
-        separator(),
+        text(" " + tema.symLogo + " Ajuda e Glossario ") | bold | color(tema.foco) | center,
+        separator() | color(tema.bordaSuave),
         vbox(std::move(linhas))
-    }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundo);
+    }) | size(WIDTH, EQUAL, larg), tema) | color(tema.foco) | bgcolor(tema.fundoModal);
 }
 
 bool carregarProjetoDemo(IServicosPessoas* svcPessoas,
@@ -249,16 +250,20 @@ bool carregarProjetoDemo(IServicosPessoas* svcPessoas,
             const char* desc;
             const char* prio;
             const char* tam;
+            const char* entrada;
+            const char* inicio;
+            const char* termino;
             int passosMover; // 0 = A FAZER, 1 = FAZENDO, 2 = FEITO
         };
         const vector<SpecCartao> specs = {
-            {"CRT001", "Definir escopo", "Levantar requisitos iniciais.", "ALTA", "MEDIO", 2},
-            {"CRT002", "Criar prototipo", "Montar telas principais.", "MEDIA", "GRANDE", 1},
-            {"CRT003", "Revisar textos", "Conferir textos da interface.", "BAIXA", "PEQUENO", 0}
+            {"CRT001", "Definir escopo", "Levantar requisitos iniciais.", "ALTA", "MEDIO",
+             "01-MAR-2026-09:00", "01-MAR-2026-10:00", "01-MAR-2026-12:00", 2},
+            {"CRT002", "Criar prototipo", "Montar telas principais.", "MEDIA", "GRANDE",
+             "02-MAR-2026-09:00", "02-MAR-2026-10:30", "", 1},
+            {"CRT003", "Revisar textos", "Conferir textos da interface.", "BAIXA", "PEQUENO",
+             "03-MAR-2026-09:00", "", "", 0}
         };
 
-        Timestamp agora;
-        agora.setValor(timestampAgora());
         Estado estAFazer; estAFazer.setEstado("A FAZER");
         Estado estFazendo; estFazendo.setEstado("FAZENDO");
         Estado estFeito; estFeito.setEstado("FEITO");
@@ -270,18 +275,22 @@ bool carregarProjetoDemo(IServicosPessoas* svcPessoas,
             Texto cd; cd.setValor(s.desc);
             Prioridade cp; cp.setPrioridade(s.prio);
             Tamanho ct; ct.setTamanho(s.tam);
+            Timestamp tsEnt; tsEnt.setValor(s.entrada);
             c.setIdentificador(cid);
             c.setNome(cn);
             c.setDescricao(cd);
             c.setPrioridade(cp);
             c.setTamanho(ct);
             c.setEstado(estAFazer);
+            c.setEntrada(tsEnt);
             if (svcCartoes->criar(c, idQdr, emailDev)) {
                 if (s.passosMover >= 1) {
-                    svcCartoes->mover(cid, estFazendo, agora);
+                    Timestamp tsIni; tsIni.setValor(s.inicio);
+                    svcCartoes->mover(cid, estFazendo, tsIni);
                 }
                 if (s.passosMover >= 2) {
-                    svcCartoes->mover(cid, estFeito, agora);
+                    Timestamp tsFim; tsFim.setValor(s.termino);
+                    svcCartoes->mover(cid, estFeito, tsFim);
                 }
             }
         }

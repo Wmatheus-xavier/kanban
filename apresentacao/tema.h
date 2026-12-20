@@ -25,13 +25,19 @@ struct Tema {
     bool semCor = false;    ///< Indica se NO_COLOR esta ativo
 
     // Cores semanticas
-    ftxui::Color fundo = ftxui::Color::Default;               ///< Cor de fundo geral
+    ftxui::Color fundo = ftxui::Color::Default;               ///< Cor de fundo geral (canvas do board)
+    ftxui::Color superficieHeader = ftxui::Color::Default;    ///< Fundo da barra superior
+    ftxui::Color superficieColuna = ftxui::Color::Default;    ///< Fundo de cada coluna Kanban
+    ftxui::Color superficieCartao = ftxui::Color::Default;    ///< Fundo de cada cartao nao selecionado
+    ftxui::Color fundoModal = ftxui::Color::Default;          ///< Fundo de modais
     ftxui::Color texto = ftxui::Color::White;                 ///< Cor de texto padrao
     ftxui::Color textoSuave = ftxui::Color::GrayDark;         ///< Cor para dicas e textos secundarios
     ftxui::Color borda = ftxui::Color::GrayDark;              ///< Cor de bordas inativas
+    ftxui::Color bordaSuave = ftxui::Color::GrayDark;         ///< Cor de bordas internas discretas
     ftxui::Color foco = ftxui::Color::CyanLight;              ///< Cor de destaque em foco
     ftxui::Color selecionadoFundo = ftxui::Color::Cyan;       ///< Cor de fundo de item selecionado
     ftxui::Color selecionadoTexto = ftxui::Color::Black;      ///< Cor de texto de item selecionado
+    ftxui::Color teclaFundo = ftxui::Color::Default;          ///< Fundo de keycaps no rodape
 
     ftxui::Color prioAlta = ftxui::Color::Red;                ///< Cor para prioridade ALTA
     ftxui::Color prioMedia = ftxui::Color::Yellow;            ///< Cor para prioridade MEDIA
@@ -50,7 +56,7 @@ struct Tema {
     string symOk = "✔";                                       ///< Simbolo de sucesso/concluido
     string symErro = "✖";                                     ///< Simbolo de erro
     string symAviso = "⚠";                                    ///< Simbolo de aviso
-    string symSel = "›";                                      ///< Prefixo de item selecionado
+    string symSel = "▸";                                      ///< Prefixo de item selecionado
     string symTempo = "⏱";                                    ///< Simbolo de tempo/ciclo
     string symReticencias = "…";                              ///< Reticencias de truncamento
     string symSetaDir = "›";                                  ///< Seta de navegacao para direita
@@ -59,6 +65,13 @@ struct Tema {
     string symPrioBaixa = "▼";                                ///< Simbolo de prioridade BAIXA
     string symWipCheio = "▰";                                 ///< Bloco preenchido da barra WIP
     string symWipVazio = "▱";                                 ///< Bloco vazio da barra WIP
+    string symProgCheio = "█";                                ///< Bloco preenchido da barra de progresso
+    string symProgVazio = "░";                                ///< Bloco vazio da barra de progresso
+    string symBarraEsq = "┃";                                 ///< Faixa lateral de prioridade no cartao
+    string symColAFazer = "○";                                ///< Icone da coluna A FAZER
+    string symColFazendo = "◐";                               ///< Icone da coluna FAZENDO
+    string symColFeito = "●";                                 ///< Icone da coluna FEITO
+    string symLogo = "▣";                                     ///< Icone da marca no cabecalho
     string symSep = "·";                                      ///< Separador de rodape
     string symTraco = "—";                                    ///< Traco para valores ausentes
 };
@@ -110,12 +123,18 @@ inline Tema detectarTema() {
 
     if (t.semCor) {
         t.fundo = ftxui::Color::Default;
+        t.superficieHeader = ftxui::Color::Default;
+        t.superficieColuna = ftxui::Color::Default;
+        t.superficieCartao = ftxui::Color::Default;
+        t.fundoModal = ftxui::Color::Default;
         t.texto = ftxui::Color::Default;
         t.textoSuave = ftxui::Color::Default;
         t.borda = ftxui::Color::Default;
+        t.bordaSuave = ftxui::Color::Default;
         t.foco = ftxui::Color::Default;
         t.selecionadoFundo = ftxui::Color::Default;
         t.selecionadoTexto = ftxui::Color::Default;
+        t.teclaFundo = ftxui::Color::Default;
         t.prioAlta = ftxui::Color::Default;
         t.prioMedia = ftxui::Color::Default;
         t.prioBaixa = ftxui::Color::Default;
@@ -127,26 +146,33 @@ inline Tema detectarTema() {
         t.colFazendo = ftxui::Color::Default;
         t.colFeito = ftxui::Color::Default;
     } else if (t.truecolor) {
-        t.fundo = ftxui::Color::RGB(0x1E, 0x1E, 0x2E);
-        t.texto = ftxui::Color::RGB(0xCD, 0xD6, 0xF4);
-        t.textoSuave = ftxui::Color::RGB(0x7F, 0x84, 0x9C);
-        t.borda = ftxui::Color::RGB(0x58, 0x5B, 0x70);
-        t.foco = ftxui::Color::RGB(0x89, 0xB4, 0xFA);
-        t.selecionadoFundo = ftxui::Color::RGB(0x31, 0x32, 0x44);
-        t.selecionadoTexto = ftxui::Color::RGB(0x89, 0xB4, 0xFA);
+        // Paleta escura com camadas de profundidade (canvas -> coluna -> cartao -> selecionado)
+        t.fundo = ftxui::Color::RGB(0x13, 0x16, 0x1F);
+        t.superficieHeader = ftxui::Color::RGB(0x1B, 0x20, 0x30);
+        t.superficieColuna = ftxui::Color::RGB(0x17, 0x1B, 0x26);
+        t.superficieCartao = ftxui::Color::RGB(0x21, 0x26, 0x36);
+        t.fundoModal = ftxui::Color::RGB(0x1B, 0x20, 0x30);
+        t.texto = ftxui::Color::RGB(0xE2, 0xE8, 0xF0);
+        t.textoSuave = ftxui::Color::RGB(0x7B, 0x86, 0xA2);
+        t.borda = ftxui::Color::RGB(0x36, 0x3E, 0x57);
+        t.bordaSuave = ftxui::Color::RGB(0x28, 0x2F, 0x44);
+        t.foco = ftxui::Color::RGB(0x7A, 0xA2, 0xF7);
+        t.selecionadoFundo = ftxui::Color::RGB(0x2B, 0x35, 0x52);
+        t.selecionadoTexto = ftxui::Color::RGB(0xF8, 0xFA, 0xFC);
+        t.teclaFundo = ftxui::Color::RGB(0x28, 0x2F, 0x44);
 
-        t.prioAlta = ftxui::Color::RGB(0xF3, 0x8B, 0xA8);
-        t.prioMedia = ftxui::Color::RGB(0xF9, 0xE2, 0xAF);
-        t.prioBaixa = ftxui::Color::RGB(0xA6, 0xE3, 0xA1);
+        t.prioAlta = ftxui::Color::RGB(0xF7, 0x76, 0x8E);
+        t.prioMedia = ftxui::Color::RGB(0xE0, 0xAF, 0x68);
+        t.prioBaixa = ftxui::Color::RGB(0x9E, 0xCE, 0x6A);
 
-        t.erro = ftxui::Color::RGB(0xF3, 0x8B, 0xA8);
-        t.sucesso = ftxui::Color::RGB(0xA6, 0xE3, 0xA1);
-        t.aviso = ftxui::Color::RGB(0xFA, 0xB3, 0x87);
-        t.desabilitado = ftxui::Color::RGB(0x6C, 0x70, 0x86);
+        t.erro = ftxui::Color::RGB(0xF7, 0x76, 0x8E);
+        t.sucesso = ftxui::Color::RGB(0x9E, 0xCE, 0x6A);
+        t.aviso = ftxui::Color::RGB(0xFF, 0x9E, 0x64);
+        t.desabilitado = ftxui::Color::RGB(0x64, 0x6E, 0x87);
 
-        t.colAFazer = ftxui::Color::RGB(0x89, 0xB4, 0xFA);
-        t.colFazendo = ftxui::Color::RGB(0xF9, 0xE2, 0xAF);
-        t.colFeito = ftxui::Color::RGB(0xA6, 0xE3, 0xA1);
+        t.colAFazer = ftxui::Color::RGB(0x7A, 0xA2, 0xF7);
+        t.colFazendo = ftxui::Color::RGB(0xE0, 0xAF, 0x68);
+        t.colFeito = ftxui::Color::RGB(0x73, 0xDA, 0xCA);
     }
 
     if (!t.utf8) {
@@ -162,6 +188,13 @@ inline Tema detectarTema() {
         t.symPrioBaixa = "-";
         t.symWipCheio = "#";
         t.symWipVazio = "-";
+        t.symProgCheio = "#";
+        t.symProgVazio = ".";
+        t.symBarraEsq = "|";
+        t.symColAFazer = "o";
+        t.symColFazendo = "*";
+        t.symColFeito = "+";
+        t.symLogo = "#";
         t.symSep = "|";
         t.symTraco = "--";
     }
@@ -204,15 +237,40 @@ inline ftxui::Element bordaModal(ftxui::Element el, const Tema& t) {
  */
 inline string truncarTexto(const string& texto, size_t maxChars, const Tema& t) {
     if (maxChars == 0) return "";
-    if (texto.size() <= maxChars) return texto;
-    if (maxChars <= 2) return texto.substr(0, maxChars);
-    size_t corte = maxChars - (t.utf8 ? 1 : 3);
-    if (corte > texto.size()) corte = texto.size();
-    // Evita cortar no meio de um byte de continuacao UTF-8
-    while (corte > 0 && (static_cast<unsigned char>(texto[corte]) & 0xC0) == 0x80) {
-        --corte;
+    // Conta codepoints UTF-8 para nao fatiar caracteres multibyte
+    size_t totalCp = 0;
+    for (size_t i = 0; i < texto.size(); ++i) {
+        if ((static_cast<unsigned char>(texto[i]) & 0xC0) != 0x80) {
+            ++totalCp;
+        }
     }
-    return texto.substr(0, corte) + t.symReticencias;
+    if (totalCp <= maxChars) return texto;
+
+    size_t sufixoLen = t.utf8 ? 1 : 3;
+    if (maxChars <= sufixoLen) {
+        size_t cp = 0;
+        size_t pos = 0;
+        while (pos < texto.size() && cp < maxChars) {
+            ++pos;
+            while (pos < texto.size() && (static_cast<unsigned char>(texto[pos]) & 0xC0) == 0x80) {
+                ++pos;
+            }
+            ++cp;
+        }
+        return texto.substr(0, pos);
+    }
+
+    size_t alvoCp = maxChars - sufixoLen;
+    size_t cp = 0;
+    size_t pos = 0;
+    while (pos < texto.size() && cp < alvoCp) {
+        ++pos;
+        while (pos < texto.size() && (static_cast<unsigned char>(texto[pos]) & 0xC0) == 0x80) {
+            ++pos;
+        }
+        ++cp;
+    }
+    return texto.substr(0, pos) + t.symReticencias;
 }
 
 #endif // KANBAN_APRESENTACAO_TEMA_H

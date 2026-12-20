@@ -122,7 +122,10 @@ class TuiApp {
     // Estado de navegacao e sessao
     Tela tela = Tela::BOAS_VINDAS;
     Tela telaAnteriorAjuda = Tela::BOAS_VINDAS;
+    Tela telaAnteriorUsuarios = Tela::PROJETOS;
     Modal modal = Modal::NENHUM;
+    Modal modalAnteriorAjuda = Modal::NENHUM;
+    int activeTab = 0;
     bool logado = false;
     Email emailLogado;
     Papel papelLogado;
@@ -167,13 +170,18 @@ class TuiApp {
     bool arrastando = false;
     int arrasteCol = -1;
     int arrasteIdx = -1;
+    int arrasteHoverCol = -1;
     chrono::steady_clock::time_point ultimoCliqueTempo;
+    Tela ultimoCliqueTela = Tela::BOAS_VINDAS;
     int ultimoCliqueCol = -1;
     int ultimoCliqueIdx = -1;
 
     // Usuarios
     vector<string> listaEmails;
     int selUsuario = 0;
+    bool usuFocoLista = true;
+    ftxui::Box boxUsuariosLista;
+    ftxui::Box boxUsuariosPerfil;
     Pessoa pessoaSelecionada;
     bool temPessoaSelecionada = false;
     vector<ftxui::Box> boxesUsuarios;
@@ -294,6 +302,10 @@ class TuiApp {
     void submeterLogin();
     void abrirCadastro();
     void submeterCadastro();
+    void abrirConfirmacao(AcaoConfirmar acao, const string& titulo,
+                          const string& subtitulo, const string& botao);
+    void resetarArraste();
+    int indiceTabAtivo() const;
     void abrirFormProjeto(bool editar);
     void submeterProjeto();
     void abrirFormQuadro(bool editar);

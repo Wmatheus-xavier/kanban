@@ -75,12 +75,14 @@ ftxui::Element renderBannerTutorial(const EstadoTutorial& estado,
 /**
  * @brief Renderiza o modal de boas-vindas e controle do tutorial
  * @param estado     Estado atual do tutorial
+ * @param ehGestor   Verdadeiro se o usuario logado for gestor
  * @param botoes     Container FTXUI com os botoes de acao
  * @param larguraMax Largura maxima disponivel no terminal
  * @param tema       Paleta visual ativa
  * @return Elemento FTXUI do modal do tutorial
  */
 ftxui::Element renderModalTutorial(const EstadoTutorial& estado,
+                                   bool ehGestor,
                                    ftxui::Component botoes,
                                    int larguraMax,
                                    const Tema& tema);

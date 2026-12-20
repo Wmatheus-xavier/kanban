@@ -9,7 +9,9 @@
 #include <functional>
 #include <map>
 #include <list>
+#include <mutex>
 #include "interfaces/interfaces.h"
+#include "servicos/audit_log.h"
 
 using namespace std;
 
@@ -25,15 +27,30 @@ using namespace std;
  */
 class ContainerPessoas {
   private:
-    map<string, Pessoa> dados; ///< email.getEmail() -> Pessoa
-    function<void()>    aoAlterar; ///< Observador chamado apos cada alteracao (persistencia)
+    mutable recursive_mutex mtx;
+    map<string, Pessoa> dados;        ///< email.getEmail() -> Pessoa
+    map<string, string> hashesSenha;  ///< email.getEmail() -> $pbkdf2-sha256$...
+    function<void()>    aoAlterar;    ///< Observador chamado apos cada alteracao (persistencia)
     void notificar() const { if (aoAlterar) aoAlterar(); }
   public:
     /**
      * @brief Define o observador chamado apos cada incluir/atualizar/remover bem-sucedido
      * @param observador Funcao sem argumentos (vazia desativa a notificacao)
      */
-    void setObservador(function<void()> observador) { aoAlterar = observador; }
+    void setObservador(function<void()> observador) {
+        lock_guard<recursive_mutex> lock(mtx);
+        aoAlterar = std::move(observador);
+    }
+
+    /**
+     * @brief Inclui uma pessoa usando um hash PBKDF2 ja existente (ex.: carga JSON v2)
+     */
+    bool incluirComHash(const Pessoa& pessoa, const string& hashSenha);
+
+    /**
+     * @brief Retorna o hash PBKDF2-HMAC-SHA256 armazenado para o email (ou vazio)
+     */
+    string obterHash(const Email& email) const;
 
     /**
      * @brief Inclui uma nova pessoa no repositorio
@@ -103,12 +120,15 @@ class ContainerPessoas {
 class CntrServicosAutenticacao : public IServicosAutenticacao {
   private:
     ContainerPessoas* cntrPessoas; ///< Container consultado na autenticacao
+    AuditLog*         auditLog = nullptr;
   public:
     /**
      * @brief Constroi a controladora injetando o container de pessoas
      * @param cntrPessoas Ponteiro valido para ContainerPessoas (nao nulo)
      */
     explicit CntrServicosAutenticacao(ContainerPessoas* cntrPessoas);
+
+    void setAuditLog(AuditLog* log) { auditLog = log; }
 
     /**
      * @brief Autentica email e senha; em caso de sucesso preenche *papel

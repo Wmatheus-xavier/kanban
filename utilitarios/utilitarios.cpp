@@ -1,6 +1,7 @@
 #include "utilitarios/utilitarios.h"
 #include <stdexcept>
 #include <ctime>
+#include <climits>
 #include <sstream>
 #include <iomanip>
 
@@ -27,7 +28,11 @@ int paraInt(const string& s) {
         if (!ehDigito(s[i])) {
             throw invalid_argument("Numero invalido.");
         }
-        r = r * 10 + (s[i] - '0');
+        int dig = s[i] - '0';
+        if (r > (INT_MAX - dig) / 10) {
+            throw invalid_argument("Numero fora do intervalo.");
+        }
+        r = r * 10 + dig;
     }
     return r;
 }
@@ -81,6 +86,17 @@ long timestampParaMinutos(const string& ts) {
     if (idxMes < 0) {
         throw invalid_argument("Timestamp invalido.");
     }
+    if (ano < 2000 || ano > 2099) {
+        throw invalid_argument("Ano fora do intervalo permitido.");
+    }
+    int maxDia = DIAS_MES[idxMes];
+    if (idxMes == 1 && ehBissexto(ano)) maxDia++;
+    if (dia < 1 || dia > maxDia) {
+        throw invalid_argument("Dia invalido para o mes/ano.");
+    }
+    if (hora < 0 || hora > 23 || min < 0 || min > 59) {
+        throw invalid_argument("Horario invalido.");
+    }
 
     // Contar dias desde 01-JAN-2000
     long totalDias = 0;
@@ -107,13 +123,24 @@ long timestampParaMinutos(const string& ts) {
  */
 string timestampAgora() {
     time_t agora = time(nullptr);
+    struct tm buf{};
+#if defined(_POSIX_VERSION) || defined(__unix__) || defined(__APPLE__)
+    if (localtime_r(&agora, &buf) == nullptr) {
+        throw runtime_error("Falha ao obter horario local.");
+    }
+#else
     struct tm* t = localtime(&agora);
+    if (t == nullptr) {
+        throw runtime_error("Falha ao obter horario local.");
+    }
+    buf = *t;
+#endif
 
-    int dia  = t->tm_mday;
-    int mes  = t->tm_mon;      // 0-based
-    int ano  = t->tm_year + 1900;
-    int hora = t->tm_hour;
-    int min  = t->tm_min;
+    int dia  = buf.tm_mday;
+    int mes  = buf.tm_mon;      // 0-based
+    int ano  = buf.tm_year + 1900;
+    int hora = buf.tm_hour;
+    int min  = buf.tm_min;
 
     ostringstream oss;
     oss << dia << "-" << MESES[mes] << "-" << ano << "-"

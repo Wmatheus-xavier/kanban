@@ -1,0 +1,19 @@
+---
+source_file: "dominio/dominios.h"
+type: "code"
+community: "Community 4"
+location: "L198"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_4
+---
+
+# .validar()
+
+## Connections
+- [[Tamanho]] - `method` [EXTRACTED]
+- [[dominios.cpp]] - `contains` [EXTRACTED]
+- [[string_9]] - `references` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_4
